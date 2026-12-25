@@ -32,23 +32,10 @@
 - **Circuit Breaker (`MAX_RETRIES=3`):** Same premise `2x` -> `attack-the-premise`; same gate `3x` -> stop and escalate raw error evidence.
 - **Anti-Cheating & Strict Sandbox:** Never skip/xfail tests, dilute assertions, add lint/type suppressions (`@ts-ignore`, `eslint-disable`, `# type: ignore`, `# noqa`), push `main` directly, edit `.github/workflows/`, or read/print `.env`/secrets/creds/`openbot.db`.
 
-## 4. Add-On Protocol: Autonomous Deep Research & Colab Offload
+## 4. Hard Protocol: Google Colab Compute Offload
 
-- **Scope & Inheritance:** Extends `agent-stack` v3.1 strictly inside this project repository without modifying global rules or `~/Projects/github/npcmaul/agent-stack`.
-- **Bilingual Boundary Override:**
-  - Control plane (channel messages, `handoff/*`, `docs/ROADMAP.md`, `docs/FEATURE_MAP.md`, PRs, commits) remains 100% English-only with plain dashes (`-`).
-  - Research artifacts under `research/` MUST be written in Bahasa Indonesia (ASD-STE100 style, English technical terms allowed) using plain dashes (`-`) only so `verify-hygiene.sh` passes.
-- **Role Split (`@orchestrator` <-> `@ds` Only):**
-  - `@orchestrator` owns research charter, historical policy chronology, literature synthesis, claim-level grounding audit, decision log (`research/DECISION_LOG.md`), and Wave-gated Verification-First Review (`handoff/REVIEW.md`).
-  - `@ds` owns programmatic data acquisition (World Bank, IMF, BIS, ADB, FRED, BI/BPS/OJK), SHA-256 raw dataset lineage (`data/MANIFEST.json`), missingness/frequency/coverage audits, quantitative regime modeling, falsification/robustness scripts, and reproducible `uv` packages.
-- **Colab Offload Guardrail (`google-colab-cli` & `colab-mcp`):**
-  - `@ds` executes heavy Python, data downloads, and modeling on **Colab CPU** via `colab-mcp` or `colab run` to protect the 15 GiB laptop envelope; reserve GPU (`--gpu T4`/`L4`) strictly for bulk historical PDF OCR.
-  - Hard circuit breaker: stop immediately on Colab allocation errors (`HTTP 503` / `outcome: 5`, zero blind retry loops) and run `colab stop --all` at wave end to preserve the 200.00 CU/month balance.
-  - Sync artifacts via Git + SHA-256 manifests (`data/MANIFEST.json`), never blocking interactive `drive.mount()`.
-  - Google Cloud Compute Engine / Vertex AI is NOT provisioned in this workspace; do not invoke `gcloud` unless the user explicitly enables GCP billing.
-- **Evidence & Epistemic Floor:** Follow `docs/RESEARCH_SPEC.md` Sections 6, 15, 16, and 20 strictly. Unverified datasets or claims MUST be marked `Belum dapat diverifikasi berdasarkan sumber yang tersedia.`
-- **Wave-Gated Execution (4 Sequential Feature Branches):**
-  - Wave 1 (`feat/wave-1-data-audit`): Artifacts 7, 8, 9 + real raw API fetch & SHA-256 manifest (`@ds` -> `@orchestrator` audit -> merge to `main`).
-  - Wave 2 (`feat/wave-2-policy-corpus`): Artifacts 4, 5, 6 (`@orchestrator` + `@ds` schema validation -> merge to `main`).
-  - Wave 3 (`feat/wave-3-design-method`): Artifacts 1, 2, 3, 10, 13 locked strictly to Wave 1-2 verified data (`@orchestrator` + `@ds` baseline protocol -> merge to `main`).
-  - Wave 4 (`feat/wave-4-redteam-decision`): Fresh-context Tier 2/3 adversarial Red Team (`handoff/FALSIFICATION_BRIEF.md`) -> Artifacts 11, 12, 14, 15 (`GO` / `CONDITIONAL GO` / `NO-GO`).
+- **No Local Heavy Compute:** Do NOT execute heavy Python scripts, dataset downloads, EDA, model training, or bulk OCR locally on the 15 GiB host. Route all compute execution to **Google Colab** via `colab-mcp` (paired to `notebooks/id_macrofinancial_regimes.ipynb`) or `colab run` / `colab exec`.
+- **Host Scope (Thin Only):** Local host handles only OpenBot orchestration, Git operations, lightweight file edits, and `verify-hygiene.sh`.
+- **Compute Unit & ToS Guardrail:** Default to **Colab CPU** runtimes; use GPU (`--gpu T4`/`L4`) only when explicitly justified by workload. Stop immediately on Colab allocation errors (`HTTP 503` / `outcome: 5`, zero blind retry loops). Run `colab stop --all` at the end of every CLI compute session.
+- **Progress Visibility & Drive Sync:** Treat this GitHub repository and `notebooks/id_macrofinancial_regimes.ipynb` as the single source of truth for progress tracking. Record raw dataset hashes and provenance in `data/MANIFEST.json`. Never run blocking interactive `drive.mount()` inside headless `colab run` or automated MCP turns; Drive sync runs only manually via the optional cell in the Colab browser tab.
+- **Verification Gate (`handoff/REVIEW.md`):** `@orchestrator` must verify that compute evidence bundles cite Colab execution (`colab run` / `colab exec` / `colab-mcp`), not local heavy `python3` / `uv run` execution.
