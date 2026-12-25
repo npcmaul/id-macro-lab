@@ -23,6 +23,7 @@ Indonesia Political Economy & Macrofinancial Regime Evolution workspace, managed
 │   ├── MANIFEST.json                          # SHA-256 raw dataset lineage
 │   └── raw/                                   # Raw data dir (large binaries gitignored)
 ├── docs/
+│   ├── COLAB_MCP_PROTOCOL.md                  # Full Colab, MCP, progress, and GCP boundary protocol
 │   ├── FEATURE_MAP.md                         # Indexed technical memory
 │   └── ROADMAP.md                             # Slice roadmap
 ├── handoff/
@@ -37,6 +38,12 @@ Indonesia Political Economy & Macrofinancial Regime Evolution workspace, managed
 │   └── test_leakage_guard.py                  # Starter leakage guard test
 └── pyproject.toml                             # python-ds starter config
 ```
+
+## Documentation
+
+- [AGENTS.md](AGENTS.md) - `agent-stack` v3.1 contract and hard Colab offload rule.
+- [docs/COLAB_MCP_PROTOCOL.md](docs/COLAB_MCP_PROTOCOL.md) - full Colab, `colab-mcp`, progress visibility, Drive, commit, and optional GCP protocol.
+- [notebooks/id_macrofinancial_regimes.ipynb](notebooks/id_macrofinancial_regimes.ipynb) - interactive Colab progress notebook.
 
 ## Quick Commands
 
