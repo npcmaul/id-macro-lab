@@ -1,0 +1,34 @@
+# Secrets & local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+auth.json
+openbot.db
+
+# Python / uv / tooling
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+mlruns/
+mlartifacts/
+
+# OS / editor noise
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Large binary raw downloads (track hashes & provenance in data/MANIFEST.json)
+data/raw/*.parquet
+data/raw/*.feather
+data/raw/*.zip
+data/raw/*.xlsx
+data/raw/*.xls
+data/raw/*.pdf
