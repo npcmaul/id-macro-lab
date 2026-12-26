@@ -1,6 +1,6 @@
 # Feature Map (`docs/FEATURE_MAP.md`)
 
-Materialized technical memory for `id-macrofinancial-regimes` (Wave 1 Slice `S1.1`).
+Materialized technical memory for `id-macrofinancial-regimes` (Wave 1 Slices `S1.1` & `S1.1g`).
 Strategic decisions live in `handoff/BRIEF.md` and `docs/ROADMAP.md`.
 
 ## 1. DX Foundations & Deterministic Bootstrap
@@ -27,6 +27,8 @@ Strategic decisions live in `handoff/BRIEF.md` and `docs/ROADMAP.md`.
 | CRISP-DM Colab Facade | `notebooks/id_macrofinancial_regimes.ipynb` | `nbformat` v4.5, 6 CRISP-DM stages | Fresh Colab bootstrap + non-destructive temp-dir run via `scripts/run_canonical_core.py` |
 | Parity & Leakage Tests | `tests/test_canonical_parity.py` | `pytest` | Verifies MANIFEST, zero 2026 rows, golden values, archive cross-check, interior leakage, BOM/CRLF round-trip |
 | Colab Proof Validator | `scripts/verify_colab_proof.py` | CLI returning `0` (PASS) or `2` (FAIL) | Fails closed if any `scripts/*.py` lacks a valid current-SHA Colab receipt |
+| Project Glossary & Crosswalk | `docs/GLOSSARY.md` | 4 bounded contexts, 4-column tables | Defines domain caveats, bilingual crosswalk, ID namespaces, and governance terms |
+| Glossary Drift-Guard Test | `tests/test_glossary_sync.py` | `pytest` (read-only) | Fails on missing canonical columns/enums, em/en dashes, or line-budget drift |
 
 ## 3. Critical Edge Cases, Invariants & Methodological Caveats
 

@@ -11,6 +11,7 @@ Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after `inte
 | ID | Wave | Branch | Slice | Depends On | Est. Scope | Status |
 |---|---|---|---|---|---|---|
 | `S1.1` | `W1` | `@ds` | Self-contained repo (`research/paket-riset-archive/` full mirror + `data/raw/` & `MANIFEST.json`, `scripts/run_canonical_core.py` parity vs. B14/B05/B07, thin 6-stage CRISP-DM `.ipynb`) | `-` | `<= 380` LoC | `PASS` |
+| `S1.1g` | `W1` | `@ds` | Project Glossary (`docs/GLOSSARY.md`: 4 bounded contexts, bilingual crosswalk, ID disambiguator, negative definitions) + drift-guard `tests/test_glossary_sync.py` | `S1.1` | `<= 150` LoC | `PASS` |
 | `S1.2` | `W1` | `@ds` | `Q2A`: Pre-registered `B11` (global vs. domestic variance share) + `B08` (quarterly data vintage & SHA-256 revision tracker) | `S1.1` | `<= 380` LoC | `TODO` |
 | `S1.3` | `W1` | `@ds` | `Q2B`: Pre-registered `B06` (external stress benchmarks) + ex-ante inflation-expectations real-rate check (`A29` mitigation) | `S1.2` | `<= 380` LoC | `TODO` |
 | `S1.4` | `W1` | `@ds` | `Q2C`: Pre-registered `B01` (policy stance vs. IMF SRD `S35` & `S28/S29/S38`) + `B03` (13 primary legal texts verification) | `S1.3` | `<= 350` LoC | `TODO` |
