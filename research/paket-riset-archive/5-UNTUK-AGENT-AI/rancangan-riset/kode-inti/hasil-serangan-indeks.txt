@@ -1,0 +1,27 @@
+== c6.py: kunci indeks dan uji dengan seri luar ==
+{"versi": "indeks-1.0", "dikunci": "2026-12-25", "sampel_parameter": "1991Q1-2025Q4", "indikator": ["infl", "pdb", "kurs", "kredit", "bunga"], "tanda": {"infl": 1.0, "pdb": -1.0, "kurs": 1.0, "kredit": -1.0, "bunga": 1.0}, "bobot": 0.2, "rata_rata": {"infl": 7.523728, "pdb": 4.782906, "kurs": 1.561711, "kredit": 5.135249, "bunga": 10.539548}, "simpangan_baku": {"infl": 8.362616, "pdb": 3.942526, "kurs": 9.736073, "kredit": 18.791513, "bunga": 8.827004}, "ambang_tertekan_persentil90_2003_2025": -0.0074}
+harga saham n 110 1998Q3 2025Q4 penuh -0.24 | tanpa 1997-99 n 104 -0.26 | 2003+ -0.16
+cadangan devisa n 140 1991Q1 2025Q4 penuh 0.01 | tanpa 1997-99 n 130 -0.02 | 2003+ -0.08
+buang satu indikator (Spearman penuh | tanpa 1997-99):
+ tanpa infl 0.93 | 0.91
+ tanpa pdb 0.86 | 0.82
+ tanpa kurs 0.93 | 0.92
+ tanpa kredit 0.87 | 0.87
+ tanpa bunga 0.86 | 0.83
+triwulan di atas ambang sejak 2003: ['2003Q1', '2005Q4', '2006Q1', '2006Q2', '2006Q3', '2008Q4', '2020Q2', '2020Q3', '2020Q4', '2021Q1']
+
+== c7.py: serangan pada pilihan indeks ==
+puncak dasar sejak 2003 ['2003Q1', '2005Q4', '2006Q1', '2006Q2', '2006Q3', '2008Q4', '2020Q2', '2020Q3', '2020Q4', '2021Q1']
+bunga sebagai selisih dari rata-rata 5 tahun: penuh 0.76 | tanpa 1997-99 0.70 | 2003+ 0.75 | 10 puncak yang sama 9
+bunga riil: penuh 0.84 | tanpa 1997-99 0.80 | 2003+ 0.72 | 10 puncak yang sama 6
+tanda kredit dibalik (kredit cepat = rentan): penuh 0.50 | tanpa 1997-99 0.52 | 2003+ 0.47 | 10 puncak yang sama 3
+kurs perubahan 4 triwulan: penuh 0.94 | tanpa 1997-99 0.92 | 2003+ 0.86 | 10 puncak yang sama 8
+standardisasi median dan MAD: penuh 0.96 | tanpa 1997-99 0.95 | 2003+ 0.95 | 10 puncak yang sama 8
+nilai ekstrem dipotong 5 persen: penuh 0.98 | tanpa 1997-99 0.98 | 2003+ 0.98 | 10 puncak yang sama 7
+1998Q3 indeks 3.90 {'infl': 1.18, 'pdb': 1.05, 'kurs': 0.29, 'kredit': 0.03, 'bunga': 1.35}
+2005Q4 indeks 0.24 {'infl': 0.21, 'pdb': 0.01, 'kurs': -0.03, 'kredit': 0.02, 'bunga': 0.03}
+2008Q4 indeks 0.19 {'infl': 0.07, 'pdb': -0.05, 'kurs': 0.32, 'kredit': -0.12, 'bunga': -0.03}
+2013Q4 indeks -0.04 {'infl': -0.0, 'pdb': -0.03, 'kurs': 0.16, 'kredit': -0.1, 'bunga': -0.07}
+2015Q3 indeks -0.01 {'infl': -0.02, 'pdb': -0.0, 'kurs': 0.08, 'kredit': -0.0, 'bunga': -0.07}
+2020Q2 indeks 0.33 {'infl': -0.13, 'pdb': 0.49, 'kurs': 0.07, 'kredit': 0.03, 'bunga': -0.14}
+rata-rata indeks per 5 tahun {1990: -0.09, 1995: 0.84, 2000: 0.12, 2005: -0.13, 2010: -0.3, 2015: -0.24, 2020: -0.17, 2025: -0.28}

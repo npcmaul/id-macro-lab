@@ -1,5 +1,83 @@
 {
   "schema_version": 1,
-  "description": "SHA-256 lineage manifest for raw datasets used in this project",
-  "artifacts": []
+  "description": "SHA-256 lineage manifest for canonical raw datasets (1991-2025 macro core, BIS credit 1976-2025, policy chronology, literature screening; 2026 holdout remains sealed in archive).",
+  "artifacts": [
+    {
+      "path": "data/raw/data_core_1991_2025.csv",
+      "sha256": "ba4951c8e952935a43c5465bba1c493ce038089afd57fc8e4e3bdc68ea93270b",
+      "bytes": 8477,
+      "rows": 140,
+      "period_coverage": "1991Q1-2025Q4",
+      "source_label": "research/paket-riset-archive/5-UNTUK-AGENT-AI/rancangan-riset/kode-inti/data-inti-1991-2025.csv",
+      "used_in_s11_numeric_core": true,
+      "numeric_series_ends_le_2025": true,
+      "contains_2026_metadata": false
+    },
+    {
+      "path": "data/raw/index_1_0_parameters.json",
+      "sha256": "aa563e1024598315f28619c69786825240a4b94968f1f0f0d5fce2915ec1ddf5",
+      "bytes": 570,
+      "rows": 1,
+      "period_coverage": "1991Q1-2025Q4",
+      "source_label": "research/paket-riset-archive/5-UNTUK-AGENT-AI/rancangan-riset/kode-inti/parameter-indeks.json",
+      "used_in_s11_numeric_core": true,
+      "numeric_series_ends_le_2025": true,
+      "contains_2026_metadata": false
+    },
+    {
+      "path": "data/raw/index_1_0_baseline.csv",
+      "sha256": "16414119647d60f8dac296bbc06df3902053dc9f88b8d1908bc4eff4e968be53",
+      "bytes": 2069,
+      "rows": 140,
+      "period_coverage": "1991Q1-2025Q4",
+      "source_label": "research/paket-riset-archive/5-UNTUK-AGENT-AI/rancangan-riset/kode-inti/indeks-1.0.csv",
+      "used_in_s11_numeric_core": true,
+      "numeric_series_ends_le_2025": true,
+      "contains_2026_metadata": false
+    },
+    {
+      "path": "data/raw/bis_credit_to_gdp_1976_2025.csv",
+      "sha256": "c7b42f5994895e276f15a26e08b24338479f4ad20f95bc2bd8bc2e2c9d333217",
+      "bytes": 3231,
+      "rows": 200,
+      "period_coverage": "1976Q1-2025Q4",
+      "source_label": "research/paket-riset-archive/5-UNTUK-AGENT-AI/rancangan-riset/eksplorasi/B05/QIDPAM770A.csv",
+      "used_in_s11_numeric_core": true,
+      "numeric_series_ends_le_2025": true,
+      "contains_2026_metadata": false
+    },
+    {
+      "path": "data/raw/bis_credit_nominal_1976_2025.csv",
+      "sha256": "3787d047c0b31a862fb1860f543d7725d0e8b2feed5a3e84d4f8febb19623dea",
+      "bytes": 5854,
+      "rows": 200,
+      "period_coverage": "1976Q1-2025Q4",
+      "source_label": "research/paket-riset-archive/5-UNTUK-AGENT-AI/rancangan-riset/eksplorasi/B05/CRDQIDAPABIS.csv",
+      "used_in_s11_numeric_core": true,
+      "numeric_series_ends_le_2025": true,
+      "contains_2026_metadata": false
+    },
+    {
+      "path": "data/raw/policy_episodes_v1.csv",
+      "sha256": "ceb66da3ee06869ec518e5fe1693780c32f6ba26d44a90407cf1629d6b0d51af",
+      "bytes": 7873,
+      "rows": 34,
+      "period_coverage": "1946-2026 chronology (P33 tagged 2026 unused; P34 2026-06-17 UU 4/2026 carries sepakat and MUST be excluded before S1.4 modeling)",
+      "source_label": "research/paket-riset-archive/5-UNTUK-AGENT-AI/rancangan-riset/pengodean/dataset-kebijakan-v1.csv",
+      "used_in_s11_numeric_core": false,
+      "numeric_series_ends_le_2025": null,
+      "contains_2026_metadata": true
+    },
+    {
+      "path": "data/raw/literature_screening.csv",
+      "sha256": "1fd3e097e985792b50fe85a51e0db4e4f5a299dad698a7648fc8948da19d0f08",
+      "bytes": 121461,
+      "rows": 469,
+      "period_coverage": "2007-2026 bibliography screening metadata (non-numeric; includes 55 rows referencing 2026, unused in S1.1 numeric core)",
+      "source_label": "research/paket-riset-archive/5-UNTUK-AGENT-AI/rancangan-riset/eksplorasi/B02/seleksi.csv",
+      "used_in_s11_numeric_core": false,
+      "numeric_series_ends_le_2025": null,
+      "contains_2026_metadata": true
+    }
+  ]
 }

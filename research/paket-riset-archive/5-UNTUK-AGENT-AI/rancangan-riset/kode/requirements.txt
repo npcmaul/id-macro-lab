@@ -1,0 +1,5 @@
+hmmlearn==0.3.3
+numpy==2.5.3
+pandas==3.0.5
+ruptures==1.1.10
+scikit-learn==1.10.0

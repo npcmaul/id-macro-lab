@@ -1,0 +1,60 @@
+bagian,versi,skala,jendela_atau_id,n_obs,triwulan_puncak,nilai_puncak,rata_rata_jendela,baseline_4q,baseline_8q,baseline_12q,pulih_4q,pulih_8q,pulih_12q,tw_8q,tr_8q,rapuh_antar_baseline,alasan_rapuh,nilai_kesimpulan,sama_tiga_versi,detail
+studi_kasus_dan_pemulihan,tingkat,skala_sendiri,1997Q3-1999Q4,140,1998Q3,3.904380,1.873132,-0.309831,-0.215948,-0.172370,29,29,28,1997Q3,2004Q4,tidak,,,,rentang=1991Q1-2025Q4;tw_4q=1997Q3;tw_12q=1997Q3;tr_4q=2004Q4;tr_12q=2004Q3
+studi_kasus_dan_pemulihan,tingkat,skala_sendiri,2020Q1-2021Q4,140,2020Q2,0.331892,-0.072703,-0.290722,-0.300534,-0.283979,18,>=24,18,2020Q1,,ya,beda_status,,,rentang=1991Q1-2025Q4;tw_4q=2020Q1;tw_12q=2020Q1;tr_4q=2024Q3;tr_12q=2024Q3
+studi_kasus_dan_pemulihan,indeks_1_0_csv,csv_terkunci,1997Q3-1999Q4,140,1998Q3,3.904400,1.873120,-0.309825,-0.215950,-0.172367,29,29,28,1997Q3,2004Q4,tidak,,,,rentang=1991Q1-2025Q4;tw_4q=1997Q3;tw_12q=1997Q3;tr_4q=2004Q4;tr_12q=2004Q3
+studi_kasus_dan_pemulihan,indeks_1_0_csv,csv_terkunci,2020Q1-2021Q4,140,2020Q2,0.331900,-0.072713,-0.290700,-0.300525,-0.283967,18,>=24,18,2020Q1,,ya,beda_status,,,rentang=1991Q1-2025Q4;tw_4q=2020Q1;tw_12q=2020Q1;tr_4q=2024Q3;tr_12q=2024Q3
+studi_kasus_dan_pemulihan,selisih,skala_sendiri,1997Q3-1999Q4,133,1998Q3,3.915413,1.745812,-0.345973,-0.264023,-0.228559,29,22,22,1997Q3,2003Q1,ya,selisih_durasi>4,,,rentang=1992Q4-2025Q4;tw_4q=1997Q3;tw_12q=1997Q3;tr_4q=2004Q4;tr_12q=2003Q1
+studi_kasus_dan_pemulihan,selisih,skala_sendiri,2020Q1-2021Q4,133,2020Q2,0.451703,0.060016,-0.171746,-0.187140,-0.176040,>=24,>=24,>=24,2020Q1,,tidak,,,,rentang=1992Q4-2025Q4;tw_4q=2020Q1;tw_12q=2020Q1;tr_4q=;tr_12q=
+studi_kasus_dan_pemulihan,riil,skala_sendiri,1997Q3-1999Q4,140,1998Q3,3.135915,1.496341,-0.135834,-0.105454,-0.102543,27,27,27,1997Q3,2004Q2,tidak,,,,rentang=1991Q1-2025Q4;tw_4q=1997Q3;tw_12q=1997Q3;tr_4q=2004Q2;tr_12q=2004Q2
+studi_kasus_dan_pemulihan,riil,skala_sendiri,2020Q1-2021Q4,140,2020Q2,0.431948,0.030052,-0.200389,-0.223502,-0.228439,9,9,9,2020Q1,2022Q2,tidak,,,,rentang=1991Q1-2025Q4;tw_4q=2020Q1;tw_12q=2020Q1;tr_4q=2022Q2;tr_12q=2022Q2
+studi_kasus_dan_pemulihan,selisih_skala_terkunci,skala_terkunci_param,1997Q3-1999Q4,133,1998Q3,3.969141,1.780617,-0.340409,-0.256921,-0.220726,29,22,22,1997Q3,2003Q1,ya,selisih_durasi>4,,,rentang=1992Q4-2025Q4;tw_4q=1997Q3;tw_12q=1997Q3;tr_4q=2004Q4;tr_12q=2003Q1
+studi_kasus_dan_pemulihan,selisih_skala_terkunci,skala_terkunci_param,2020Q1-2021Q4,133,2020Q2,0.464603,0.068652,-0.165285,-0.180496,-0.168930,>=24,>=24,>=24,2020Q1,,tidak,,,,rentang=1992Q4-2025Q4;tw_4q=2020Q1;tw_12q=2020Q1;tr_4q=;tr_12q=
+studi_kasus_dan_pemulihan,riil_skala_terkunci,skala_terkunci_param,1997Q3-1999Q4,140,1998Q3,3.135915,1.496341,-0.135834,-0.105454,-0.102543,27,27,27,1997Q3,2004Q2,tidak,,,,rentang=1991Q1-2025Q4;tw_4q=1997Q3;tw_12q=1997Q3;tr_4q=2004Q2;tr_12q=2004Q2
+studi_kasus_dan_pemulihan,riil_skala_terkunci,skala_terkunci_param,2020Q1-2021Q4,140,2020Q2,0.431948,0.030052,-0.200389,-0.223502,-0.228439,9,9,9,2020Q1,2022Q2,tidak,,,,rentang=1991Q1-2025Q4;tw_4q=2020Q1;tw_12q=2020Q1;tr_4q=2022Q2;tr_12q=2022Q2
+studi_kasus_dan_pemulihan,selisih_skala_terkunci_tak_dibulatkan,skala_terkunci_tak_dibulatkan,1997Q3-1999Q4,133,1998Q3,3.969141,1.780617,-0.340410,-0.256921,-0.220726,29,22,22,1997Q3,2003Q1,ya,selisih_durasi>4,,,rentang=1992Q4-2025Q4;tw_4q=1997Q3;tw_12q=1997Q3;tr_4q=2004Q4;tr_12q=2003Q1
+studi_kasus_dan_pemulihan,selisih_skala_terkunci_tak_dibulatkan,skala_terkunci_tak_dibulatkan,2020Q1-2021Q4,133,2020Q2,0.464603,0.068652,-0.165285,-0.180496,-0.168930,>=24,>=24,>=24,2020Q1,,tidak,,,,rentang=1992Q4-2025Q4;tw_4q=2020Q1;tw_12q=2020Q1;tr_4q=;tr_12q=
+studi_kasus_dan_pemulihan,riil_skala_terkunci_tak_dibulatkan,skala_terkunci_tak_dibulatkan,1997Q3-1999Q4,140,1998Q3,3.135915,1.496341,-0.135834,-0.105454,-0.102543,27,27,27,1997Q3,2004Q2,tidak,,,,rentang=1991Q1-2025Q4;tw_4q=1997Q3;tw_12q=1997Q3;tr_4q=2004Q2;tr_12q=2004Q2
+studi_kasus_dan_pemulihan,riil_skala_terkunci_tak_dibulatkan,skala_terkunci_tak_dibulatkan,2020Q1-2021Q4,140,2020Q2,0.431948,0.030052,-0.200389,-0.223502,-0.228439,9,9,9,2020Q1,2022Q2,tidak,,,,rentang=1991Q1-2025Q4;tw_4q=2020Q1;tw_12q=2020Q1;tr_4q=2022Q2;tr_12q=2022Q2
+kesimpulan_K,tingkat,skala_sendiri,K1:nilai_puncak_1997_lebih_tinggi_dari_2020_hampir_pasti,140,,,,,,,,,,,,,,ya,tidak_masuk_putusan_hampir_pasti,3.9044_vs_0.3319 (hampir_pasti_A25)
+kesimpulan_K,selisih,skala_sendiri,K1:nilai_puncak_1997_lebih_tinggi_dari_2020_hampir_pasti,133,,,,,,,,,,,,,,ya,tidak_masuk_putusan_hampir_pasti,3.9154_vs_0.4517 (hampir_pasti_A25)
+kesimpulan_K,riil,skala_sendiri,K1:nilai_puncak_1997_lebih_tinggi_dari_2020_hampir_pasti,140,,,,,,,,,,,,,,ya,tidak_masuk_putusan_hampir_pasti,3.1359_vs_0.4319 (hampir_pasti_A25)
+kesimpulan_K,selisih_skala_terkunci,skala_terkunci_param,K1:nilai_puncak_1997_lebih_tinggi_dari_2020_hampir_pasti,133,,,,,,,,,,,,,,ya,,3.9691_vs_0.4646 (hampir_pasti_A25)
+kesimpulan_K,riil_skala_terkunci,skala_terkunci_param,K1:nilai_puncak_1997_lebih_tinggi_dari_2020_hampir_pasti,140,,,,,,,,,,,,,,ya,,3.1359_vs_0.4319 (hampir_pasti_A25)
+kesimpulan_K,indeks_1_0_csv,csv_terkunci,K1:nilai_puncak_1997_lebih_tinggi_dari_2020_hampir_pasti,140,,,,,,,,,,,,,,ya,,3.9044_vs_0.3319 (hampir_pasti_A25)
+kesimpulan_K,tingkat,skala_sendiri,K2:rerata_jendela_1997_lebih_tinggi_dari_2020,140,,,,,,,,,,,,,,ya,ya,1.8731_vs_-0.0727
+kesimpulan_K,selisih,skala_sendiri,K2:rerata_jendela_1997_lebih_tinggi_dari_2020,133,,,,,,,,,,,,,,ya,ya,1.7458_vs_0.0600
+kesimpulan_K,riil,skala_sendiri,K2:rerata_jendela_1997_lebih_tinggi_dari_2020,140,,,,,,,,,,,,,,ya,ya,1.4963_vs_0.0301
+kesimpulan_K,selisih_skala_terkunci,skala_terkunci_param,K2:rerata_jendela_1997_lebih_tinggi_dari_2020,133,,,,,,,,,,,,,,ya,,1.7806_vs_0.0687
+kesimpulan_K,riil_skala_terkunci,skala_terkunci_param,K2:rerata_jendela_1997_lebih_tinggi_dari_2020,140,,,,,,,,,,,,,,ya,,1.4963_vs_0.0301
+kesimpulan_K,indeks_1_0_csv,csv_terkunci,K2:rerata_jendela_1997_lebih_tinggi_dari_2020,140,,,,,,,,,,,,,,ya,,1.8731_vs_-0.0727
+kesimpulan_K,tingkat,skala_sendiri,K3a:triwulan_puncak_1997_adalah_1998Q3,140,,,,,,,,,,,,,,ya,ya,1998Q3_vs_1998Q3
+kesimpulan_K,selisih,skala_sendiri,K3a:triwulan_puncak_1997_adalah_1998Q3,133,,,,,,,,,,,,,,ya,ya,1998Q3_vs_1998Q3
+kesimpulan_K,riil,skala_sendiri,K3a:triwulan_puncak_1997_adalah_1998Q3,140,,,,,,,,,,,,,,ya,ya,1998Q3_vs_1998Q3
+kesimpulan_K,selisih_skala_terkunci,skala_terkunci_param,K3a:triwulan_puncak_1997_adalah_1998Q3,133,,,,,,,,,,,,,,ya,,1998Q3_vs_1998Q3
+kesimpulan_K,riil_skala_terkunci,skala_terkunci_param,K3a:triwulan_puncak_1997_adalah_1998Q3,140,,,,,,,,,,,,,,ya,,1998Q3_vs_1998Q3
+kesimpulan_K,indeks_1_0_csv,csv_terkunci,K3a:triwulan_puncak_1997_adalah_1998Q3,140,,,,,,,,,,,,,,ya,,1998Q3_vs_1998Q3
+kesimpulan_K,tingkat,skala_sendiri,K3b:triwulan_puncak_2020_adalah_2020Q2,140,,,,,,,,,,,,,,ya,ya,2020Q2_vs_2020Q2
+kesimpulan_K,selisih,skala_sendiri,K3b:triwulan_puncak_2020_adalah_2020Q2,133,,,,,,,,,,,,,,ya,ya,2020Q2_vs_2020Q2
+kesimpulan_K,riil,skala_sendiri,K3b:triwulan_puncak_2020_adalah_2020Q2,140,,,,,,,,,,,,,,ya,ya,2020Q2_vs_2020Q2
+kesimpulan_K,selisih_skala_terkunci,skala_terkunci_param,K3b:triwulan_puncak_2020_adalah_2020Q2,133,,,,,,,,,,,,,,ya,,2020Q2_vs_2020Q2
+kesimpulan_K,riil_skala_terkunci,skala_terkunci_param,K3b:triwulan_puncak_2020_adalah_2020Q2,140,,,,,,,,,,,,,,ya,,2020Q2_vs_2020Q2
+kesimpulan_K,indeks_1_0_csv,csv_terkunci,K3b:triwulan_puncak_2020_adalah_2020Q2,140,,,,,,,,,,,,,,ya,,2020Q2_vs_2020Q2
+kesimpulan_K,tingkat,skala_sendiri,K4:pulih_1997Q3_baseline_8q_lebih_dari_12q,140,,,,,,,,,,,,,,ya,ya,8q=29
+kesimpulan_K,selisih,skala_sendiri,K4:pulih_1997Q3_baseline_8q_lebih_dari_12q,133,,,,,,,,,,,,,,ya,ya,8q=22
+kesimpulan_K,riil,skala_sendiri,K4:pulih_1997Q3_baseline_8q_lebih_dari_12q,140,,,,,,,,,,,,,,ya,ya,8q=27
+kesimpulan_K,selisih_skala_terkunci,skala_terkunci_param,K4:pulih_1997Q3_baseline_8q_lebih_dari_12q,133,,,,,,,,,,,,,,ya,,8q=22
+kesimpulan_K,riil_skala_terkunci,skala_terkunci_param,K4:pulih_1997Q3_baseline_8q_lebih_dari_12q,140,,,,,,,,,,,,,,ya,,8q=27
+kesimpulan_K,indeks_1_0_csv,csv_terkunci,K4:pulih_1997Q3_baseline_8q_lebih_dari_12q,140,,,,,,,,,,,,,,ya,,8q=29
+kesimpulan_K,tingkat,skala_sendiri,K5:2020Q1_baseline_8q_tersensor_sampai_2025Q4,140,,,,,,,,,,,,,,ya,tidak,8q=>=24
+kesimpulan_K,selisih,skala_sendiri,K5:2020Q1_baseline_8q_tersensor_sampai_2025Q4,133,,,,,,,,,,,,,,ya,tidak,8q=>=24
+kesimpulan_K,riil,skala_sendiri,K5:2020Q1_baseline_8q_tersensor_sampai_2025Q4,140,,,,,,,,,,,,,,tidak,tidak,8q=9
+kesimpulan_K,selisih_skala_terkunci,skala_terkunci_param,K5:2020Q1_baseline_8q_tersensor_sampai_2025Q4,133,,,,,,,,,,,,,,ya,,8q=>=24
+kesimpulan_K,riil_skala_terkunci,skala_terkunci_param,K5:2020Q1_baseline_8q_tersensor_sampai_2025Q4,140,,,,,,,,,,,,,,tidak,,8q=9
+kesimpulan_K,indeks_1_0_csv,csv_terkunci,K5:2020Q1_baseline_8q_tersensor_sampai_2025Q4,140,,,,,,,,,,,,,,ya,,8q=>=24
+kesimpulan_K,tingkat,skala_sendiri,K6:pulih_1997Q3_lebih_lama_dari_2020Q1_pada_4_8_12q,140,,,,,,,,,,,,,,belum_dapat_diputuskan,tidak,"4/8/12=ya,belum_dapat_diputuskan,ya"
+kesimpulan_K,selisih,skala_sendiri,K6:pulih_1997Q3_lebih_lama_dari_2020Q1_pada_4_8_12q,133,,,,,,,,,,,,,,tidak,tidak,"4/8/12=belum_dapat_diputuskan,tidak,tidak"
+kesimpulan_K,riil,skala_sendiri,K6:pulih_1997Q3_lebih_lama_dari_2020Q1_pada_4_8_12q,140,,,,,,,,,,,,,,ya,tidak,"4/8/12=ya,ya,ya"
+kesimpulan_K,selisih_skala_terkunci,skala_terkunci_param,K6:pulih_1997Q3_lebih_lama_dari_2020Q1_pada_4_8_12q,133,,,,,,,,,,,,,,tidak,,"4/8/12=belum_dapat_diputuskan,tidak,tidak"
+kesimpulan_K,riil_skala_terkunci,skala_terkunci_param,K6:pulih_1997Q3_lebih_lama_dari_2020Q1_pada_4_8_12q,140,,,,,,,,,,,,,,ya,,"4/8/12=ya,ya,ya"
+kesimpulan_K,indeks_1_0_csv,csv_terkunci,K6:pulih_1997Q3_lebih_lama_dari_2020Q1_pada_4_8_12q,140,,,,,,,,,,,,,,belum_dapat_diputuskan,,"4/8/12=ya,belum_dapat_diputuskan,ya"
+putusan_utama,tingkat_selisih_riil,skala_sendiri_c7,K2_K3a_K3b_K4_K5_K6,140/133/140,,,,,,,,,,,,,,berubah,tidak,"berubah=K5,K6;selisih_pembulatan_maks_tingkat_vs_csv=0.000050"

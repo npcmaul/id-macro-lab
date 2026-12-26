@@ -46,7 +46,8 @@ def test_bit_identical_runs_passes_deterministic_and_catches_drift() -> None:
         report_path = Path(tmp) / "metrics.json"
 
         def stable_run() -> Path:
-            report_path.write_text(json.dumps({"seed": 42, "auc": 0.91}, sort_keys=True), encoding="utf-8")
+            payload = json.dumps({"seed": 42, "auc": 0.91}, sort_keys=True)
+            report_path.write_text(payload, encoding="utf-8")
             return report_path
 
         digest = assert_bit_identical_runs(stable_run)
@@ -72,7 +73,10 @@ def test_no_test_leakage_passes_train_only_fit_and_catches_leaky_fit() -> None:
     train_rows: list[dict[str, Any]] = [{"x": 1.0}, {"x": 3.0}, {"x": 5.0}]
     test_rows: list[dict[str, Any]] = [{"x": 2.0}, {"x": 4.0}]
 
-    def train_only_scaler(train: list[dict[str, Any]], _test: list[dict[str, Any]]) -> dict[str, Any]:
+    def train_only_scaler(
+        train: list[dict[str, Any]],
+        _test: list[dict[str, Any]],
+    ) -> dict[str, Any]:
         vals = [float(r["x"]) for r in train]
         return {"mean": sum(vals) / len(vals)}
 

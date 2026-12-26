@@ -1,0 +1,3 @@
+domain: alpha 0.882 (rentang 95% 0.75 sampai 1.00), n=34, lolos 0,67: True, beda: P04, P06, P24
+sikap_makro: alpha 0.749 (rentang 95% 0.55 sampai 0.91), n=34, lolos 0,67: True, beda: P01, P07, P16, P19, P23, P33
+arah_aturan: alpha 0.605 (rentang 95% 0.37 sampai 0.80), n=34, lolos 0,67: False, beda: P01, P03, P06, P07, P22, P29, P30, P32, P33, P34

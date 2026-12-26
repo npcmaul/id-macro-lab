@@ -1,0 +1,10 @@
+ukuran_bunga,versi_kredit,skala,n_obs,puncak_1997,nilai_puncak_1997,rerata_1997,pulih_1997_4_8_12q,rapuh_1997,puncak_2020,nilai_puncak_2020,rerata_2020,pulih_2020_4_8_12q,rapuh_2020,K1_hampir_pasti,K2,K3a,K3b,K4,K5,K6,irisan_top10_vs_tingkat_terkunci,spearman_penuh_vs_tingkat_terkunci,k_berubah_jika_skala_terkunci
+tingkat,terkunci,skala_sendiri_c7,140,1998Q3,3.904380,1.873132,29/29/28,tidak,2020Q2,0.331892,-0.072703,18/>=24/18,ya,ya,ya,ya,ya,ya,ya,belum_dapat_diputuskan,10,1.000000,tidak_ada
+tingkat,tanda_kredit_dibalik,skala_sendiri_c7,140,1998Q3,3.844477,1.366444,7/7/7,tidak,2020Q2,0.265317,-0.165471,5/5/5,tidak,ya,ya,ya,ya,tidak,tidak,ya,3,0.500833,tidak_ada
+tingkat,tanpa_kredit,skala_sendiri_c7,140,1998Q3,4.843036,2.024735,38/9/9,ya,2020Q2,0.373256,-0.148859,5/5/5,tidak,ya,ya,ya,ya,tidak,tidak,ya,7,0.868969,tidak_ada
+selisih,terkunci,skala_sendiri_c7,133,1998Q3,3.915413,1.745812,29/22/22,ya,2020Q2,0.451703,0.060016,>=24/>=24/>=24,tidak,ya,ya,ya,ya,ya,ya,tidak,9,0.757302,tidak_ada
+selisih,tanda_kredit_dibalik,skala_sendiri_c7,133,1998Q3,3.863371,1.255764,7/7/7,tidak,2020Q2,0.393121,-0.024244,5/5/5,tidak,ya,ya,ya,ya,tidak,tidak,ya,4,0.193856,tidak_ada
+selisih,tanpa_kredit,skala_sendiri_c7,133,1998Q3,4.861740,1.875985,8/8/8,tidak,2020Q2,0.528015,0.022358,>=24/5/5,ya,ya,ya,ya,ya,tidak,tidak,tidak,7,0.452480,tidak_ada
+riil,terkunci,skala_sendiri_c7,140,1998Q3,3.135915,1.496341,27/27/27,tidak,2020Q2,0.431948,0.030052,9/9/9,tidak,ya,ya,ya,ya,ya,tidak,ya,6,0.835879,tidak_ada
+riil,tanda_kredit_dibalik,skala_sendiri_c7,140,1998Q3,3.076012,0.989652,7/7/7,tidak,2020Q2,0.365373,-0.062715,5/5/5,tidak,ya,ya,ya,ya,tidak,tidak,ya,4,0.367882,tidak_ada
+riil,tanpa_kredit,skala_sendiri_c7,140,1998Q3,3.882455,1.553746,23/23/23,tidak,2020Q2,0.498326,-0.020414,5/5/7,tidak,ya,ya,ya,ya,ya,tidak,ya,6,0.739253,tidak_ada

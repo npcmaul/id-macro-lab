@@ -1,0 +1,40 @@
+bagian,versi_indeks,jendela_atau_id,triwulan_puncak,nilai_puncak,rata_rata_jendela,pulih_4q,pulih_8q,pulih_12q,rapuh_antar_baseline,alasan_rapuh,irisan_top10_2003_vs_terkunci,bertahan_semua_versi,detail
+studi_kasus_e3,terkunci,1997Q3-1999Q4,1998Q3,3.904400,1.873120,29,29,28,tidak,,10,,korelasi_spearman_vs_terkunci=1.0000
+studi_kasus_e3,terkunci,2020Q1-2021Q4,2020Q2,0.331900,-0.072713,18,>=24,18,ya,beda_status,10,,korelasi_spearman_vs_terkunci=1.0000
+top10_sejak_2003_e3,terkunci,2003Q1-2025Q4,2020Q2,0.331900,,,,,,,10,,2020Q2:0.3319;2005Q4:0.2446;2006Q3:0.2368;2006Q2:0.2243;2008Q4:0.1912;2006Q1:0.1518;2020Q3:0.0730;2020Q4:0.0618;2021Q1:0.0370;2003Q1:-0.0070
+studi_kasus_e3,tanda_kredit_dibalik,1997Q3-1999Q4,1998Q3,3.844477,1.366444,7,7,7,tidak,,3,,korelasi_spearman_vs_terkunci=0.5008
+studi_kasus_e3,tanda_kredit_dibalik,2020Q1-2021Q4,2020Q2,0.265317,-0.165471,5,5,5,tidak,,3,,korelasi_spearman_vs_terkunci=0.5008
+top10_sejak_2003_e3,tanda_kredit_dibalik,2003Q1-2025Q4,2008Q4,0.426517,,,,,,,3,,2008Q4:0.4265;2020Q2:0.2653;2005Q4:0.2000;2013Q4:0.1549;2008Q3:0.1457;2009Q1:0.1447;2013Q3:0.1239;2004Q2:0.1221;2005Q3:0.1173;2008Q2:0.0869
+studi_kasus_e3,tanpa_kredit,1997Q3-1999Q4,1998Q3,4.843036,2.024735,38,9,9,ya,selisih_durasi>4,7,,korelasi_spearman_vs_terkunci=0.8690
+studi_kasus_e3,tanpa_kredit,2020Q1-2021Q4,2020Q2,0.373256,-0.148859,5,5,5,tidak,,7,,korelasi_spearman_vs_terkunci=0.8690
+top10_sejak_2003_e3,tanpa_kredit,2003Q1-2025Q4,2008Q4,0.386046,,,,,,,7,,2008Q4:0.3860;2020Q2:0.3733;2005Q4:0.2779;2006Q2:0.1430;2006Q3:0.1278;2013Q4:0.0740;2006Q1:0.0607;2020Q3:0.0596;2009Q1:0.0431;2013Q3:0.0315
+studi_kasus_e3,terkunci_tak_dibulatkan,1997Q3-1999Q4,1998Q3,3.904380,1.873132,29,29,28,tidak,,10,,korelasi_spearman_vs_terkunci=1.0000
+studi_kasus_e3,terkunci_tak_dibulatkan,2020Q1-2021Q4,2020Q2,0.331892,-0.072703,18,>=24,18,ya,beda_status,10,,korelasi_spearman_vs_terkunci=1.0000
+top10_sejak_2003_e3,terkunci_tak_dibulatkan,2003Q1-2025Q4,2020Q2,0.331892,,,,,,,10,,2020Q2:0.3319;2005Q4:0.2446;2006Q3:0.2368;2006Q2:0.2243;2008Q4:0.1912;2006Q1:0.1518;2020Q3:0.0730;2020Q4:0.0618;2021Q1:0.0370;2003Q1:-0.0070
+kesimpulan_e4,terkunci,C1:puncak_1997_lebih_tinggi_dari_2020,,,,,,,,,,ya,hasil=ya (3.9044_vs_0.3319)
+kesimpulan_e4,tanda_kredit_dibalik,C1:puncak_1997_lebih_tinggi_dari_2020,,,,,,,,,,ya,hasil=ya (3.8445_vs_0.2653)
+kesimpulan_e4,tanpa_kredit,C1:puncak_1997_lebih_tinggi_dari_2020,,,,,,,,,,ya,hasil=ya (4.8430_vs_0.3733)
+kesimpulan_e4,terkunci,C2:rerata_jendela_1997_lebih_tinggi_dari_2020,,,,,,,,,,ya,hasil=ya (1.8731_vs_-0.0727)
+kesimpulan_e4,tanda_kredit_dibalik,C2:rerata_jendela_1997_lebih_tinggi_dari_2020,,,,,,,,,,ya,hasil=ya (1.3664_vs_-0.1655)
+kesimpulan_e4,tanpa_kredit,C2:rerata_jendela_1997_lebih_tinggi_dari_2020,,,,,,,,,,ya,hasil=ya (2.0247_vs_-0.1489)
+kesimpulan_e4,terkunci,C3a:triwulan_puncak_1997_sama_dengan_terkunci,,,,,,,,,,ya,hasil=ya (1998Q3_vs_1998Q3)
+kesimpulan_e4,tanda_kredit_dibalik,C3a:triwulan_puncak_1997_sama_dengan_terkunci,,,,,,,,,,ya,hasil=ya (1998Q3_vs_1998Q3)
+kesimpulan_e4,tanpa_kredit,C3a:triwulan_puncak_1997_sama_dengan_terkunci,,,,,,,,,,ya,hasil=ya (1998Q3_vs_1998Q3)
+kesimpulan_e4,terkunci,C3b:triwulan_puncak_2020_sama_dengan_terkunci,,,,,,,,,,ya,hasil=ya (2020Q2_vs_2020Q2)
+kesimpulan_e4,tanda_kredit_dibalik,C3b:triwulan_puncak_2020_sama_dengan_terkunci,,,,,,,,,,ya,hasil=ya (2020Q2_vs_2020Q2)
+kesimpulan_e4,tanpa_kredit,C3b:triwulan_puncak_2020_sama_dengan_terkunci,,,,,,,,,,ya,hasil=ya (2020Q2_vs_2020Q2)
+kesimpulan_e4,terkunci,C4:lama_pulih_1997_baseline_8q_lebih_dari_12q,,,,,,,,,,tidak,hasil=ya (8q=29)
+kesimpulan_e4,tanda_kredit_dibalik,C4:lama_pulih_1997_baseline_8q_lebih_dari_12q,,,,,,,,,,tidak,hasil=tidak (8q=7)
+kesimpulan_e4,tanpa_kredit,C4:lama_pulih_1997_baseline_8q_lebih_dari_12q,,,,,,,,,,tidak,hasil=tidak (8q=9)
+kesimpulan_e4,terkunci,C5:2020_baseline_8q_tersensor_sampai_2025q4,,,,,,,,,,tidak,hasil=ya (8q=>=24)
+kesimpulan_e4,tanda_kredit_dibalik,C5:2020_baseline_8q_tersensor_sampai_2025q4,,,,,,,,,,tidak,hasil=tidak (8q=5)
+kesimpulan_e4,tanpa_kredit,C5:2020_baseline_8q_tersensor_sampai_2025q4,,,,,,,,,,tidak,hasil=tidak (8q=5)
+kesimpulan_e4,terkunci,C6:1997_pasti_lebih_lama_dari_2020_pada_4_8_12q,,,,,,,,,,tidak,"hasil=tidak_pasti (4/8/12=ya,tidak_pasti,ya)"
+kesimpulan_e4,tanda_kredit_dibalik,C6:1997_pasti_lebih_lama_dari_2020_pada_4_8_12q,,,,,,,,,,tidak,"hasil=ya (4/8/12=ya,ya,ya)"
+kesimpulan_e4,tanpa_kredit,C6:1997_pasti_lebih_lama_dari_2020_pada_4_8_12q,,,,,,,,,,tidak,"hasil=ya (4/8/12=ya,ya,ya)"
+kesimpulan_e4,terkunci,C7:tidak_rapuh_antar_baseline_pada_1997_dan_2020,,,,,,,,,,tidak,hasil=tidak (1997=tidak();2020=ya(beda_status))
+kesimpulan_e4,tanda_kredit_dibalik,C7:tidak_rapuh_antar_baseline_pada_1997_dan_2020,,,,,,,,,,tidak,hasil=ya (1997=tidak();2020=tidak())
+kesimpulan_e4,tanpa_kredit,C7:tidak_rapuh_antar_baseline_pada_1997_dan_2020,,,,,,,,,,tidak,hasil=tidak (1997=ya(selisih_durasi>4);2020=tidak())
+kesimpulan_e4,terkunci,C8:irisan_top10_2003_minimal_8_dari_10,,,,,,,,,,tidak,hasil=ya (irisan=10/10)
+kesimpulan_e4,tanda_kredit_dibalik,C8:irisan_top10_2003_minimal_8_dari_10,,,,,,,,,,tidak,hasil=tidak (irisan=3/10)
+kesimpulan_e4,tanpa_kredit,C8:irisan_top10_2003_minimal_8_dari_10,,,,,,,,,,tidak,hasil=tidak (irisan=7/10)

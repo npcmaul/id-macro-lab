@@ -1,0 +1,18 @@
+
+# komponen utama bobot [ 0.59 -0.53  0.03 -0.18  0.58] puncak ['1998Q3', '1998Q4', '1998Q2', '1999Q1', '1999Q2', '1998Q1']
+buang 1997-99 (pearson,spearman) pada triwulan sisa (np.float64(0.48), np.float64(0.58)) bobot [0.61 0.47 0.06 0.12 0.62]
+buang 2008-09 (pearson,spearman) pada triwulan sisa (np.float64(1.0), np.float64(1.0)) bobot [ 0.59 -0.53  0.03 -0.18  0.58]
+buang 2013-15 (pearson,spearman) pada triwulan sisa (np.float64(1.0), np.float64(1.0)) bobot [ 0.59 -0.53  0.04 -0.18  0.58]
+buang 2020-21 (pearson,spearman) pada triwulan sisa (np.float64(1.0), np.float64(1.0)) bobot [ 0.58 -0.55  0.03 -0.18  0.57]
+estimasi 2003+ vs penuh, triwulan 2003+ (np.float64(0.36), np.float64(0.48))
+MAE {'rw': np.float64(0.114), 'ar1': np.float64(0.13)}
+2008Q4 persentil sejak 2003 0.9 | 2013Q4 persentil sejak 2003 0.74 | 2015Q3 persentil sejak 2003 0.85 | 2020Q2 persentil sejak 2003 0.97 | 
+# bobot sama bobot [ 0.2 -0.2  0.2 -0.2  0.2] puncak ['1998Q3', '1999Q1', '1998Q4', '1998Q1', '1998Q2', '1999Q2']
+buang 1997-99 (pearson,spearman) pada triwulan sisa (np.float64(0.99), np.float64(0.99)) bobot [ 0.2 -0.2  0.2 -0.2  0.2]
+buang 2008-09 (pearson,spearman) pada triwulan sisa (np.float64(1.0), np.float64(1.0)) bobot [ 0.2 -0.2  0.2 -0.2  0.2]
+buang 2013-15 (pearson,spearman) pada triwulan sisa (np.float64(1.0), np.float64(1.0)) bobot [ 0.2 -0.2  0.2 -0.2  0.2]
+buang 2020-21 (pearson,spearman) pada triwulan sisa (np.float64(1.0), np.float64(1.0)) bobot [ 0.2 -0.2  0.2 -0.2  0.2]
+estimasi 2003+ vs penuh, triwulan 2003+ (np.float64(0.97), np.float64(0.98))
+MAE {'rw': np.float64(0.071), 'ar1': np.float64(0.073)}
+2008Q4 persentil sejak 2003 0.96 | 2013Q4 persentil sejak 2003 0.88 | 2015Q3 persentil sejak 2003 0.89 | 2020Q2 persentil sejak 2003 1.0 | 
+PCA vs bobot sama (np.float64(0.96), np.float64(0.92)) 2003+ (np.float64(0.9), np.float64(0.83))

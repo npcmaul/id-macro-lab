@@ -1,0 +1,35 @@
+{
+ "versi": "indeks-1.0",
+ "dikunci": "2026-12-25",
+ "sampel_parameter": "1991Q1-2025Q4",
+ "indikator": [
+  "infl",
+  "pdb",
+  "kurs",
+  "kredit",
+  "bunga"
+ ],
+ "tanda": {
+  "infl": 1.0,
+  "pdb": -1.0,
+  "kurs": 1.0,
+  "kredit": -1.0,
+  "bunga": 1.0
+ },
+ "bobot": 0.2,
+ "rata_rata": {
+  "infl": 7.523728,
+  "pdb": 4.782906,
+  "kurs": 1.561711,
+  "kredit": 5.135249,
+  "bunga": 10.539548
+ },
+ "simpangan_baku": {
+  "infl": 8.362616,
+  "pdb": 3.942526,
+  "kurs": 9.736073,
+  "kredit": 18.791513,
+  "bunga": 8.827004
+ },
+ "ambang_tertekan_persentil90_2003_2025": -0.0074
+}

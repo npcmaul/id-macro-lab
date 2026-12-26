@@ -1,0 +1,27 @@
+id,tanggal,alat,string,hasil_relevan
+L01,2026-12-25,WebSearch,Indonesia policy database historical economic policy reform dataset coded 1945 OR 1950 OR 1966 presidents cabinets narrative dataset,Tidak ada dataset serupa. Satu repositori GitHub belum terbaca: Leon24k/indonesia-in-data
+L02,2026-12-25,WebSearch,Markov switching regime Indonesia financial conditions index 1997 crisis robustness excluding Asian crisis macrofinancial regimes,Beberapa studi Markov-switching. Uji buang krisis tidak terlihat pada judul dan abstrak
+L03,2026-12-25,WebSearch,indeks tekanan keuangan Indonesia financial stress index pembentukan bobot sama komponen utama krisis 1998 2008 2020 jurnal garuda sinta,S31
+L04,2026-12-25,WebSearch,financial reform database Abiad Detragiache Tressel Indonesia index 1973-2005 narrative policy dataset update Omori Indonesia,"S26, S27"
+L05,2026-12-25,WebSearch,iMaPP macroprudential policy database Indonesia measures 1990 onwards Alam et al. narrative tightening loosening coding,S29
+L06,2026-12-25,WebSearch,narrative identification fiscal OR tax policy shocks Indonesia dataset legislated changes,S28
+L07,2026-12-25,WebSearch,Indonesia business cycle dating OR regime identification quarterly GDP inflation exchange rate hidden Markov 1990-2020 sensitivity Asian financial crisis outlier,"S32, S33, S34"
+L08,2026-12-25,WebSearch,episode kebijakan ekonomi Indonesia sejak 1945 periodisasi kebijakan moneter fiskal dataset kronologi analisis kuantitatif rezim jurnal,Hanya tulisan naratif
+L09,2026-12-25,WebSearch,large language model second coder intercoder reliability policy text annotation human validation Krippendorff alpha LLM agreement limitations,S30
+L10,2026-12-25,WebSearch,single coder content analysis intra-coder reliability test-retest interval acceptable thesis one researcher coding stability Krippendorff,"Watts dan Finkenstaedt-Quinn, metode reliabilitas"
+L11,2026-12-25,"OpenAlex, Crossref, DOAJ","Q1 sampai Q14 dan telusur sitasi, lihat eksplorasi/B02/alur-pencarian.csv","1.054 catatan unik, 82 masuk"
+L12,2026-12-25,WebSearch,Giuliano Mishra Spilimbergo Democracy and Reforms new dataset economic reforms Indonesia,S36
+L13,2026-12-25,WebSearch,Alesina Furceri Ostry Papageorgiou Quinn Structural Reforms and Elections database Indonesia,S35
+L14,2026-12-25,WebSearch,Ilzetzki Reinhart Rogoff exchange rate regime classification Indonesia country chronologies,S37
+L15,2026-12-25,WebSearch extended,cross-country policy reform dataset multiple domains 1950-2020 Indonesia coded policy changes announcement dates,Tidak ada dataset baru
+L16,2026-12-25,WebSearch,dataset paket kebijakan ekonomi Indonesia 1966-2020 deregulasi kodifikasi indeks reformasi,"Laporan CSIS 2017, naratif"
+L17,2026-12-25,WebSearch extended,Indonesia business cycle OR financial cycle re-estimate excluding 1997-1999 outlier regime sensitivity,Tidak ada uji buang krisis
+L18,2026-12-25,WebSearch,Markov switching siklus bisnis Indonesia sampel tanpa krisis 1998,"S42, krisis tidak dibuang"
+L19,2026-12-26,WebSearch,"Reinhart Rogoff ""Recovery from Financial Crises: Evidence from 100 Episodes"" Indonesia 1997 years to recover per capita GDP",Lampiran daring memuat Indonesia 1997: 8 tahun dari puncak ke pemulihan. Lihat eksplorasi/B14/audit.md
+L20,2026-12-26,WebSearch,Indonesia real GDP level regained pre-crisis 1997 level year recovery slower than Korea Thailand Malaysia IMF,"Makalah Booth, LSE: PDB per kapita melewati tingkat 1997 pada 2004. Lihat eksplorasi/B14/audit.md"
+L21,2026-12-26,WebSearch,"real credit growth lags business cycle recession credit growth remains positive ""credit"" lagging indicator output emerging markets creditless recovery evidence",BIS WP 416 dibuka: kredit tidak berkorelasi dengan pertumbuhan pada dua tahun pertama pemulihan. Lihat eksplorasi/B05/audit.md
+L22,2026-12-26,WebSearch,"Indonesia 1998 bank credit increase rupiah depreciation foreign currency loans valuation effect real credit constant exchange rate ""credit crunch"" Indonesia share of foreign currency loans",Porsi valas dalam kredit tidak ditemukan
+L23,2026-12-26,WebSearch,"""financial conditions index"" ""nominal interest rate"" OR ""real interest rate"" ""ex-post"" OR ""inflation"" secular decline trend bias FCI",Gambaran konsep bias tren sekuler dan bunga riil eks-post pada FCI
+L24,2026-12-26,WebSearch,"""ex-post real interest rate"" inflation shock ""misleading"" OR ""bias"" OR ""ex-ante"" monetary conditions index emerging markets Indonesia",Gambaran konsep distorsi bunga riil eks-post saat syok inflasi
+L25,2026-12-26,WebSearch,"site:imf.org ""financial conditions"" ""interest rate"" ""Asia"" OR ""Indonesia"" real nominal FCI working paper pdf",IMF WP/11/170 ditemukan tetapi PDF diblokir HTTP 403; tidak dikutip sebagai naskah dibaca
+L26,2026-12-26,WebSearch,"site:bis.org ""ex-post"" ""ex-ante"" ""real interest rate"" OR ""financial conditions index"" ""nominal"" trend inflation pdf",BIS WP 777 (Borio dkk. 2019) dibuka dan diverifikasi pada hlm. 2-3 dan Grafik 1. Lihat eksplorasi/B07/audit.md
