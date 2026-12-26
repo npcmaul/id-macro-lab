@@ -1,0 +1,510 @@
+{
+  "b05_summary": {
+    "basel_non_pre_gt10_share": 0.25,
+    "basel_non_pre_gt2_share": 0.3804,
+    "basel_pre_shock_gt10_share": 0.2083,
+    "basel_pre_shock_gt2_share": 0.5833,
+    "conclusions_by_credit": {
+      "C1": {
+        "flipped": "yes",
+        "holds_all_3": "yes",
+        "locked": "yes",
+        "no_credit": "yes"
+      },
+      "C2": {
+        "flipped": "yes",
+        "holds_all_3": "yes",
+        "locked": "yes",
+        "no_credit": "yes"
+      },
+      "C3a": {
+        "flipped": "yes",
+        "holds_all_3": "yes",
+        "locked": "yes",
+        "no_credit": "yes"
+      },
+      "C3b": {
+        "flipped": "yes",
+        "holds_all_3": "yes",
+        "locked": "yes",
+        "no_credit": "yes"
+      },
+      "C4": {
+        "flipped": "no",
+        "holds_all_3": "no",
+        "locked": "yes",
+        "no_credit": "no"
+      },
+      "C5": {
+        "flipped": "no",
+        "holds_all_3": "no",
+        "locked": "yes",
+        "no_credit": "no"
+      },
+      "C6": {
+        "flipped": "yes",
+        "holds_all_3": "no",
+        "locked": "undecided",
+        "no_credit": "yes"
+      },
+      "C7": {
+        "flipped": "yes",
+        "holds_all_3": "no",
+        "locked": "no",
+        "no_credit": "no"
+      },
+      "C8": {
+        "flipped": "no",
+        "holds_all_3": "no",
+        "locked": "yes",
+        "no_credit": "no"
+      }
+    },
+    "conclusions_hold_all_3": {
+      "C1": "yes",
+      "C2": "yes",
+      "C3a": "yes",
+      "C3b": "yes",
+      "C4": "no",
+      "C5": "no",
+      "C6": "no",
+      "C7": "no",
+      "C8": "no"
+    },
+    "decomp_1997q2_1998q2": {
+      "approx_real_gdp_pct": -12.6012,
+      "delta_pp": 80.8,
+      "lmdi_credit_pp": 114.8605,
+      "lmdi_gdp_pp": -34.0605,
+      "log_real_gdp_yoy_pct": -13.4689,
+      "ratio_end": 164.0,
+      "ratio_start": 83.2
+    },
+    "disagree_move_count": 40,
+    "disagree_sign_count": 21
+  },
+  "b07_summary": {
+    "by_rate": {
+      "gap": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3a": "yes",
+        "K3b": "yes",
+        "K4": "yes",
+        "K5": "yes",
+        "K6": "no"
+      },
+      "level": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3a": "yes",
+        "K3b": "yes",
+        "K4": "yes",
+        "K5": "yes",
+        "K6": "undecided"
+      },
+      "real": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3a": "yes",
+        "K3b": "yes",
+        "K4": "yes",
+        "K5": "no",
+        "K6": "yes"
+      }
+    },
+    "changed_conclusions": [
+      "K5",
+      "K6"
+    ],
+    "net_infl_coef_per_1pp": -0.032127,
+    "verdict": "changes"
+  },
+  "b14_summary": {
+    "locked_1997_4_8_12": "29/29/28",
+    "locked_2020_4_8_12": "18/>=24/18",
+    "pool_counts": {
+      "clean": 72,
+      "literal": 94,
+      "strict_8": 40
+    },
+    "rows_indicator": 120,
+    "verdict_counts_8q": {
+      "ordinary": 20,
+      "undecided": 19,
+      "unusual": 1
+    }
+  },
+  "grid_9versions": [
+    {
+      "conclusions": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3a": "yes",
+        "K3b": "yes",
+        "K4": "yes",
+        "K5": "yes",
+        "K6": "undecided"
+      },
+      "credit_mode": "locked",
+      "fragile_1997": "no",
+      "fragile_2020": "yes",
+      "mean_1997": 1.873132,
+      "mean_2020": -0.072703,
+      "n_obs": 140,
+      "name": "level__locked",
+      "peak_1997": "1998Q3",
+      "peak_2020": "2020Q2",
+      "peak_val_1997": 3.90438,
+      "peak_val_2020": 0.331892,
+      "rate_mode": "level",
+      "rec_1997_4_8_12": "29/29/28",
+      "rec_2020_4_8_12": "18/>=24/18",
+      "spearman_vs_level_locked": 1.0,
+      "top10_2003": [
+        "2020Q2",
+        "2005Q4",
+        "2006Q3",
+        "2006Q2",
+        "2008Q4",
+        "2006Q1",
+        "2020Q3",
+        "2020Q4",
+        "2021Q1",
+        "2003Q1"
+      ],
+      "top10_2003_overlap": 10
+    },
+    {
+      "conclusions": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3a": "yes",
+        "K3b": "yes",
+        "K4": "no",
+        "K5": "no",
+        "K6": "yes"
+      },
+      "credit_mode": "flipped",
+      "fragile_1997": "no",
+      "fragile_2020": "no",
+      "mean_1997": 1.366444,
+      "mean_2020": -0.165471,
+      "n_obs": 140,
+      "name": "level__flipped",
+      "peak_1997": "1998Q3",
+      "peak_2020": "2020Q2",
+      "peak_val_1997": 3.844477,
+      "peak_val_2020": 0.265317,
+      "rate_mode": "level",
+      "rec_1997_4_8_12": "7/7/7",
+      "rec_2020_4_8_12": "5/5/5",
+      "spearman_vs_level_locked": 0.500833,
+      "top10_2003": [
+        "2008Q4",
+        "2020Q2",
+        "2005Q4",
+        "2013Q4",
+        "2008Q3",
+        "2009Q1",
+        "2013Q3",
+        "2004Q2",
+        "2005Q3",
+        "2008Q2"
+      ],
+      "top10_2003_overlap": 3
+    },
+    {
+      "conclusions": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3a": "yes",
+        "K3b": "yes",
+        "K4": "no",
+        "K5": "no",
+        "K6": "yes"
+      },
+      "credit_mode": "no_credit",
+      "fragile_1997": "yes",
+      "fragile_2020": "no",
+      "mean_1997": 2.024735,
+      "mean_2020": -0.148859,
+      "n_obs": 140,
+      "name": "level__no_credit",
+      "peak_1997": "1998Q3",
+      "peak_2020": "2020Q2",
+      "peak_val_1997": 4.843036,
+      "peak_val_2020": 0.373256,
+      "rate_mode": "level",
+      "rec_1997_4_8_12": "38/9/9",
+      "rec_2020_4_8_12": "5/5/5",
+      "spearman_vs_level_locked": 0.868969,
+      "top10_2003": [
+        "2008Q4",
+        "2020Q2",
+        "2005Q4",
+        "2006Q2",
+        "2006Q3",
+        "2013Q4",
+        "2006Q1",
+        "2020Q3",
+        "2009Q1",
+        "2013Q3"
+      ],
+      "top10_2003_overlap": 7
+    },
+    {
+      "conclusions": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3a": "yes",
+        "K3b": "yes",
+        "K4": "yes",
+        "K5": "yes",
+        "K6": "no"
+      },
+      "credit_mode": "locked",
+      "fragile_1997": "yes",
+      "fragile_2020": "no",
+      "mean_1997": 1.745812,
+      "mean_2020": 0.060016,
+      "n_obs": 133,
+      "name": "gap__locked",
+      "peak_1997": "1998Q3",
+      "peak_2020": "2020Q2",
+      "peak_val_1997": 3.915413,
+      "peak_val_2020": 0.451703,
+      "rate_mode": "gap",
+      "rec_1997_4_8_12": "29/22/22",
+      "rec_2020_4_8_12": ">=24/>=24/>=24",
+      "spearman_vs_level_locked": 0.757302,
+      "top10_2003": [
+        "2020Q2",
+        "2006Q3",
+        "2008Q4",
+        "2005Q4",
+        "2006Q2",
+        "2020Q3",
+        "2020Q4",
+        "2021Q1",
+        "2006Q1",
+        "2015Q3"
+      ],
+      "top10_2003_overlap": 9
+    },
+    {
+      "conclusions": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3a": "yes",
+        "K3b": "yes",
+        "K4": "no",
+        "K5": "no",
+        "K6": "yes"
+      },
+      "credit_mode": "flipped",
+      "fragile_1997": "no",
+      "fragile_2020": "no",
+      "mean_1997": 1.255764,
+      "mean_2020": -0.024244,
+      "n_obs": 133,
+      "name": "gap__flipped",
+      "peak_1997": "1998Q3",
+      "peak_2020": "2020Q2",
+      "peak_val_1997": 3.863371,
+      "peak_val_2020": 0.393121,
+      "rate_mode": "gap",
+      "rec_1997_4_8_12": "7/7/7",
+      "rec_2020_4_8_12": "5/5/5",
+      "spearman_vs_level_locked": 0.193856,
+      "top10_2003": [
+        "2008Q4",
+        "2020Q2",
+        "2013Q4",
+        "2013Q3",
+        "2008Q3",
+        "2005Q4",
+        "2009Q1",
+        "2020Q3",
+        "2008Q2",
+        "2015Q3"
+      ],
+      "top10_2003_overlap": 4
+    },
+    {
+      "conclusions": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3a": "yes",
+        "K3b": "yes",
+        "K4": "no",
+        "K5": "no",
+        "K6": "no"
+      },
+      "credit_mode": "no_credit",
+      "fragile_1997": "no",
+      "fragile_2020": "yes",
+      "mean_1997": 1.875985,
+      "mean_2020": 0.022358,
+      "n_obs": 133,
+      "name": "gap__no_credit",
+      "peak_1997": "1998Q3",
+      "peak_2020": "2020Q2",
+      "peak_val_1997": 4.86174,
+      "peak_val_2020": 0.528015,
+      "rate_mode": "gap",
+      "rec_1997_4_8_12": "8/8/8",
+      "rec_2020_4_8_12": ">=24/5/5",
+      "spearman_vs_level_locked": 0.45248,
+      "top10_2003": [
+        "2020Q2",
+        "2008Q4",
+        "2005Q4",
+        "2020Q3",
+        "2013Q4",
+        "2020Q4",
+        "2013Q3",
+        "2006Q2",
+        "2006Q3",
+        "2015Q3"
+      ],
+      "top10_2003_overlap": 7
+    },
+    {
+      "conclusions": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3a": "yes",
+        "K3b": "yes",
+        "K4": "yes",
+        "K5": "no",
+        "K6": "yes"
+      },
+      "credit_mode": "locked",
+      "fragile_1997": "no",
+      "fragile_2020": "no",
+      "mean_1997": 1.496341,
+      "mean_2020": 0.030052,
+      "n_obs": 140,
+      "name": "real__locked",
+      "peak_1997": "1998Q3",
+      "peak_2020": "2020Q2",
+      "peak_val_1997": 3.135915,
+      "peak_val_2020": 0.431948,
+      "rate_mode": "real",
+      "rec_1997_4_8_12": "27/27/27",
+      "rec_2020_4_8_12": "9/9/9",
+      "spearman_vs_level_locked": 0.835879,
+      "top10_2003": [
+        "2020Q2",
+        "2020Q3",
+        "2020Q4",
+        "2021Q1",
+        "2003Q1",
+        "2008Q4",
+        "2025Q1",
+        "2006Q4",
+        "2003Q4",
+        "2004Q1"
+      ],
+      "top10_2003_overlap": 6
+    },
+    {
+      "conclusions": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3a": "yes",
+        "K3b": "yes",
+        "K4": "no",
+        "K5": "no",
+        "K6": "yes"
+      },
+      "credit_mode": "flipped",
+      "fragile_1997": "no",
+      "fragile_2020": "no",
+      "mean_1997": 0.989652,
+      "mean_2020": -0.062715,
+      "n_obs": 140,
+      "name": "real__flipped",
+      "peak_1997": "1998Q3",
+      "peak_2020": "2020Q2",
+      "peak_val_1997": 3.076012,
+      "peak_val_2020": 0.365373,
+      "rate_mode": "real",
+      "rec_1997_4_8_12": "7/7/7",
+      "rec_2020_4_8_12": "5/5/5",
+      "spearman_vs_level_locked": 0.367882,
+      "top10_2003": [
+        "2020Q2",
+        "2008Q4",
+        "2020Q3",
+        "2004Q2",
+        "2009Q1",
+        "2020Q4",
+        "2013Q4",
+        "2005Q3",
+        "2011Q4",
+        "2025Q1"
+      ],
+      "top10_2003_overlap": 4
+    },
+    {
+      "conclusions": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3a": "yes",
+        "K3b": "yes",
+        "K4": "yes",
+        "K5": "no",
+        "K6": "yes"
+      },
+      "credit_mode": "no_credit",
+      "fragile_1997": "no",
+      "fragile_2020": "no",
+      "mean_1997": 1.553746,
+      "mean_2020": -0.020414,
+      "n_obs": 140,
+      "name": "real__no_credit",
+      "peak_1997": "1998Q3",
+      "peak_2020": "2020Q2",
+      "peak_val_1997": 3.882455,
+      "peak_val_2020": 0.498326,
+      "rate_mode": "real",
+      "rec_1997_4_8_12": "23/23/23",
+      "rec_2020_4_8_12": "5/5/7",
+      "spearman_vs_level_locked": 0.739253,
+      "top10_2003": [
+        "2020Q2",
+        "2020Q3",
+        "2020Q4",
+        "2008Q4",
+        "2021Q1",
+        "2003Q1",
+        "2025Q1",
+        "2004Q2",
+        "2009Q1",
+        "2013Q4"
+      ],
+      "top10_2003_overlap": 6
+    }
+  ],
+  "input_hashes": {
+    "bis_credit_nominal_1976_2025.csv": "3787d047c0b31a862fb1860f543d7725d0e8b2feed5a3e84d4f8febb19623dea",
+    "bis_credit_to_gdp_1976_2025.csv": "c7b42f5994895e276f15a26e08b24338479f4ad20f95bc2bd8bc2e2c9d333217",
+    "data_core_1991_2025.csv": "ba4951c8e952935a43c5465bba1c493ce038089afd57fc8e4e3bdc68ea93270b",
+    "index_1_0_baseline.csv": "16414119647d60f8dac296bbc06df3902053dc9f88b8d1908bc4eff4e968be53",
+    "index_1_0_parameters.json": "aa563e1024598315f28619c69786825240a4b94968f1f0f0d5fce2915ec1ddf5"
+  },
+  "max_hp_linear_residual": 5.960464477539063e-08,
+  "max_rounding_diff_vs_baseline": 5e-05,
+  "no_lookahead_guard": "PASS",
+  "no_lookahead_scope": "one_sided_hp_gap_trailing_20q_rate_gap_and_pre_shock_baselines_causal; composite_zscores_full_sample_1991_2025_ddof0",
+  "output_hashes": {
+    "credit_to_gdp_gap_1991_2025.csv": "124df1bd818e0d53663a84cca804b827485b605e1d5459db4efccf2c6dcecbd0",
+    "index_9versions_1991_2025.csv": "82ff3975e41ae564d3b2a9aafb943346386bc8ef7b502e73cb3b554a3859490a",
+    "recovery_matrix_b14_b05_b07.csv": "30af12a92be48be1105501c20c607641c83896ea63df9d7b83846468b495d4e7"
+  },
+  "schema_version": 1,
+  "zero_2026_rows": true,
+  "zscore_standardization_scope": "full_sample_1991_2025"
+}

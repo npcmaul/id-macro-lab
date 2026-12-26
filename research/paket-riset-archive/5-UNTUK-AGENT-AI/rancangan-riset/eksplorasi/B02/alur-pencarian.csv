@@ -1,0 +1,51 @@
+basis_data,id,string,total_hasil,diambil
+OpenAlex,Q1,Indonesia economic policy dataset narrative history,3,3
+OpenAlex,Q2,Indonesia Markov switching regime,103,50
+OpenAlex,Q3,Indonesia financial conditions index,625,50
+OpenAlex,Q4,Indonesia financial stress index,99,50
+OpenAlex,Q5,Indonesia business cycle structural break 1997 crisis,0,0
+OpenAlex,Q6,Indonesia monetary policy regime change,74,50
+OpenAlex,Q7,indeks stabilitas sistem keuangan Indonesia,37,37
+OpenAlex,Q8,kebijakan ekonomi Indonesia sejak kemerdekaan,61,50
+OpenAlex,Q9,Indonesia hidden Markov model economy,1,1
+OpenAlex,Q10,Indonesia policy reform database,195,50
+Crossref,Q1,Indonesia economic policy dataset narrative history,5943671,50
+Crossref,Q2,Indonesia Markov switching regime,898309,50
+Crossref,Q3,Indonesia financial conditions index,3069400,50
+Crossref,Q4,Indonesia financial stress index,3264320,50
+Crossref,Q5,Indonesia business cycle structural break 1997 crisis,5244614,50
+Crossref,Q6,Indonesia monetary policy regime change,3086254,50
+Crossref,Q7,indeks stabilitas sistem keuangan Indonesia,762074,50
+Crossref,Q8,kebijakan ekonomi Indonesia sejak kemerdekaan,750275,50
+Crossref,Q9,Indonesia hidden Markov model economy,4459390,50
+Crossref,Q10,Indonesia policy reform database,2294199,50
+DOAJ,Q1,Indonesia economic policy dataset narrative history,0,0
+DOAJ,Q2,Indonesia Markov switching regime,34,34
+DOAJ,Q3,Indonesia financial conditions index,84,50
+DOAJ,Q4,Indonesia financial stress index,16,16
+DOAJ,Q5,Indonesia business cycle structural break 1997 crisis,0,0
+DOAJ,Q6,Indonesia monetary policy regime change,4,4
+DOAJ,Q7,indeks stabilitas sistem keuangan Indonesia,1,1
+DOAJ,Q8,kebijakan ekonomi Indonesia sejak kemerdekaan,1,1
+DOAJ,Q9,Indonesia hidden Markov model economy,0,0
+DOAJ,Q10,Indonesia policy reform database,14,14
+OpenAlex,Q5b,Indonesia structural break crisis 1997,31,31
+OpenAlex,Q9b,Indonesia regime switching crisis,64,50
+OpenAlex,Q11,Indonesia economic policy chronology,29,29
+OpenAlex,Q12,Indonesia currency crisis early warning Markov,3,3
+OpenAlex,Q13,Indonesia financial cycle credit business cycle,71,50
+OpenAlex,Q14,Indonesia policy uncertainty index historical,11,11
+DOAJ,Q5b,Indonesia structural break crisis 1997,1,1
+DOAJ,Q9b,Indonesia regime switching crisis,9,9
+DOAJ,Q11,Indonesia economic policy chronology,1,1
+DOAJ,Q12,Indonesia currency crisis early warning Markov,1,1
+DOAJ,Q13,Indonesia financial cycle credit business cycle,8,8
+DOAJ,Q14,Indonesia policy uncertainty index historical,1,1
+OpenAlex,Q2 hal 2,Indonesia Markov switching regime,103,50
+OpenAlex,Q2 hal 3,Indonesia Markov switching regime,103,3
+OpenAlex,sitasi maju Indonesia's Financial Str,W4313395562,6,6
+OpenAlex,sitasi maju Monetary Policy and Finan,W2918710586,42,42
+OpenAlex,sitasi maju Introducing the Revised a,W4283812612,0,0
+OpenAlex,sitasi maju A New Database of Financi,W1992075943,8,8
+OpenAlex,sitasi mundur Indonesia's Financial Str,,20,5
+OpenAlex,sitasi mundur Monetary Policy and Finan,,25,5

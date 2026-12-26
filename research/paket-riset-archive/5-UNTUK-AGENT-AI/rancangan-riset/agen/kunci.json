@@ -1,0 +1,13 @@
+{
+ "kode-inti/parameter-indeks.json": "aa563e1024598315f28619c69786825240a4b94968f1f0f0d5fce2915ec1ddf5",
+ "kode-inti/data-inti-1991-2025.csv": "ba4951c8e952935a43c5465bba1c493ce038089afd57fc8e4e3bdc68ea93270b",
+ "kode-inti/indeks-1.0.csv": "16414119647d60f8dac296bbc06df3902053dc9f88b8d1908bc4eff4e968be53",
+ "kode-inti/hasil-inti.txt": "dbcd53b97271f8f574eabc2d8abf1a77cd22620167061b143a95f7573a89d3c6",
+ "kode-inti/hasil-indeks-kontinu.txt": "52d56ca4459282fc34059968a4f5d438686443c15d0f4307239cad211da619a9",
+ "kode-inti/hasil-serangan-indeks.txt": "b0285312e39e702498efac87691c77000a9dce6c7eec4b850b5a5d6e477e8533",
+ "kode-inti/SHA256SUMS-25des2026": "d575e6408b532b2b84d1d93fd72b56856096da818a9b8d5b2839d62aef9d58b1",
+ "pengodean/kode-claude-putaran-1.csv": "f49f2bfdbe297a1007327f2455963f3eba1eda829a130fdf76673e27c11e0103",
+ "pengodean/kode-claude-putaran-2.csv": "42f735816a136e2c8298e42d84775faf926116cee2e84ba770ac9d047c180afe",
+ "pengodean/kode-gemini-putaran-1.csv": "6dd5c9a4d32de70f04a5fe48b41e262a6ec6a6a9205d47df6f4c64c6706e96fd",
+ "pengodean/lembar-pengode-v2.xlsx": "fd7a97331429390a77ecb64440ce6c0ca9133e6511b94a41708b5e1b30baf6ea"
+}

@@ -82,8 +82,8 @@ Enforce these rules on every slice:
 
 1. **No local heavy execution:** `@ds` must run dataset downloads, pandas/polars processing, modeling, simulations, and OCR on Google Colab via `colab-mcp` or `colab run` / `colab exec`.
 2. **Local shell allowlist:** Local commands are restricted to Git, file inspection/edits, `verify-hygiene.sh`, `resource-guard.sh`, and `colab` CLI calls.
-3. **Mandatory proof in Evidence Bundle:** Every `@ds` handoff involving compute must include the exact `colab run` / `colab exec` command or `colab-mcp` execution output plus runtime hardware summary (CPU/GPU/RAM).
-4. **Verification Gate (`handoff/REVIEW.md`):** `@orchestrator` must reject any compute slice where heavy Python ran via local `python3` or `uv run` without an explicit exception approved by the user.
+3. **Mandatory proof receipt (`data/colab_runs/`):** Run CLI scripts through `bash scripts/run_on_colab.sh <script.py> [args...]` instead of calling raw `colab run` or local `python3`. The wrapper executes on Colab, checks `Active assignments` cleanup, and writes a SHA-256 JSON receipt to `data/colab_runs/`. For interactive `colab-mcp` runs tied to a `scripts/*.py` file, save a matching `runner: "colab-mcp"` receipt.
+4. **Deterministic gate (`pytest` + `handoff/REVIEW.md`):** `tests/test_colab_proof.py` calls `scripts/verify_colab_proof.py` during `@ds`'s standard `pytest` gate and fails closed on missing receipts, non-Colab runners, SHA-256 mismatches, non-zero exit codes, or `active_assignments_after != 0`. `@orchestrator` verifies `python3 scripts/verify_colab_proof.py` returns `PASS` during review.
 
 ---
 

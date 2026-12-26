@@ -1,0 +1,33 @@
+{
+  "catatan_metode": "Percobaan unduh lewat urllib dari Colab CPU mengalami TimeoutError (30 detik) pada fred.stlouisfed.org; kedua CSV publik (~4 KB) diunduh dengan curl -sSf berbatas coed=2025-12-31 (metode sama seperti kode-inti/unduh.sh), lalu 100% perhitungan B05 dijalankan dua kali di Google Colab CPU.",
+  "seri": {
+    "QIDPAM770A": {
+      "file": "QIDPAM770A.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QIDPAM770A&coed=2025-12-31",
+      "accessed_utc": "2026-12-25T22:41:48Z",
+      "header": [
+        "observation_date",
+        "QIDPAM770A"
+      ],
+      "rows": 200,
+      "first_date": "1976-01-01",
+      "last_date": "2025-10-01",
+      "bytes": 3231,
+      "sha256": "c7b42f5994895e276f15a26e08b24338479f4ad20f95bc2bd8bc2e2c9d333217"
+    },
+    "CRDQIDAPABIS": {
+      "file": "CRDQIDAPABIS.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CRDQIDAPABIS&coed=2025-12-31",
+      "accessed_utc": "2026-12-25T22:41:50Z",
+      "header": [
+        "observation_date",
+        "CRDQIDAPABIS"
+      ],
+      "rows": 200,
+      "first_date": "1976-01-01",
+      "last_date": "2025-10-01",
+      "bytes": 5854,
+      "sha256": "3787d047c0b31a862fb1860f543d7725d0e8b2feed5a3e84d4f8febb19623dea"
+    }
+  }
+}
