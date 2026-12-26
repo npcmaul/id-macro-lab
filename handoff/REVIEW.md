@@ -35,3 +35,13 @@
   - `MINOR` CLOSED: `math.isfinite()` check on `index_1_0_baseline.csv`, `t0 < bw` and empty `km_q90` guards, dynamic `rows_indicator`, `zscore_standardization_scope` in `canonical_summary.json`, unified `importlib.util` docs snippet, and `A15`/`A25`/`A28` caveats in `docs/FEATURE_MAP.md`.
 - **Static & Hygiene Gates:** `pytest -v` -> `13 passed` (0 skipped); `ruff check scripts tests` -> `PASS`; `mypy --strict scripts/run_canonical_core.py scripts/verify_colab_proof.py tests` -> `PASS`; `verify-hygiene.sh --base origin/main --json` -> `PASS` (6/6 checks).
 - **Final Verdict:** **`PASS`** (Ready for operator GitHub push and subsequent deletion of external `paket-riset`; next queued slice is `S1.2`).
+
+---
+
+## Wave 1 Slice `S1.1g` - Verification-First Review (2026-12-26)
+
+- **Reviewer:** `@orchestrator` (Layer 1 direct Verification-First Audit; `Tier 1` default)
+- **Scope Verified:** `docs/GLOSSARY.md` (`204` lines, 4 bounded contexts, 4-column tables with explicit misuse guards), `tests/test_glossary_sync.py` (`152` lines, read-only drift guard + negative failure proof), `docs/FEATURE_MAP.md`, `README.md`, and `docs/ROADMAP.md`.
+- **Factual & Boundary Checks:** Every quantitative anchor (`A03`, `A15`, `A25`, `A28`, `A29`, `K09`, `K18`, `K20`, `K22`, `LMDI`, `pool_counts`, `verdict_counts_8q`, `net_infl_coef_per_1pp`) verified against `data/processed/canonical_summary.json` and mirrored archive registries; zero forbidden `B09` sealed-subpath or external-download strings; zero edits to `scripts/*.py`, `data/*`, or `research/paket-riset-archive/`; zero Colab compute spent.
+- **Static & Hygiene Gates:** `pytest -v` -> `15 passed` (0 skipped); `ruff check scripts tests` -> `PASS`; `mypy --strict scripts/run_canonical_core.py scripts/verify_colab_proof.py tests` -> `PASS` (6 source files); `python3 scripts/verify_colab_proof.py` -> `PASS`; `verify-hygiene.sh --base origin/main --json .` -> `PASS` (6/6 checks).
+- **Final Verdict:** **`PASS`** (Ready for feature-branch PR push or proceeding directly to `S1.2`).

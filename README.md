@@ -25,6 +25,7 @@ Indonesia Political Economy & Macrofinancial Regime Evolution workspace, managed
 ├── docs/
 │   ├── COLAB_MCP_PROTOCOL.md                  # Full Colab, MCP, progress, and GCP boundary protocol
 │   ├── FEATURE_MAP.md                         # Indexed technical memory
+│   ├── GLOSSARY.md                            # 4-context ubiquitous language, crosswalk & ID disambiguator
 │   └── ROADMAP.md                             # Slice roadmap
 ├── handoff/
 │   ├── BRIEF.md                               # Project brief (filled via @orchestrator intent-grill)
@@ -43,6 +44,7 @@ Indonesia Political Economy & Macrofinancial Regime Evolution workspace, managed
 
 - [AGENTS.md](AGENTS.md) - `agent-stack` v3.1 contract and hard Colab offload rule.
 - [docs/COLAB_MCP_PROTOCOL.md](docs/COLAB_MCP_PROTOCOL.md) - full Colab, `colab-mcp`, progress visibility, Drive, commit, and optional GCP protocol.
+- [docs/GLOSSARY.md](docs/GLOSSARY.md) - bounded 4-context project glossary, Indonesian-to-English data crosswalk, ID namespace disambiguator, and misuse guards.
 - [notebooks/id_macrofinancial_regimes.ipynb](notebooks/id_macrofinancial_regimes.ipynb) - interactive Colab progress notebook.
 
 ## Quick Commands
