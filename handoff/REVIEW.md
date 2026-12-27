@@ -45,3 +45,25 @@
 - **Factual & Boundary Checks:** Every quantitative anchor (`A03`, `A15`, `A25`, `A28`, `A29`, `K09`, `K18`, `K20`, `K22`, `LMDI`, `pool_counts`, `verdict_counts_8q`, `net_infl_coef_per_1pp`) verified against `data/processed/canonical_summary.json` and mirrored archive registries; zero forbidden `B09` sealed-subpath or external-download strings; zero edits to `scripts/*.py`, `data/*`, or `research/paket-riset-archive/`; zero Colab compute spent.
 - **Static & Hygiene Gates:** `pytest -v` -> `15 passed` (0 skipped); `ruff check scripts tests` -> `PASS`; `mypy --strict scripts/run_canonical_core.py scripts/verify_colab_proof.py tests` -> `PASS` (6 source files); `python3 scripts/verify_colab_proof.py` -> `PASS`; `verify-hygiene.sh --base origin/main --json .` -> `PASS` (6/6 checks).
 - **Final Verdict:** **`PASS`** (Ready for feature-branch PR push or proceeding directly to `S1.2`).
+
+---
+
+## Wave 1 Slice `S1.2a` - Tier 2 Isolated Audit (2026-12-27)
+
+- **Reviewer:** `@orchestrator` (Layer 1 direct gate + mathematical spot-check) + Tier 2 Isolated Read-Only Subagent (`pro`, fresh context; `agy` CLI unavailable in sandbox)
+- **Scope Verified:** `scripts/fetch_s12_inputs.py` (283 AST statements, SHA-256 `8b2bdf52569d...`), `scripts/run_s12_b11_b08.py` (338 AST statements, SHA-256 `1f153139ad7a...`), `tests/test_s12_b11_b08.py`, `tests/test_canonical_parity.py`, `data/raw/global_factors_1991_2025.csv`, `data/vintages/v1_2026_12/`, 4 processed artifacts under `data/processed/`, `data/MANIFEST.json`, `docs/FEATURE_MAP.md`, `docs/GLOSSARY.md`, `research/pre_reg_s12_b11_b08.md` (Amendment `A1`), and `research/notebook_contract_s12b.md`.
+- **Colab Proof & Determinism:** `python3 scripts/verify_colab_proof.py` -> `PASS`; `colab usage` -> `Active assignments: 0`, `200.00 CU`. All 3 Colab CPU receipts (`20261227T092059Z-fetch_s12_inputs_.json`, `20261227T092149Z-run_s12_b11_b08_.json`, `20261227T092241Z-run_s12_b11_b08_.json`) match current script SHA-256; both compute receipts emit identical `OUT_SHA256_BUNDLE=ec42552eedbff1b9a8df562e5b4ff3d946cb13ea6c0722159e96bf21d95dd604` and `ZERO_2026_ROWS=true`, matching all 4 files under `data/processed/` byte-for-byte.
+- **Independent Audit Results (Checks A-E):**
+  - `A` (Amendment `A1.1` Partner Composite): `PASS` - constant `0.40/0.30/0.30` weights across all 140 quarters, log-converted WB annual series, dropped legacy series absent, `0.0` max error across all 6 columns of `global_factors_1991_2025.csv`.
+  - `B` (Amendment `A1.2/A1.3` Labels & 3 Specs): `PASS` - 84 B11 rows (`14 x 2 x 3`), `imf_commodity` strictly `1993Q1-2025Q4`, rolling 40Q strictly `primary` (`888` rows), zero forbidden `"trade-weighted"` / `"global commodity index"` labels.
+  - `C` (Econometric Math & Chance Benchmark): `PASS` - independent OLS and 125-shift circular placebo recomputation matched within `1.11e-16`; Shapley max residual `1.11e-16` (`< 1e-10`); zero p-value columns/keys; counterfactual `+9e6/-9e6` rolling no-look-ahead guard `PASS`.
+  - `D` (B08 Vintage & Zero-2026 Quarantine): `PASS` - zero `>= 2026` rows across all 28 vintage CSVs + global factors + processed CSVs; exact `User-Agent: macro-data-fetch/1.0`; genuine core indicator rebuild (`max_abs_diff <= 4.998e-7`, pure 6-decimal rounding); `0` series `> 5%` drift; all 5 verdicts (`K05`, `K07`, `K2`, `K3a`, `K3b`) `invariant`.
+  - `E` (Guardrails & Provenance): `PASS` - `MINOR-1` (`docs/ROADMAP.md` and `research/*.md`) confirmed as `@orchestrator`'s own pre-dispatch contract edits; zero `CRITICAL` or `MAJOR` defects; zero sealed `B09` subfolder access.
+- **Non-Blocking Minor Disclosures Carried to `S1.2b`:**
+  - `ex_1997_99` HAC (`maxlags=4`) and MBB (`L=4`) splice `1997Q2` adjacent to `2000Q1` (whereas `ar1_dep` skips the gap); disclose in `S1.2b` Ch. 6/8.
+  - `bunga` is the sole `above_chance_full == true` series by a razor-thin `+0.000621` margin (`0.343048` vs `0.342426`, `ar1_dep = 0.8977`); frame cautiously with `A28` post-2023 splice caveat.
+  - `IMF_CPI_IDN_M` `sha_changed=yes` reflects XML header/upstream format diff (not proven historical revision; rebuilt `core:infl` matches within `4.993e-7`).
+  - Bootstrap `R^2` median exceeds point `R^2` on `84/84` rows (disclosed upward bias; always read next to `adj_r2`).
+  - `MINOR-3` (minor test assertion tightenings in `tests/test_s12_b11_b08.py`) and `MINOR-7` (unused `annual` param in `qmean`) logged as non-blocking cleanup.
+- **Static & Hygiene Gates:** `pytest -v` -> `23 passed` (0 skipped); `ruff check scripts tests` -> `PASS`; `mypy --strict` (9 files) -> `PASS`; `python3 scripts/verify_colab_proof.py` -> `PASS`; `verify-hygiene.sh --base origin/main --json .` -> `PASS` (6/6 checks).
+- **Final Verdict:** **`PASS`** (Approved for feature-branch PR push/squash-merge to `main` and immediate dispatch of `S1.2b`).

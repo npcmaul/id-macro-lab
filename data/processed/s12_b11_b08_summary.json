@@ -1,0 +1,1491 @@
+{
+  "b08_core_revisions": {
+    "core:bunga": {
+      "drift_gt_5pct": "no",
+      "max_abs_diff": 3.33333339597e-07,
+      "max_pct_diff": 3.77629069887e-06,
+      "n_overlap_obs": 140,
+      "pct_basis": "pct_of_sd",
+      "source_status": "rebuilt_from_vintage",
+      "zero_2026_verified": "yes"
+    },
+    "core:infl": {
+      "drift_gt_5pct": "no",
+      "max_abs_diff": 4.99325800263e-07,
+      "max_pct_diff": 5.97092820278e-06,
+      "n_overlap_obs": 140,
+      "pct_basis": "pct_of_sd",
+      "source_status": "rebuilt_from_vintage",
+      "zero_2026_verified": "yes"
+    },
+    "core:kredit": {
+      "drift_gt_5pct": "no",
+      "max_abs_diff": 4.99212781779e-07,
+      "max_pct_diff": 2.65658634742e-06,
+      "n_overlap_obs": 140,
+      "pct_basis": "pct_of_sd",
+      "source_status": "rebuilt_from_vintage",
+      "zero_2026_verified": "yes"
+    },
+    "core:kurs": {
+      "drift_gt_5pct": "no",
+      "max_abs_diff": 4.99784341024e-07,
+      "max_pct_diff": 5.13332574894e-06,
+      "n_overlap_obs": 140,
+      "pct_basis": "pct_of_sd",
+      "source_status": "rebuilt_from_vintage",
+      "zero_2026_verified": "yes"
+    },
+    "core:pdb": {
+      "drift_gt_5pct": "no",
+      "max_abs_diff": 4.88100000418e-07,
+      "max_pct_diff": 1.23803878936e-05,
+      "n_overlap_obs": 140,
+      "pct_basis": "pct_of_sd",
+      "source_status": "rebuilt_from_vintage",
+      "zero_2026_verified": "yes"
+    },
+    "core:reer": {
+      "drift_gt_5pct": "no",
+      "max_abs_diff": 4.98139655525e-07,
+      "max_pct_diff": 6.33738693604e-06,
+      "n_overlap_obs": 140,
+      "pct_basis": "pct_of_sd",
+      "source_status": "rebuilt_from_vintage",
+      "zero_2026_verified": "yes"
+    }
+  },
+  "b08_drift_gt_5pct": [],
+  "b08_invariance": {
+    "K05": {
+      "frozen": {
+        "K05": "yes",
+        "K05_pearson_ex_1997_99": "0.988545690673"
+      },
+      "verdict": "invariant",
+      "vintage": {
+        "K05": "yes",
+        "K05_pearson_ex_1997_99": "0.988545689986"
+      }
+    },
+    "K07": {
+      "frozen": {
+        "K07": "yes",
+        "K07_spearman_locked_vs_flipped": "0.500833132886",
+        "K07_top10_2003_overlap": 3
+      },
+      "verdict": "invariant",
+      "vintage": {
+        "K07": "yes",
+        "K07_spearman_locked_vs_flipped": "0.500833132886",
+        "K07_top10_2003_overlap": 3
+      }
+    },
+    "K2": {
+      "frozen": {
+        "gap__flipped": "yes",
+        "gap__locked": "yes",
+        "gap__no_credit": "yes",
+        "level__flipped": "yes",
+        "level__locked": "yes",
+        "level__no_credit": "yes",
+        "real__flipped": "yes",
+        "real__locked": "yes",
+        "real__no_credit": "yes"
+      },
+      "verdict": "invariant",
+      "vintage": {
+        "gap__flipped": "yes",
+        "gap__locked": "yes",
+        "gap__no_credit": "yes",
+        "level__flipped": "yes",
+        "level__locked": "yes",
+        "level__no_credit": "yes",
+        "real__flipped": "yes",
+        "real__locked": "yes",
+        "real__no_credit": "yes"
+      }
+    },
+    "K3a": {
+      "frozen": {
+        "gap__flipped": "yes",
+        "gap__locked": "yes",
+        "gap__no_credit": "yes",
+        "level__flipped": "yes",
+        "level__locked": "yes",
+        "level__no_credit": "yes",
+        "real__flipped": "yes",
+        "real__locked": "yes",
+        "real__no_credit": "yes"
+      },
+      "verdict": "invariant",
+      "vintage": {
+        "gap__flipped": "yes",
+        "gap__locked": "yes",
+        "gap__no_credit": "yes",
+        "level__flipped": "yes",
+        "level__locked": "yes",
+        "level__no_credit": "yes",
+        "real__flipped": "yes",
+        "real__locked": "yes",
+        "real__no_credit": "yes"
+      }
+    },
+    "K3b": {
+      "frozen": {
+        "gap__flipped": "yes",
+        "gap__locked": "yes",
+        "gap__no_credit": "yes",
+        "level__flipped": "yes",
+        "level__locked": "yes",
+        "level__no_credit": "yes",
+        "real__flipped": "yes",
+        "real__locked": "yes",
+        "real__no_credit": "yes"
+      },
+      "verdict": "invariant",
+      "vintage": {
+        "gap__flipped": "yes",
+        "gap__locked": "yes",
+        "gap__no_credit": "yes",
+        "level__flipped": "yes",
+        "level__locked": "yes",
+        "level__no_credit": "yes",
+        "real__flipped": "yes",
+        "real__locked": "yes",
+        "real__no_credit": "yes"
+      }
+    }
+  },
+  "b08_raw_overlap_revisions": {
+    "CRDQIDAPABIS": {
+      "drift_gt_5pct": "no",
+      "max_abs_diff": 0.0,
+      "max_pct_diff": 0.0,
+      "n_overlap_obs": 200,
+      "pct_basis": "pct_of_level"
+    },
+    "QIDPAM770A": {
+      "drift_gt_5pct": "no",
+      "max_abs_diff": 0.0,
+      "max_pct_diff": 0.0,
+      "n_overlap_obs": 200,
+      "pct_basis": "pct_of_level"
+    }
+  },
+  "b08_sha_changed_na_raw_series": [
+    "QIDPAM770A"
+  ],
+  "b08_sha_note": "Whole-file SHA-256 changes can reflect appended 2026 rows or format differences and are not proof of a historical revision; sha_changed=na where formats differ or only a repo copy exists.",
+  "b08_value_comparison_scope": "Revision verdicts and drift use only overlapping-quarter value comparisons <=2025Q4.",
+  "b08_vintage_rebuilt": true,
+  "b11_headline": {
+    "bunga": {
+      "above_chance_full": true,
+      "chance_benchmark_full": {
+        "ar1_dep": 0.89774362796259,
+        "exceeds_placebo_p95": true,
+        "r2_placebo_p50": 0.18757201036966908,
+        "r2_placebo_p95": 0.3424261304562879
+      },
+      "crisis_driven": {
+        "imf_commodity": false,
+        "primary": false,
+        "us_growth": false
+      },
+      "crisis_driven_robust": true,
+      "r2_by_spec": {
+        "imf_commodity": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.30017703448868505,
+          "r2_ex_1997_99": 0.6126779910519801,
+          "r2_full": 0.312500956563295
+        },
+        "primary": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.3618546773664473,
+          "r2_ex_1997_99": 0.7049022265847203,
+          "r2_full": 0.3430475492182731
+        },
+        "us_growth": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.30303862303895024,
+          "r2_ex_1997_99": 0.7014987671926107,
+          "r2_full": 0.3984601441536605
+        }
+      },
+      "r2_drop_ex_1997_99": -0.3618546773664473,
+      "r2_ex_1997_99": 0.7049022265847203,
+      "r2_full": 0.3430475492182731
+    },
+    "gap__flipped": {
+      "above_chance_full": false,
+      "chance_benchmark_full": {
+        "ar1_dep": 0.8487182708624542,
+        "exceeds_placebo_p95": false,
+        "r2_placebo_p50": 0.05238736665015509,
+        "r2_placebo_p95": 0.28316245887278413
+      },
+      "crisis_driven": {
+        "imf_commodity": false,
+        "primary": false,
+        "us_growth": false
+      },
+      "crisis_driven_robust": true,
+      "r2_by_spec": {
+        "imf_commodity": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.02036784961267668,
+          "r2_ex_1997_99": 0.10414645163297254,
+          "r2_full": 0.08377860202029586
+        },
+        "primary": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.040179221747478566,
+          "r2_ex_1997_99": 0.10397351529998633,
+          "r2_full": 0.06379429355250776
+        },
+        "us_growth": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.01252408392275961,
+          "r2_ex_1997_99": 0.1249147905993333,
+          "r2_full": 0.11239070667657369
+        }
+      },
+      "r2_drop_ex_1997_99": -0.040179221747478566,
+      "r2_ex_1997_99": 0.10397351529998633,
+      "r2_full": 0.06379429355250776,
+      "rolling_40q": {
+        "last_r2": "0.720095792473",
+        "max_end_quarter": "2025Q4",
+        "max_r2": "0.720095792473",
+        "mean_r2": "0.267581834464",
+        "min_r2": "0.0925264059463",
+        "min_r2_end_quarter": "2019Q4",
+        "n_windows": 94
+      }
+    },
+    "gap__locked": {
+      "above_chance_full": false,
+      "chance_benchmark_full": {
+        "ar1_dep": 0.8749423801212948,
+        "exceeds_placebo_p95": false,
+        "r2_placebo_p50": 0.09586389334711798,
+        "r2_placebo_p95": 0.3258757159620554
+      },
+      "crisis_driven": {
+        "imf_commodity": false,
+        "primary": false,
+        "us_growth": false
+      },
+      "crisis_driven_robust": true,
+      "r2_by_spec": {
+        "imf_commodity": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": 0.005618614600614635,
+          "r2_ex_1997_99": 0.1400137949547965,
+          "r2_full": 0.14563240955541112
+        },
+        "primary": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.0031555058907895006,
+          "r2_ex_1997_99": 0.1412428553936016,
+          "r2_full": 0.1380873495028121
+        },
+        "us_growth": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": 0.15780205998498864,
+          "r2_ex_1997_99": 0.10578766119733818,
+          "r2_full": 0.2635897211823268
+        }
+      },
+      "r2_drop_ex_1997_99": -0.0031555058907895006,
+      "r2_ex_1997_99": 0.1412428553936016,
+      "r2_full": 0.1380873495028121,
+      "rolling_40q": {
+        "last_r2": "0.648562218856",
+        "max_end_quarter": "2020Q3",
+        "max_r2": "0.653774830669",
+        "mean_r2": "0.350562683889",
+        "min_r2": "0.126148086446",
+        "min_r2_end_quarter": "2018Q1",
+        "n_windows": 94
+      }
+    },
+    "gap__no_credit": {
+      "above_chance_full": false,
+      "chance_benchmark_full": {
+        "ar1_dep": 0.8655676318025991,
+        "exceeds_placebo_p95": false,
+        "r2_placebo_p50": 0.07155437870080117,
+        "r2_placebo_p95": 0.29704440336177657
+      },
+      "crisis_driven": {
+        "imf_commodity": false,
+        "primary": false,
+        "us_growth": false
+      },
+      "crisis_driven_robust": true,
+      "r2_by_spec": {
+        "imf_commodity": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.04537397702289525,
+          "r2_ex_1997_99": 0.16808360512183695,
+          "r2_full": 0.1227096280989417
+        },
+        "primary": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.06031958039776775,
+          "r2_ex_1997_99": 0.1672091617116368,
+          "r2_full": 0.10688958131386905
+        },
+        "us_growth": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": 0.04299735143415151,
+          "r2_ex_1997_99": 0.15519927473303585,
+          "r2_full": 0.19819662616718736
+        }
+      },
+      "r2_drop_ex_1997_99": -0.06031958039776775,
+      "r2_ex_1997_99": 0.1672091617116368,
+      "r2_full": 0.10688958131386905,
+      "rolling_40q": {
+        "last_r2": "0.734806937781",
+        "max_end_quarter": "2025Q4",
+        "max_r2": "0.734806937781",
+        "mean_r2": "0.279622008109",
+        "min_r2": "0.0249063346071",
+        "min_r2_end_quarter": "2015Q2",
+        "n_windows": 94
+      }
+    },
+    "infl": {
+      "above_chance_full": false,
+      "chance_benchmark_full": {
+        "ar1_dep": 0.8963726808076702,
+        "exceeds_placebo_p95": false,
+        "r2_placebo_p50": 0.13402498254007145,
+        "r2_placebo_p95": 0.26419596726049727
+      },
+      "crisis_driven": {
+        "imf_commodity": false,
+        "primary": false,
+        "us_growth": false
+      },
+      "crisis_driven_robust": true,
+      "r2_by_spec": {
+        "imf_commodity": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.055171192064088714,
+          "r2_ex_1997_99": 0.24879291901648815,
+          "r2_full": 0.19362172695239943
+        },
+        "primary": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.08553130945014076,
+          "r2_ex_1997_99": 0.2571867478473022,
+          "r2_full": 0.17165543839716146
+        },
+        "us_growth": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.06255870442769562,
+          "r2_ex_1997_99": 0.28200431307838847,
+          "r2_full": 0.21944560865069285
+        }
+      },
+      "r2_drop_ex_1997_99": -0.08553130945014076,
+      "r2_ex_1997_99": 0.2571867478473022,
+      "r2_full": 0.17165543839716146
+    },
+    "kredit": {
+      "above_chance_full": false,
+      "chance_benchmark_full": {
+        "ar1_dep": 0.8242198997955571,
+        "exceeds_placebo_p95": false,
+        "r2_placebo_p50": 0.06929548872820535,
+        "r2_placebo_p95": 0.2464643380407273
+      },
+      "crisis_driven": {
+        "imf_commodity": false,
+        "primary": false,
+        "us_growth": false
+      },
+      "crisis_driven_robust": true,
+      "r2_by_spec": {
+        "imf_commodity": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": 0.01750856119961597,
+          "r2_ex_1997_99": 0.01839504563592087,
+          "r2_full": 0.03590360683553684
+        },
+        "primary": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": 0.01910750741407563,
+          "r2_ex_1997_99": 0.010829342470259906,
+          "r2_full": 0.029936849884335537
+        },
+        "us_growth": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": 0.04467791057664816,
+          "r2_ex_1997_99": 0.03743457245667159,
+          "r2_full": 0.08211248303331975
+        }
+      },
+      "r2_drop_ex_1997_99": 0.01910750741407563,
+      "r2_ex_1997_99": 0.010829342470259906,
+      "r2_full": 0.029936849884335537
+    },
+    "kurs": {
+      "above_chance_full": false,
+      "chance_benchmark_full": {
+        "ar1_dep": 0.30133759716711367,
+        "exceeds_placebo_p95": false,
+        "r2_placebo_p50": 0.025701993535634737,
+        "r2_placebo_p95": 0.16717900819616377
+      },
+      "crisis_driven": {
+        "imf_commodity": false,
+        "primary": false,
+        "us_growth": false
+      },
+      "crisis_driven_robust": true,
+      "r2_by_spec": {
+        "imf_commodity": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.030845517047636606,
+          "r2_ex_1997_99": 0.06019378249661722,
+          "r2_full": 0.029348265448980615
+        },
+        "primary": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.035877305028976236,
+          "r2_ex_1997_99": 0.05571298613516329,
+          "r2_full": 0.019835681106187053
+        },
+        "us_growth": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.03343629528657588,
+          "r2_ex_1997_99": 0.07453452014746609,
+          "r2_full": 0.04109822486089021
+        }
+      },
+      "r2_drop_ex_1997_99": -0.035877305028976236,
+      "r2_ex_1997_99": 0.05571298613516329,
+      "r2_full": 0.019835681106187053
+    },
+    "level__flipped": {
+      "above_chance_full": false,
+      "chance_benchmark_full": {
+        "ar1_dep": 0.8515949766278522,
+        "exceeds_placebo_p95": false,
+        "r2_placebo_p50": 0.09215473280661746,
+        "r2_placebo_p95": 0.2682551277461236
+      },
+      "crisis_driven": {
+        "imf_commodity": false,
+        "primary": false,
+        "us_growth": false
+      },
+      "crisis_driven_robust": true,
+      "r2_by_spec": {
+        "imf_commodity": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.0028498293247558593,
+          "r2_ex_1997_99": 0.14591615615577302,
+          "r2_full": 0.14306632683101717
+        },
+        "primary": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.060664870443368435,
+          "r2_ex_1997_99": 0.1890621851486991,
+          "r2_full": 0.12839731470533067
+        },
+        "us_growth": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.05291743679900829,
+          "r2_ex_1997_99": 0.23075514601116354,
+          "r2_full": 0.17783770921215525
+        }
+      },
+      "r2_drop_ex_1997_99": -0.060664870443368435,
+      "r2_ex_1997_99": 0.1890621851486991,
+      "r2_full": 0.12839731470533067,
+      "rolling_40q": {
+        "last_r2": "0.709202330585",
+        "max_end_quarter": "2025Q4",
+        "max_r2": "0.709202330585",
+        "mean_r2": "0.293954578584",
+        "min_r2": "0.0958383316235",
+        "min_r2_end_quarter": "2019Q4",
+        "n_windows": 101
+      }
+    },
+    "level__locked": {
+      "above_chance_full": false,
+      "chance_benchmark_full": {
+        "ar1_dep": 0.8885730661123933,
+        "exceeds_placebo_p95": false,
+        "r2_placebo_p50": 0.14930403486709654,
+        "r2_placebo_p95": 0.29587420402826853
+      },
+      "crisis_driven": {
+        "imf_commodity": false,
+        "primary": false,
+        "us_growth": false
+      },
+      "crisis_driven_robust": true,
+      "r2_by_spec": {
+        "imf_commodity": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": 0.026333846474475675,
+          "r2_ex_1997_99": 0.19162087848718878,
+          "r2_full": 0.21795472496166446
+        },
+        "primary": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.0006569516087043814,
+          "r2_ex_1997_99": 0.20420222339270933,
+          "r2_full": 0.20354527178400494
+        },
+        "us_growth": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": 0.1270816644242896,
+          "r2_ex_1997_99": 0.20402282052054743,
+          "r2_full": 0.331104484944837
+        }
+      },
+      "r2_drop_ex_1997_99": -0.0006569516087043814,
+      "r2_ex_1997_99": 0.20420222339270933,
+      "r2_full": 0.20354527178400494,
+      "rolling_40q": {
+        "last_r2": "0.693081010652",
+        "max_end_quarter": "2000Q4",
+        "max_r2": "0.772689159576",
+        "mean_r2": "0.447917867009",
+        "min_r2": "0.156604936674",
+        "min_r2_end_quarter": "2017Q3",
+        "n_windows": 101
+      }
+    },
+    "level__no_credit": {
+      "above_chance_full": false,
+      "chance_benchmark_full": {
+        "ar1_dep": 0.8758994006000018,
+        "exceeds_placebo_p95": false,
+        "r2_placebo_p50": 0.12938861821417913,
+        "r2_placebo_p95": 0.2934203351981807
+      },
+      "crisis_driven": {
+        "imf_commodity": false,
+        "primary": false,
+        "us_growth": false
+      },
+      "crisis_driven_robust": true,
+      "r2_by_spec": {
+        "imf_commodity": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.030544939549141725,
+          "r2_ex_1997_99": 0.22847865880208873,
+          "r2_full": 0.197933719252947
+        },
+        "primary": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.08124228602464467,
+          "r2_ex_1997_99": 0.26382975613060977,
+          "r2_full": 0.1825874701059651
+        },
+        "us_growth": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.002019138645058427,
+          "r2_ex_1997_99": 0.2786575792467182,
+          "r2_full": 0.27663844060165976
+        }
+      },
+      "r2_drop_ex_1997_99": -0.08124228602464467,
+      "r2_ex_1997_99": 0.26382975613060977,
+      "r2_full": 0.1825874701059651,
+      "rolling_40q": {
+        "last_r2": "0.759994700645",
+        "max_end_quarter": "2025Q4",
+        "max_r2": "0.759994700645",
+        "mean_r2": "0.373326728979",
+        "min_r2": "0.101322947754",
+        "min_r2_end_quarter": "2015Q3",
+        "n_windows": 101
+      }
+    },
+    "pdb": {
+      "above_chance_full": false,
+      "chance_benchmark_full": {
+        "ar1_dep": 0.8445785753657147,
+        "exceeds_placebo_p95": false,
+        "r2_placebo_p50": 0.06563983654364036,
+        "r2_placebo_p95": 0.23263517150065613
+      },
+      "crisis_driven": {
+        "imf_commodity": false,
+        "primary": false,
+        "us_growth": false
+      },
+      "crisis_driven_robust": true,
+      "r2_by_spec": {
+        "imf_commodity": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.2896251633069531,
+          "r2_ex_1997_99": 0.4446223773733432,
+          "r2_full": 0.1549972140663901
+        },
+        "primary": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.2703597177010757,
+          "r2_ex_1997_99": 0.4398788452097011,
+          "r2_full": 0.1695191275086254
+        },
+        "us_growth": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.13206302670380354,
+          "r2_ex_1997_99": 0.3733999358330965,
+          "r2_full": 0.24133690912929295
+        }
+      },
+      "r2_drop_ex_1997_99": -0.2703597177010757,
+      "r2_ex_1997_99": 0.4398788452097011,
+      "r2_full": 0.1695191275086254
+    },
+    "real__flipped": {
+      "above_chance_full": false,
+      "chance_benchmark_full": {
+        "ar1_dep": 0.8068295784542157,
+        "exceeds_placebo_p95": false,
+        "r2_placebo_p50": 0.08533610543858905,
+        "r2_placebo_p95": 0.24729522386157535
+      },
+      "crisis_driven": {
+        "imf_commodity": false,
+        "primary": false,
+        "us_growth": false
+      },
+      "crisis_driven_robust": true,
+      "r2_by_spec": {
+        "imf_commodity": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.05826761316130058,
+          "r2_ex_1997_99": 0.19421597620318354,
+          "r2_full": 0.13594836304188296
+        },
+        "primary": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.14619707846564034,
+          "r2_ex_1997_99": 0.29347195731518205,
+          "r2_full": 0.1472748788495417
+        },
+        "us_growth": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.10869037615649446,
+          "r2_ex_1997_99": 0.29152523738709313,
+          "r2_full": 0.18283486123059867
+        }
+      },
+      "r2_drop_ex_1997_99": -0.14619707846564034,
+      "r2_ex_1997_99": 0.29347195731518205,
+      "r2_full": 0.1472748788495417,
+      "rolling_40q": {
+        "last_r2": "0.578831434715",
+        "max_end_quarter": "2024Q1",
+        "max_r2": "0.614906684042",
+        "mean_r2": "0.296074886517",
+        "min_r2": "0.071345256675",
+        "min_r2_end_quarter": "2008Q3",
+        "n_windows": 101
+      }
+    },
+    "real__locked": {
+      "above_chance_full": false,
+      "chance_benchmark_full": {
+        "ar1_dep": 0.8614869462165812,
+        "exceeds_placebo_p95": false,
+        "r2_placebo_p50": 0.16775504058742563,
+        "r2_placebo_p95": 0.3400207764704361
+      },
+      "crisis_driven": {
+        "imf_commodity": false,
+        "primary": false,
+        "us_growth": false
+      },
+      "crisis_driven_robust": true,
+      "r2_by_spec": {
+        "imf_commodity": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": 0.04905065956809951,
+          "r2_ex_1997_99": 0.20281029157280261,
+          "r2_full": 0.2518609511409021
+        },
+        "primary": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.009955132910306808,
+          "r2_ex_1997_99": 0.2742714663008744,
+          "r2_full": 0.2643163333905676
+        },
+        "us_growth": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": 0.12279025873475358,
+          "r2_ex_1997_99": 0.2784277687246258,
+          "r2_full": 0.4012180274593794
+        }
+      },
+      "r2_drop_ex_1997_99": -0.009955132910306808,
+      "r2_ex_1997_99": 0.2742714663008744,
+      "r2_full": 0.2643163333905676,
+      "rolling_40q": {
+        "last_r2": "0.565394428469",
+        "max_end_quarter": "2009Q2",
+        "max_r2": "0.818072864033",
+        "mean_r2": "0.54943988112",
+        "min_r2": "0.24256352157",
+        "min_r2_end_quarter": "2018Q3",
+        "n_windows": 101
+      }
+    },
+    "real__no_credit": {
+      "above_chance_full": false,
+      "chance_benchmark_full": {
+        "ar1_dep": 0.8355385239525707,
+        "exceeds_placebo_p95": false,
+        "r2_placebo_p50": 0.14654856897142876,
+        "r2_placebo_p95": 0.30510054475917053
+      },
+      "crisis_driven": {
+        "imf_commodity": false,
+        "primary": false,
+        "us_growth": false
+      },
+      "crisis_driven_robust": true,
+      "r2_by_spec": {
+        "imf_commodity": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.03945238642763549,
+          "r2_ex_1997_99": 0.2607340603306354,
+          "r2_full": 0.2212816739029999
+        },
+        "primary": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.12376645346766046,
+          "r2_ex_1997_99": 0.3595276323307689,
+          "r2_full": 0.23576117886310843
+        },
+        "us_growth": {
+          "crisis_driven": false,
+          "r2_drop_ex_1997_99": -0.0268576291449103,
+          "r2_ex_1997_99": 0.35404782587408434,
+          "r2_full": 0.32719019672917404
+        }
+      },
+      "r2_drop_ex_1997_99": -0.12376645346766046,
+      "r2_ex_1997_99": 0.3595276323307689,
+      "r2_full": 0.23576117886310843,
+      "rolling_40q": {
+        "last_r2": "0.604885077604",
+        "max_end_quarter": "2020Q3",
+        "max_r2": "0.731980677934",
+        "mean_r2": "0.454238020229",
+        "min_r2": "0.215046677236",
+        "min_r2_end_quarter": "2018Q4",
+        "n_windows": 101
+      }
+    }
+  },
+  "bootstrap": {
+    "B": 500,
+    "block_len": 4
+  },
+  "chance_benchmark": {
+    "method": "circularly shift the 4-factor block, then apply sample filter; deterministic, no random numbers",
+    "n_shifts": 125,
+    "role": "descriptive benchmark, not a p-value",
+    "shifts": "s=8..132 on 140-quarter ring"
+  },
+  "composite_rebuild_max_diff": "4.99772078111e-07",
+  "crisis_driven_count": 0,
+  "crisis_driven_count_by_spec": {
+    "imf_commodity": 0,
+    "primary": 0,
+    "us_growth": 0
+  },
+  "crisis_driven_robust_definition": "bool true iff the crisis_driven flag (>0.20 full-minus-ex_1997_99 R2 drop) is identical across all three spec values (all true or all false)",
+  "disclosures": {
+    "annual_world_bank_timing": "World Bank annual growth is repeated in all four quarters of each year and carries up to 3 quarters of within-year information; rolling 40Q windows are backward-looking in membership but not real-time.",
+    "b08_revision_comparison_scope": "Revision verdicts and drift max differences use only overlapping-quarter value comparisons <=2025Q4.",
+    "b08_sha_semantics": "Whole-file SHA-256 differences are not proof of a historical revision (upstream files append rows at/after the cutoff and some frozen formats differ); sha_changed=na where formats differ or only a repo copy exists.",
+    "bootstrap_upward_bias": "Moving-block bootstrap R2 confidence intervals are biased upward in small samples and may exclude the point estimate; read with adj_r2.",
+    "chance_benchmark_not_pvalue": "Circular-shift placebo R2 benchmark uses 125 deterministic shifts (s=8..132) and is descriptive, not a p-value.",
+    "commodity_proxy": "Primary commodity factor label: US producer prices, all commodities (pre-registered proxy).",
+    "descriptive_not_causal": "Variance shares and Shapley decompositions are descriptive co-movement, not causal structural shocks.",
+    "fixed_weight_partner_composite": "Weights 0.40/0.30/0.30 are round pre-set numbers, not measured trade shares; label: fixed-weight partner growth composite.",
+    "imf_commodity_sensitivity": "imf_commodity replaces the proxy with PALLFNFINDEXQ YoY, available 1993Q1-2025Q4; it is a sensitivity spec, not the primary series.",
+    "us_growth_sensitivity": "us_growth replaces the partner composite with US GDPC1 YoY."
+  },
+  "factor_missing_quarters": {
+    "global_comm_yoy": 0,
+    "partner_gdp_yoy": 0,
+    "us_10y_rate": 0,
+    "vix_level": 0
+  },
+  "global_factor_provenance": {
+    "global_comm_yoy": {
+      "candidates": [
+        {
+          "coverage_end_quarter": "2025Q4",
+          "coverage_start_quarter": "1991Q1",
+          "fetched": true,
+          "first_obs": "1913-01-01",
+          "group": "global_comm_yoy",
+          "http_status": 200,
+          "kind": "fred",
+          "label": "PPIACO",
+          "last_obs": "2025-12-01",
+          "n_ge_2026_discarded": 11,
+          "n_obs_kept": 1356,
+          "n_quarters_in_sample": 140,
+          "role": "primary_commodity_proxy",
+          "snapshot_path": "data/vintages/v1_2026_12/global_inputs/PPIACO.csv",
+          "snapshot_sha256": "22c38a68c7449e89bc39aa73dfe7651e9bbdecddc2dbee9031a3fce47eee63b1",
+          "transform": "quarterly_mean_yoy_log_pct",
+          "upstream_raw_sha256": "b654cef13e8b2cb0807380740f4807d4fa275c745bf6b3f9d7f5df78224c524a",
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PPIACO",
+          "used": true
+        },
+        {
+          "coverage_end_quarter": "2025Q4",
+          "coverage_start_quarter": "1993Q1",
+          "fetched": true,
+          "first_obs": "1992-01-01",
+          "group": "global_comm_yoy",
+          "http_status": 200,
+          "kind": "fred",
+          "label": "PALLFNFINDEXQ",
+          "last_obs": "2025-10-01",
+          "n_ge_2026_discarded": 4,
+          "n_obs_kept": 136,
+          "n_quarters_in_sample": 132,
+          "role": "imf_commodity_sensitivity",
+          "snapshot_path": "data/vintages/v1_2026_12/global_inputs/PALLFNFINDEXQ.csv",
+          "snapshot_sha256": "ec40bffc73ff8eda7dc9b4e4167cb71ff4b7379fddca8aab192a1c2757196ee9",
+          "transform": "quarterly_mean_yoy_log_pct",
+          "upstream_raw_sha256": "8800604d82fc1f9f0a19cad18993052ed75346e7e4018f14123b3a98923567ab",
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PALLFNFINDEXQ",
+          "used": true
+        }
+      ],
+      "fallback_reason": "PALLFNFINDEXQ quarterly YoY starts 1993Q1, after the locked 1990Q1 trigger; PPIACO used as pre-registered proxy",
+      "fallback_triggered": true,
+      "label": "US producer prices, all commodities (pre-registered proxy)",
+      "selected": "PPIACO"
+    },
+    "imf_comm_yoy": {
+      "blank_before_quarter": "1993Q1",
+      "candidates": [
+        {
+          "coverage_end_quarter": "2025Q4",
+          "coverage_start_quarter": "1993Q1",
+          "fetched": true,
+          "first_obs": "1992-01-01",
+          "group": "global_comm_yoy",
+          "http_status": 200,
+          "kind": "fred",
+          "label": "PALLFNFINDEXQ",
+          "last_obs": "2025-10-01",
+          "n_ge_2026_discarded": 4,
+          "n_obs_kept": 136,
+          "n_quarters_in_sample": 132,
+          "role": "imf_commodity_sensitivity",
+          "snapshot_path": "data/vintages/v1_2026_12/global_inputs/PALLFNFINDEXQ.csv",
+          "snapshot_sha256": "ec40bffc73ff8eda7dc9b4e4167cb71ff4b7379fddca8aab192a1c2757196ee9",
+          "transform": "quarterly_mean_yoy_log_pct",
+          "upstream_raw_sha256": "8800604d82fc1f9f0a19cad18993052ed75346e7e4018f14123b3a98923567ab",
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PALLFNFINDEXQ",
+          "used": true
+        }
+      ],
+      "coverage_end_quarter": "2025Q4",
+      "coverage_start_quarter": "1993Q1",
+      "description": "IMF commodity price index YoY",
+      "series_id": "PALLFNFINDEXQ"
+    },
+    "partner_gdp_yoy": {
+      "annual_conversion": "100*ln(1+g/100); same annual value in each quarter",
+      "components": {
+        "china": {
+          "weight": 0.3,
+          "world_bank_all_years": {
+            "fetched": true,
+            "first_obs": "1961-01-01",
+            "http_status": 200,
+            "kind": "wb",
+            "label": "WB_CHN_NY.GDP.MKTP.KD.ZG",
+            "last_obs": "2025-01-01",
+            "n_ge_2026_discarded": 0,
+            "n_obs_kept": 65,
+            "snapshot_path": "data/vintages/v1_2026_12/global_inputs/wb_NY.GDP.MKTP.KD.ZG_CHN.csv",
+            "snapshot_sha256": "fd585dabc645993bdf94044deee8afe9040a2201f9a731bdaa8c428cb37a0e83",
+            "upstream_raw_sha256": "b65abaf8ad3a4cef7df7ce391a7e5d7251251bf1a37aaef469aeb6f6cf7fb341",
+            "url": "https://api.worldbank.org/v2/country/CHN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=100"
+          }
+        },
+        "japan": {
+          "quarterly_from_1995Q1": {
+            "coverage_end_quarter": "2025Q4",
+            "coverage_start_quarter": "1995Q1",
+            "fetched": true,
+            "first_obs": "1994-01-01",
+            "group": "partner_japan",
+            "http_status": 200,
+            "kind": "fred",
+            "label": "JPNRGDPEXP",
+            "last_obs": "2025-10-01",
+            "n_ge_2026_discarded": 3,
+            "n_obs_kept": 128,
+            "n_quarters_in_sample": 124,
+            "role": "partner_japan_quarterly_from_1995Q1",
+            "snapshot_path": "data/vintages/v1_2026_12/global_inputs/JPNRGDPEXP.csv",
+            "snapshot_sha256": "54042f72fac2c05dbe57108a4e9b2ca385cf8e61556f00d289b1bb71e5249aa3",
+            "transform": "quarterly_mean_yoy_log_pct",
+            "upstream_raw_sha256": "8903d1bd8ebc4b82725dca753768748058f44eb93fe548ac429488e925bf40c2",
+            "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=JPNRGDPEXP",
+            "used": true
+          },
+          "weight": 0.3,
+          "world_bank_1991_1994": {
+            "fetched": true,
+            "first_obs": "1961-01-01",
+            "http_status": 200,
+            "kind": "wb",
+            "label": "WB_JPN_NY.GDP.MKTP.KD.ZG",
+            "last_obs": "2025-01-01",
+            "n_ge_2026_discarded": 0,
+            "n_obs_kept": 65,
+            "snapshot_path": "data/vintages/v1_2026_12/global_inputs/wb_NY.GDP.MKTP.KD.ZG_JPN.csv",
+            "snapshot_sha256": "90590c5cd8c8432a88557e790f37044b92e6085c981fba837d588bc63e8c2210",
+            "upstream_raw_sha256": "a8d8ebcacbcc4b20dd8a85f0b1f8143127433b7cb55a1b4b497c51682e18d905",
+            "url": "https://api.worldbank.org/v2/country/JPN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=100"
+          }
+        },
+        "us": {
+          "entry": {
+            "coverage_end_quarter": "2025Q4",
+            "coverage_start_quarter": "1991Q1",
+            "fetched": true,
+            "first_obs": "1947-01-01",
+            "group": "partner_us",
+            "http_status": 200,
+            "kind": "fred",
+            "label": "GDPC1",
+            "last_obs": "2025-10-01",
+            "n_ge_2026_discarded": 3,
+            "n_obs_kept": 316,
+            "n_quarters_in_sample": 140,
+            "role": "partner_us_component_and_us_growth_sensitivity",
+            "snapshot_path": "data/vintages/v1_2026_12/global_inputs/GDPC1.csv",
+            "snapshot_sha256": "edbd61fbe50042e750467dfd630314ef1b0c676282e948f7a74cb5c023146026",
+            "transform": "quarterly_mean_yoy_log_pct",
+            "upstream_raw_sha256": "f7b5194e63855ae6fa2b9aa7283ada764d3f1437884ab89dbafca4e13f1e0f79",
+            "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
+            "used": true
+          },
+          "source": "FRED GDPC1 quarterly YoY",
+          "weight": 0.4
+        }
+      },
+      "disclosure": "Round pre-set weights are not measured trade shares. World Bank annual values repeated within a year carry up to 3 quarters of within-year information; rolling windows are backward-looking in membership but not real-time.",
+      "label": "fixed-weight partner growth composite",
+      "weights": {
+        "china": 0.3,
+        "japan": 0.3,
+        "us": 0.4
+      },
+      "weights_constant_all_140_quarters": true,
+      "weights_sum": 1.0
+    },
+    "us_10y_rate": {
+      "candidates": [
+        {
+          "coverage_end_quarter": "2025Q4",
+          "coverage_start_quarter": "1991Q1",
+          "fetched": true,
+          "first_obs": "1953-04-01",
+          "group": "us_10y_rate",
+          "http_status": 200,
+          "kind": "fred",
+          "label": "GS10",
+          "last_obs": "2025-12-01",
+          "n_ge_2026_discarded": 11,
+          "n_obs_kept": 873,
+          "n_quarters_in_sample": 140,
+          "role": "primary_us_10y",
+          "snapshot_path": "data/vintages/v1_2026_12/global_inputs/GS10.csv",
+          "snapshot_sha256": "3388831bc3ebb8c382b9b151812a46d4e5bcb71ea6be13a500657135c360794c",
+          "transform": "quarterly_mean_level",
+          "upstream_raw_sha256": "8c689104d326b3d239b5cfd4af2c6e6843aee6f8cb50d9476447a0adeaf8157a",
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GS10",
+          "used": true
+        },
+        {
+          "coverage_end_quarter": "2025Q4",
+          "coverage_start_quarter": "1991Q1",
+          "fetched": true,
+          "first_obs": "1962-01-02",
+          "group": "us_10y_rate",
+          "http_status": 200,
+          "kind": "fred",
+          "label": "DGS10",
+          "last_obs": "2025-12-31",
+          "n_ge_2026_discarded": 244,
+          "n_obs_kept": 15984,
+          "n_quarters_in_sample": 140,
+          "role": "",
+          "snapshot_sha256": "35083ce6b4314b95168f86d6c57054730c3d73961c69e114c547fbbb87b38538",
+          "transform": "quarterly_mean_level",
+          "upstream_raw_sha256": "d9484ed287ccb69d4bbf7ea75ec59a8bbe8e2523ac850f29fda58ffcaffd89e4",
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+          "used": false
+        }
+      ],
+      "fallback_triggered": false,
+      "selected": "GS10"
+    },
+    "us_gdp_yoy": {
+      "candidates": [
+        {
+          "coverage_end_quarter": "2025Q4",
+          "coverage_start_quarter": "1991Q1",
+          "fetched": true,
+          "first_obs": "1947-01-01",
+          "group": "partner_us",
+          "http_status": 200,
+          "kind": "fred",
+          "label": "GDPC1",
+          "last_obs": "2025-10-01",
+          "n_ge_2026_discarded": 3,
+          "n_obs_kept": 316,
+          "n_quarters_in_sample": 140,
+          "role": "partner_us_component_and_us_growth_sensitivity",
+          "snapshot_path": "data/vintages/v1_2026_12/global_inputs/GDPC1.csv",
+          "snapshot_sha256": "edbd61fbe50042e750467dfd630314ef1b0c676282e948f7a74cb5c023146026",
+          "transform": "quarterly_mean_yoy_log_pct",
+          "upstream_raw_sha256": "f7b5194e63855ae6fa2b9aa7283ada764d3f1437884ab89dbafca4e13f1e0f79",
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
+          "used": true
+        }
+      ],
+      "description": "US real GDP quarterly YoY",
+      "series_id": "GDPC1"
+    },
+    "vix_level": {
+      "candidates": [
+        {
+          "coverage_end_quarter": "2025Q4",
+          "coverage_start_quarter": "1991Q1",
+          "fetched": true,
+          "first_obs": "1990-01-02",
+          "group": "vix_level",
+          "http_status": 200,
+          "kind": "fred",
+          "label": "VIXCLS",
+          "last_obs": "2025-12-31",
+          "n_ge_2026_discarded": 253,
+          "n_obs_kept": 9092,
+          "n_quarters_in_sample": 140,
+          "role": "primary_vix",
+          "snapshot_path": "data/vintages/v1_2026_12/global_inputs/VIXCLS.csv",
+          "snapshot_sha256": "c857722631134078c447f24f10fb49252b0999abdfc9fbfab759e789fe75747c",
+          "transform": "quarterly_mean_level",
+          "upstream_raw_sha256": "cf6bc2f85bd2bf7c72de47be5fd9f2a4086eebcb7ce49256d1fcb4707de0dd21",
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+          "used": true
+        }
+      ],
+      "fallback_triggered": false,
+      "selected": "VIXCLS"
+    }
+  },
+  "input_hashes": {
+    "data/processed/index_9versions_1991_2025.csv": "82ff3975e41ae564d3b2a9aafb943346386bc8ef7b502e73cb3b554a3859490a",
+    "data/raw/bis_credit_nominal_1976_2025.csv": "3787d047c0b31a862fb1860f543d7725d0e8b2feed5a3e84d4f8febb19623dea",
+    "data/raw/bis_credit_to_gdp_1976_2025.csv": "c7b42f5994895e276f15a26e08b24338479f4ad20f95bc2bd8bc2e2c9d333217",
+    "data/raw/data_core_1991_2025.csv": "ba4951c8e952935a43c5465bba1c493ce038089afd57fc8e4e3bdc68ea93270b",
+    "data/raw/global_factors_1991_2025.csv": "44bfd7dee5350d6837b8950ec0ea511239054ccc68f49fbc6bede3b6027c8d21",
+    "data/vintages/v1_2026_12/CCRETT01IDM661N.csv": "ace68869829d6c3ddaa927482af072ec0abee450115acf9d041228a427203947",
+    "data/vintages/v1_2026_12/CCUSMA02IDM618N.csv": "39f873d9b6454115542fe6986b9a451ed6a73017cdfe83d4fb75472cf8e7d503",
+    "data/vintages/v1_2026_12/CRDQIDAPABIS.csv": "c6b7ecb835236e9c916110480c3d7f92ac1cccc4202b457375f1c18fc3a3814e",
+    "data/vintages/v1_2026_12/FB.AST.NPER.ZS.csv": "b2b4b67d65e2973f78bb3a6b5ccaa2f408a0dc7365e8806953725528aefff1cc",
+    "data/vintages/v1_2026_12/FB.BNK.CAPA.ZS.csv": "5731d48fd47f8c9720f76728fef32cfbe11dd380e47a23f5b9ae12479e232ebc",
+    "data/vintages/v1_2026_12/FI.RES.TOTL.CD.csv": "ad5d4aa1911d585322894573393f04fb005dd109c57d3d892fdee0b42a7ea67a",
+    "data/vintages/v1_2026_12/FP.CPI.TOTL.ZG.csv": "f38aa571e70da29bac3a2db82da9e281d0781bf4b42dae052370a1a13a829380",
+    "data/vintages/v1_2026_12/IDNCPIALLMINMEI.csv": "152c23ef0c1e45281eb089ce143d06c3f18c24b0d4f525ba4777cdeae1ad5f4b",
+    "data/vintages/v1_2026_12/IDNGDPRQPSMEI.csv": "7b4a79c42324453db9033348e95ed1053d616d89c662fb0c5557c2e433e80d94",
+    "data/vintages/v1_2026_12/IMF_CPI_IDN_M.csv": "53a02ec42f15169874aeb516331ed0e9b6c6db16493e3a7d64c84ec3e025374e",
+    "data/vintages/v1_2026_12/IR3TIB01IDM156N.csv": "08804f578c4d6a99098871bb73caffbe1a537e19b8271f04842f4fd0d842040f",
+    "data/vintages/v1_2026_12/IRSTCB01IDM156N.csv": "ceb5441a35cdcd39dda7e7f529a29773903566b0aa0d82f31ed67ba2b550b9cb",
+    "data/vintages/v1_2026_12/NAEXKP01IDQ661S.csv": "3e6e8d17588b039f30ed48de7f6065113781960dfa4ea868d2cc10c442be7410",
+    "data/vintages/v1_2026_12/NGDPRSAXDCIDQ.csv": "939fb837a519cc0e56afd1ce34a6fec7b15e5516a1bd263fc0e6c15389db093c",
+    "data/vintages/v1_2026_12/NY.GDP.MKTP.KD.ZG.csv": "003193d7fab3f516ceee311f92554e530f77c2a5ca73320131ddd6062273944d",
+    "data/vintages/v1_2026_12/QIDN628BIS.csv": "b29b12e5ad9175a31da5ebcfb3155ee5121c66e7095d94e562c4afa5dd16bec1",
+    "data/vintages/v1_2026_12/QIDPAM770A.csv": "348be50cb18e20ad2dc21de359feb1a8da426649a9516c9052a9fb0f869da94b",
+    "data/vintages/v1_2026_12/RBIDBIS.csv": "ceccb278b5f6a44fa50189aa9b8ee724a95d716179264091492e56cfba06e817",
+    "data/vintages/v1_2026_12/SPASTT01IDM661N.csv": "67dd9983469bbdce05942127ac115e5496fae2a36ca52e5a5e06b14f231cdc97",
+    "data/vintages/v1_2026_12/TRESEGIDM052N.csv": "78cde42d6d9ad415cad77bb20691bdef7db6bc1ff05bfb299b639cc96f3616bf",
+    "data/vintages/v1_2026_12/VINTAGE_MANIFEST.json": "8e4fe6f9de9129366ea0e288cca44263b6e3c72248e01c2e30772f03ec6a8fd7",
+    "research/paket-riset-archive/5-UNTUK-AGENT-AI/rancangan-riset/kode-inti/SHA256SUMS-25des2026": "d575e6408b532b2b84d1d93fd72b56856096da818a9b8d5b2839d62aef9d58b1"
+  },
+  "newey_west_maxlags": 4,
+  "output_hashes": {
+    "b08_vintage_revision_ledger.csv": "806db05f0bf2b65af6ddadb03b81c78011bbe05a58db67042959678175a9a480",
+    "b11_global_variance_share.csv": "f16aab550941cab647ec573a99628152f62f47898d99dd5163df82c56faf4e24",
+    "b11_rolling_40q_variance.csv": "5240376b4d8fca4415c1bdeac433e587baa602352cc4e99759ec7f9c9e331a4c"
+  },
+  "pre_registration": "research/pre_reg_s12_b11_b08.md",
+  "pre_registration_amendment": "A1",
+  "rolling_no_lookahead_guard": "PASS",
+  "rolling_window_q": 40,
+  "schema_version": 1,
+  "seed": 20261226,
+  "shapley_max_residual": 1.1102230246251565e-16,
+  "shapley_residual_lt_1e-10": true,
+  "spec_factor_sources": {
+    "imf_commodity": {
+      "global_comm_yoy": "PALLFNFINDEXQ YoY"
+    },
+    "primary": {
+      "global_comm_yoy": "PPIACO",
+      "partner_gdp_yoy": "fixed-weight partner growth composite"
+    },
+    "us_growth": {
+      "partner_gdp_yoy": "US GDPC1 YoY"
+    }
+  },
+  "spec_missing_quarters": {
+    "imf_commodity": {
+      "global_comm_yoy": 8,
+      "partner_gdp_yoy": 0,
+      "us_10y_rate": 0,
+      "vix_level": 0
+    },
+    "primary": {
+      "global_comm_yoy": 0,
+      "partner_gdp_yoy": 0,
+      "us_10y_rate": 0,
+      "vix_level": 0
+    },
+    "us_growth": {
+      "global_comm_yoy": 0,
+      "partner_gdp_yoy": 0,
+      "us_10y_rate": 0,
+      "vix_level": 0
+    }
+  },
+  "vintage_fetch": {
+    "CCRETT01IDM661N": {
+      "fetched": true,
+      "first_obs": "1970-01-01",
+      "frozen_name": "CCRETT01IDM661N.csv",
+      "http_status": 200,
+      "kind": "fred",
+      "label": "CCRETT01IDM661N",
+      "last_obs": "2025-12-01",
+      "n_ge_2026_discarded": 11,
+      "n_obs_kept": 672,
+      "snapshot_path": "data/vintages/v1_2026_12/CCRETT01IDM661N.csv",
+      "snapshot_sha256": "ace68869829d6c3ddaa927482af072ec0abee450115acf9d041228a427203947",
+      "upstream_raw_sha256": "d1e363334ca741b6852775d61c31977a5cc2f8afc1d1a123d1a1ef07c2088f94",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CCRETT01IDM661N"
+    },
+    "CCUSMA02IDM618N": {
+      "fetched": true,
+      "first_obs": "1967-01-01",
+      "frozen_name": "CCUSMA02IDM618N.csv",
+      "http_status": 200,
+      "kind": "fred",
+      "label": "CCUSMA02IDM618N",
+      "last_obs": "2025-12-01",
+      "n_ge_2026_discarded": 11,
+      "n_obs_kept": 708,
+      "snapshot_path": "data/vintages/v1_2026_12/CCUSMA02IDM618N.csv",
+      "snapshot_sha256": "39f873d9b6454115542fe6986b9a451ed6a73017cdfe83d4fb75472cf8e7d503",
+      "upstream_raw_sha256": "7113c58ac40a4760472964dcdff2e246a73adf437cd48c563e98eb2ba6988305",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CCUSMA02IDM618N"
+    },
+    "CRDQIDAPABIS": {
+      "fetched": true,
+      "first_obs": "1976-01-01",
+      "frozen_name": "CRDQIDAPABIS.csv",
+      "http_status": 200,
+      "kind": "fred",
+      "label": "CRDQIDAPABIS",
+      "last_obs": "2025-10-01",
+      "n_ge_2026_discarded": 2,
+      "n_obs_kept": 200,
+      "snapshot_path": "data/vintages/v1_2026_12/CRDQIDAPABIS.csv",
+      "snapshot_sha256": "c6b7ecb835236e9c916110480c3d7f92ac1cccc4202b457375f1c18fc3a3814e",
+      "upstream_raw_sha256": "121bf53f2942bd199f7ae775a6d70e7d90ec4426c9f03656e778290ed329088f",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CRDQIDAPABIS"
+    },
+    "FB.AST.NPER.ZS": {
+      "fetched": true,
+      "first_obs": "2005-01-01",
+      "frozen_name": "wb_FB.AST.NPER.ZS.json",
+      "http_status": 200,
+      "kind": "wb",
+      "label": "FB.AST.NPER.ZS",
+      "last_obs": "2025-01-01",
+      "n_ge_2026_discarded": 0,
+      "n_obs_kept": 21,
+      "snapshot_path": "data/vintages/v1_2026_12/FB.AST.NPER.ZS.csv",
+      "snapshot_sha256": "b2b4b67d65e2973f78bb3a6b5ccaa2f408a0dc7365e8806953725528aefff1cc",
+      "upstream_raw_sha256": "3bdabcf26cca039ef235b0adc2d1849fedff6cfec717644f0318b3fe19bc24d4",
+      "url": "https://api.worldbank.org/v2/country/IDN/indicator/FB.AST.NPER.ZS?format=json&per_page=100"
+    },
+    "FB.BNK.CAPA.ZS": {
+      "fetched": true,
+      "first_obs": "2005-01-01",
+      "frozen_name": "wb_FB.BNK.CAPA.ZS.json",
+      "http_status": 200,
+      "kind": "wb",
+      "label": "FB.BNK.CAPA.ZS",
+      "last_obs": "2025-01-01",
+      "n_ge_2026_discarded": 0,
+      "n_obs_kept": 21,
+      "snapshot_path": "data/vintages/v1_2026_12/FB.BNK.CAPA.ZS.csv",
+      "snapshot_sha256": "5731d48fd47f8c9720f76728fef32cfbe11dd380e47a23f5b9ae12479e232ebc",
+      "upstream_raw_sha256": "881f81dfdde1e78fe830b00a8931c5ea690a2647b462e1d876b6716c7d05a43d",
+      "url": "https://api.worldbank.org/v2/country/IDN/indicator/FB.BNK.CAPA.ZS?format=json&per_page=100"
+    },
+    "FI.RES.TOTL.CD": {
+      "fetched": true,
+      "first_obs": "1960-01-01",
+      "frozen_name": "wb_FI.RES.TOTL.CD.json",
+      "http_status": 200,
+      "kind": "wb",
+      "label": "FI.RES.TOTL.CD",
+      "last_obs": "2025-01-01",
+      "n_ge_2026_discarded": 0,
+      "n_obs_kept": 66,
+      "snapshot_path": "data/vintages/v1_2026_12/FI.RES.TOTL.CD.csv",
+      "snapshot_sha256": "ad5d4aa1911d585322894573393f04fb005dd109c57d3d892fdee0b42a7ea67a",
+      "upstream_raw_sha256": "46a83ca2b7f164b675db8747da975f7be87e42b0efce33fdcdfabcdbd6e41157",
+      "url": "https://api.worldbank.org/v2/country/IDN/indicator/FI.RES.TOTL.CD?format=json&per_page=100"
+    },
+    "FP.CPI.TOTL.ZG": {
+      "fetched": true,
+      "first_obs": "1960-01-01",
+      "frozen_name": "wb_FP.CPI.TOTL.ZG.json",
+      "http_status": 200,
+      "kind": "wb",
+      "label": "FP.CPI.TOTL.ZG",
+      "last_obs": "2025-01-01",
+      "n_ge_2026_discarded": 0,
+      "n_obs_kept": 66,
+      "snapshot_path": "data/vintages/v1_2026_12/FP.CPI.TOTL.ZG.csv",
+      "snapshot_sha256": "f38aa571e70da29bac3a2db82da9e281d0781bf4b42dae052370a1a13a829380",
+      "upstream_raw_sha256": "f44684c10e79610d16b1ab81601d1162d5778132521f4eb3213f500b27b8c4c7",
+      "url": "https://api.worldbank.org/v2/country/IDN/indicator/FP.CPI.TOTL.ZG?format=json&per_page=100"
+    },
+    "IDNCPIALLMINMEI": {
+      "fetched": true,
+      "first_obs": "1968-01-01",
+      "frozen_name": "IDNCPIALLMINMEI.csv",
+      "http_status": 200,
+      "kind": "fred",
+      "label": "IDNCPIALLMINMEI",
+      "last_obs": "2025-04-01",
+      "n_ge_2026_discarded": 0,
+      "n_obs_kept": 688,
+      "snapshot_path": "data/vintages/v1_2026_12/IDNCPIALLMINMEI.csv",
+      "snapshot_sha256": "152c23ef0c1e45281eb089ce143d06c3f18c24b0d4f525ba4777cdeae1ad5f4b",
+      "upstream_raw_sha256": "d3edec2006fb6c08276be16ec7aa0a22f8022bb406821b512fff96fc71862811",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IDNCPIALLMINMEI"
+    },
+    "IDNGDPRQPSMEI": {
+      "fetched": true,
+      "first_obs": "1991-01-01",
+      "frozen_name": "IDNGDPRQPSMEI.csv",
+      "http_status": 200,
+      "kind": "fred",
+      "label": "IDNGDPRQPSMEI",
+      "last_obs": "2025-10-01",
+      "n_ge_2026_discarded": 3,
+      "n_obs_kept": 140,
+      "snapshot_path": "data/vintages/v1_2026_12/IDNGDPRQPSMEI.csv",
+      "snapshot_sha256": "7b4a79c42324453db9033348e95ed1053d616d89c662fb0c5557c2e433e80d94",
+      "upstream_raw_sha256": "2f21c00a5cd7978ad19d0f0fd727a92fde83afa02b285688cef21ce6f0412507",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IDNGDPRQPSMEI"
+    },
+    "IMF_CPI_IDN_M": {
+      "fetched": true,
+      "first_obs": "2024-01-01",
+      "frozen_name": "t4.txt",
+      "http_status": 200,
+      "kind": "imf",
+      "label": "IMF_CPI_IDN_M",
+      "last_obs": "2025-12-01",
+      "n_ge_2026_discarded": 11,
+      "n_obs_kept": 24,
+      "snapshot_path": "data/vintages/v1_2026_12/IMF_CPI_IDN_M.csv",
+      "snapshot_sha256": "53a02ec42f15169874aeb516331ed0e9b6c6db16493e3a7d64c84ec3e025374e",
+      "upstream_raw_sha256": "54bbb3b53c91143dc1673f7ffcd414d8e3f150660fee42dbefce321aec3e0812",
+      "url": "https://api.imf.org/external/sdmx/2.1/data/CPI/IDN.CPI._T.IX.M?startPeriod=2024-01"
+    },
+    "IR3TIB01IDM156N": {
+      "fetched": true,
+      "first_obs": "1998-01-01",
+      "frozen_name": "IR3TIB01IDM156N.csv",
+      "http_status": 200,
+      "kind": "fred",
+      "label": "IR3TIB01IDM156N",
+      "last_obs": "2025-12-01",
+      "n_ge_2026_discarded": 0,
+      "n_obs_kept": 336,
+      "snapshot_path": "data/vintages/v1_2026_12/IR3TIB01IDM156N.csv",
+      "snapshot_sha256": "08804f578c4d6a99098871bb73caffbe1a537e19b8271f04842f4fd0d842040f",
+      "upstream_raw_sha256": "3644e5e3d7cf6bb82475015409e1030aa1596115ff851455e3743b64d5b43a3d",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01IDM156N"
+    },
+    "IRSTCB01IDM156N": {
+      "fetched": true,
+      "first_obs": "1990-01-01",
+      "frozen_name": "IRSTCB01IDM156N.csv",
+      "http_status": 200,
+      "kind": "fred",
+      "label": "IRSTCB01IDM156N",
+      "last_obs": "2023-12-01",
+      "n_ge_2026_discarded": 0,
+      "n_obs_kept": 408,
+      "snapshot_path": "data/vintages/v1_2026_12/IRSTCB01IDM156N.csv",
+      "snapshot_sha256": "ceb5441a35cdcd39dda7e7f529a29773903566b0aa0d82f31ed67ba2b550b9cb",
+      "upstream_raw_sha256": "fe9acc29a66b7aecdd6c5db6442b908faaf707c86732b3e14dfa8b8c7b2d6b06",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCB01IDM156N"
+    },
+    "NAEXKP01IDQ661S": {
+      "fetched": true,
+      "first_obs": "1990-01-01",
+      "frozen_name": "NAEXKP01IDQ661S.csv",
+      "http_status": 200,
+      "kind": "fred",
+      "label": "NAEXKP01IDQ661S",
+      "last_obs": "2023-07-01",
+      "n_ge_2026_discarded": 0,
+      "n_obs_kept": 135,
+      "snapshot_path": "data/vintages/v1_2026_12/NAEXKP01IDQ661S.csv",
+      "snapshot_sha256": "3e6e8d17588b039f30ed48de7f6065113781960dfa4ea868d2cc10c442be7410",
+      "upstream_raw_sha256": "a061f36de9de1149643d56eff6c9b9cfc027ab56473dee19bb61b2b7f821e9c0",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NAEXKP01IDQ661S"
+    },
+    "NGDPRSAXDCIDQ": {
+      "fetched": true,
+      "first_obs": "2000-01-01",
+      "frozen_name": "NGDPRSAXDCIDQ.csv",
+      "http_status": 200,
+      "kind": "fred",
+      "label": "NGDPRSAXDCIDQ",
+      "last_obs": "2025-10-01",
+      "n_ge_2026_discarded": 3,
+      "n_obs_kept": 104,
+      "snapshot_path": "data/vintages/v1_2026_12/NGDPRSAXDCIDQ.csv",
+      "snapshot_sha256": "939fb837a519cc0e56afd1ce34a6fec7b15e5516a1bd263fc0e6c15389db093c",
+      "upstream_raw_sha256": "8849ecb2ed214796d02a581aeb7382323822ef787a6c2575cd3d2061aad4a04c",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NGDPRSAXDCIDQ"
+    },
+    "NY.GDP.MKTP.KD.ZG": {
+      "fetched": true,
+      "first_obs": "1961-01-01",
+      "frozen_name": "wb_NY.GDP.MKTP.KD.ZG.json",
+      "http_status": 200,
+      "kind": "wb",
+      "label": "NY.GDP.MKTP.KD.ZG",
+      "last_obs": "2025-01-01",
+      "n_ge_2026_discarded": 0,
+      "n_obs_kept": 65,
+      "snapshot_path": "data/vintages/v1_2026_12/NY.GDP.MKTP.KD.ZG.csv",
+      "snapshot_sha256": "003193d7fab3f516ceee311f92554e530f77c2a5ca73320131ddd6062273944d",
+      "upstream_raw_sha256": "56d038711aae900d4c48341915b70de207a32e7297b732241cd0ec88d297fad0",
+      "url": "https://api.worldbank.org/v2/country/IDN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=100"
+    },
+    "QIDN628BIS": {
+      "fetched": true,
+      "first_obs": "2002-01-01",
+      "frozen_name": "QIDN628BIS.csv",
+      "http_status": 200,
+      "kind": "fred",
+      "label": "QIDN628BIS",
+      "last_obs": "2025-10-01",
+      "n_ge_2026_discarded": 3,
+      "n_obs_kept": 96,
+      "snapshot_path": "data/vintages/v1_2026_12/QIDN628BIS.csv",
+      "snapshot_sha256": "b29b12e5ad9175a31da5ebcfb3155ee5121c66e7095d94e562c4afa5dd16bec1",
+      "upstream_raw_sha256": "540c3a30affde92d1799dd77b970264456bc098a9822084bcb2d0b21d5a6e5b1",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QIDN628BIS"
+    },
+    "QIDPAM770A": {
+      "fetched": true,
+      "first_obs": "1976-01-01",
+      "frozen_name": "QIDPAM770A.csv",
+      "http_status": 200,
+      "kind": "fred",
+      "label": "QIDPAM770A",
+      "last_obs": "2025-10-01",
+      "n_ge_2026_discarded": 2,
+      "n_obs_kept": 200,
+      "snapshot_path": "data/vintages/v1_2026_12/QIDPAM770A.csv",
+      "snapshot_sha256": "348be50cb18e20ad2dc21de359feb1a8da426649a9516c9052a9fb0f869da94b",
+      "upstream_raw_sha256": "f17710f2060a616e187bb37429afba5836baad39ceb3ab0d0dd5c8a791b00339",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QIDPAM770A"
+    },
+    "RBIDBIS": {
+      "fetched": true,
+      "first_obs": "1994-01-01",
+      "frozen_name": "RBIDBIS.csv",
+      "http_status": 200,
+      "kind": "fred",
+      "label": "RBIDBIS",
+      "last_obs": "2025-12-01",
+      "n_ge_2026_discarded": 11,
+      "n_obs_kept": 384,
+      "snapshot_path": "data/vintages/v1_2026_12/RBIDBIS.csv",
+      "snapshot_sha256": "ceccb278b5f6a44fa50189aa9b8ee724a95d716179264091492e56cfba06e817",
+      "upstream_raw_sha256": "80819853df606da5b18cc3d327d8cf0a58371bccde206c93344525490340a52c",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RBIDBIS"
+    },
+    "SPASTT01IDM661N": {
+      "fetched": true,
+      "first_obs": "1997-07-01",
+      "frozen_name": "SPASTT01IDM661N.csv",
+      "http_status": 200,
+      "kind": "fred",
+      "label": "SPASTT01IDM661N",
+      "last_obs": "2025-12-01",
+      "n_ge_2026_discarded": 11,
+      "n_obs_kept": 342,
+      "snapshot_path": "data/vintages/v1_2026_12/SPASTT01IDM661N.csv",
+      "snapshot_sha256": "67dd9983469bbdce05942127ac115e5496fae2a36ca52e5a5e06b14f231cdc97",
+      "upstream_raw_sha256": "f8b185b3225fb9737b5dd94fe2121da5d350db507a86b0b339381ef0b6bcc3ac",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SPASTT01IDM661N"
+    },
+    "TRESEGIDM052N": {
+      "fetched": true,
+      "first_obs": "1950-12-01",
+      "frozen_name": "TRESEGIDM052N.csv",
+      "http_status": 200,
+      "kind": "fred",
+      "label": "TRESEGIDM052N",
+      "last_obs": "2025-12-01",
+      "n_ge_2026_discarded": 10,
+      "n_obs_kept": 693,
+      "snapshot_path": "data/vintages/v1_2026_12/TRESEGIDM052N.csv",
+      "snapshot_sha256": "78cde42d6d9ad415cad77bb20691bdef7db6bc1ff05bfb299b639cc96f3616bf",
+      "upstream_raw_sha256": "2305d13588d7ea6a61d1c5ef3fd54f3ae082d0655735999f40dd9aed6fa8ec00",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRESEGIDM052N"
+    }
+  },
+  "vintage_manifest_sha256": "8e4fe6f9de9129366ea0e288cca44263b6e3c72248e01c2e30772f03ec6a8fd7",
+  "vix_missing_quarters": 0,
+  "zero_2026_rows": true,
+  "zero_2026_verified": true
+}

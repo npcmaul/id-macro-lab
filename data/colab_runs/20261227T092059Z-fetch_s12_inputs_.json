@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "runner": "colab-cli",
+  "command": "colab run scripts/fetch_s12_inputs.py --fetch-quarantine",
+  "runtime": "colab-cpu",
+  "script_path": "scripts/fetch_s12_inputs.py",
+  "script_sha256": "8b2bdf52569d2f034b0fb5b67dbf020da17b14340b2fd33781150bd60f730ce5",
+  "timestamp_utc": "20261227T092059Z",
+  "exit_code": 0,
+  "active_assignments_after": 0,
+  "log_tail": "2009-01-01,-5.9359411383964\n2010-01-01,4.13645589222239\n2011-01-01,-0.20035785332982\n2012-01-01,1.64893452981225\n2013-01-01,1.99727653399265\n2014-01-01,0.905915486065865\n2015-01-01,1.79997735783475\n2016-01-01,0.704986495111257\n2017-01-01,1.62345062245441\n2018-01-01,0.834143845965585\n2019-01-01,-0.308496921143259\n2020-01-01,-4.28327942675573\n2021-01-01,3.56419531474475\n2022-01-01,1.33164750653741\n2023-01-01,0.720785304749811\n2024-01-01,-0.240084236041696\n2025-01-01,1.19311288444599\n===END_FILE:data/vintages/v1_2026_12/global_inputs/wb_NY.GDP.MKTP.KD.ZG_JPN.csv===\n[colab] Stopping session 'run-2db74b'...\n[colab] Session terminated."
+}
