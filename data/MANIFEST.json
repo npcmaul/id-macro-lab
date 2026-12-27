@@ -78,6 +78,17 @@
       "used_in_s11_numeric_core": false,
       "numeric_series_ends_le_2025": null,
       "contains_2026_metadata": true
+    },
+    {
+      "path": "data/raw/global_factors_1991_2025.csv",
+      "sha256": "44bfd7dee5350d6837b8950ec0ea511239054ccc68f49fbc6bede3b6027c8d21",
+      "bytes": 15686,
+      "rows": 140,
+      "period_coverage": "1991Q1-2025Q4",
+      "source_label": "FRED (GS10, VIXCLS, PPIACO, PALLFNFINDEXQ, GDPC1, JPNRGDPEXP) and World Bank (NY.GDP.MKTP.KD.ZG JPN/CHN) snapshots fetched on Colab CPU (2026-12-27), zero-2026 quarantine before emit",
+      "used_in_s11_numeric_core": false,
+      "numeric_series_ends_le_2025": true,
+      "contains_2026_metadata": false
     }
   ]
 }

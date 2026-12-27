@@ -5,15 +5,16 @@ Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after `inte
 ## Active Milestone: `Wave 1 - Self-Contained CRISP-DM Research Engine & Full Q2ABC Extensions`
 
 - **Real-World Reference:** OWID deterministic ETL + Chicago Fed NFCI + `specr`/Boba specification-curve analysis
-- **Walking Skeleton Status:** `PASS` (`S1.1` verified; ready for GitHub push -> `S1.2`)
+- **Walking Skeleton Status:** `PASS` (`S1.1`, `S1.1g`, `S1.2a` verified -> `S1.2b` Scopus Colab Notebook in progress)
 - **Slice Cap & Concurrency:** `<= 400` net logic LoC per slice; sequential `1` L2 bot (`@ds`) per turn; all compute on Google Colab CPU (`colab stop --all`, `0` leaked sessions); `kode-inti/arsip/` and 2026 data strictly sealed (`B09`).
 
 | ID | Wave | Branch | Slice | Depends On | Est. Scope | Status |
 |---|---|---|---|---|---|---|
 | `S1.1` | `W1` | `@ds` | Self-contained repo (`research/paket-riset-archive/` full mirror + `data/raw/` & `MANIFEST.json`, `scripts/run_canonical_core.py` parity vs. B14/B05/B07, thin 6-stage CRISP-DM `.ipynb`) | `-` | `<= 380` LoC | `PASS` |
 | `S1.1g` | `W1` | `@ds` | Project Glossary (`docs/GLOSSARY.md`: 4 bounded contexts, bilingual crosswalk, ID disambiguator, negative definitions) + drift-guard `tests/test_glossary_sync.py` | `S1.1` | `<= 150` LoC | `PASS` |
-| `S1.2` | `W1` | `@ds` | `Q2A`: Pre-registered `B11` (global vs. domestic variance share) + `B08` (quarterly data vintage & SHA-256 revision tracker) | `S1.1` | `<= 380` LoC | `TODO` |
-| `S1.3` | `W1` | `@ds` | `Q2B`: Pre-registered `B06` (external stress benchmarks) + ex-ante inflation-expectations real-rate check (`A29` mitigation) | `S1.2` | `<= 380` LoC | `TODO` |
+| `S1.2a` | `W1` | `@ds` | `Q2A` Compute Engine: Pre-registered `B11` (4-factor global vs. domestic variance share: OLS/HAC, Shapley/LMG, rolling 40Q, block-bootstrap 90% CI) + `B08` (Colab vintage `v1` `<= 2025Q4` SHA-256 diff & `K05`/`K07`/9-version invariance); Amendment `A1` (real China GDP, chance benchmark, 2 sensitivity specs) | `S1.1g` | `<= 380` LoC | `PASS` |
+| `S1.2b` | `W1` | `@ds` | Global/Scopus-Standard Colab Notebook (`notebooks/id_macrofinancial_regimes.ipynb`): Chapters 0-9 per `research/notebook_contract_s12b.md` (question, decision point, method, evidence, reading, limit in every analytical subchapter; `F1-F9`, `T1-T5`) | `S1.2a` | `<= 350` LoC | `BUILDING` |
+| `S1.3` | `W1` | `@ds` | `Q2B`: Pre-registered `B06` (external stress benchmarks) + ex-ante inflation-expectations real-rate check (`A29` mitigation) | `S1.2b` | `<= 380` LoC | `TODO` |
 | `S1.4` | `W1` | `@ds` | `Q2C`: Pre-registered `B01` (policy stance vs. IMF SRD `S35` & `S28/S29/S38`) + `B03` (13 primary legal texts verification) | `S1.3` | `<= 350` LoC | `TODO` |
 | `S1.5` | `W1` | `@orchestrator` | Close `A13` (5 priority studies full-text check) + fresh-context Tier 3 cross-vendor audit + Final Research Conclusion Lock | `S1.4` | Audit | `TODO` |
 | `S2.1` | `W2` | `@swe` | Re-grill `Q3` deployment surface + lock `DESIGN.md` + ship max-potential production observatory from final `S1.5` conclusions | `S1.5` | `<= 350` LoC | `DEFERRED` |

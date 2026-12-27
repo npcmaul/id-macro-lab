@@ -83,9 +83,11 @@ def test_manifest_lineage_and_archive_parity() -> None:
     manifest = json.loads((REPO_ROOT / "data" / "MANIFEST.json").read_text(encoding="utf-8"))
     assert manifest["schema_version"] == 1
     artifacts: list[dict[str, Any]] = manifest["artifacts"]
-    assert len(artifacts) == 7
+    assert len(artifacts) == 8
+    archive_artifacts, fetched_artifacts = artifacts[:7], artifacts[7:]
+    assert len(fetched_artifacts) == 1
 
-    for entry in artifacts:
+    for entry in archive_artifacts:
         rel_path = str(entry["path"])
         src_label = str(entry["source_label"])
         assert "/" + "home/" not in src_label
@@ -122,6 +124,30 @@ def test_manifest_lineage_and_archive_parity() -> None:
 
         expected_rows = 1 if rel_path.endswith(".json") else len(_read_csv(raw_fp))
         assert expected_rows == int(entry["rows"]), f"Row mismatch for {rel_path}"
+
+    fetched = fetched_artifacts[0]
+    assert fetched["path"] == "data/raw/global_factors_1991_2025.csv"
+    assert fetched["used_in_s11_numeric_core"] is False
+    assert fetched["numeric_series_ends_le_2025"] is True
+    assert fetched["contains_2026_metadata"] is False
+    fetched_label = str(fetched["source_label"])
+    assert not fetched_label.startswith("research/paket-riset-archive/")
+    assert "FRED" in fetched_label and "World Bank" in fetched_label
+    assert "Colab CPU" in fetched_label
+    fetched_fp = REPO_ROOT / str(fetched["path"])
+    assert fetched_fp.is_file(), "Missing fetched global factors artifact"
+    fetched_bytes = fetched_fp.read_bytes()
+    assert len(fetched_bytes) == int(fetched["bytes"])
+    assert _sha256(fetched_fp) == str(fetched["sha256"])
+    gf_rows = _read_csv(fetched_fp)
+    assert len(gf_rows) == int(fetched["rows"]) == 140
+    assert list(gf_rows[0]) == [
+        "quarter", "us_10y_rate", "vix_level", "global_comm_yoy",
+        "partner_gdp_yoy", "us_gdp_yoy", "imf_comm_yoy",
+    ]
+    assert gf_rows[0]["quarter"] == "1991Q1" and gf_rows[-1]["quarter"] == "2025Q4"
+    assert all(int(r["quarter"][:4]) <= 2025 for r in gf_rows)
+    assert all((r["imf_comm_yoy"] == "") == (r["quarter"] < "1993Q1") for r in gf_rows)
 
 
 def test_zero_2026_rows_in_macro_raw_and_processed() -> None:
