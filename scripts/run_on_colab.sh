@@ -101,7 +101,24 @@ else
 fi
 COLAB_CMD+=("$SCRIPT_REL" "$@")
 
-echo "[colab-proof] Executing: ${COLAB_CMD[*]}"
+DISPLAY_CMD=()
+REDACT_NEXT=0
+for arg in "${COLAB_CMD[@]}"; do
+  if [[ "$REDACT_NEXT" -eq 1 ]]; then
+    DISPLAY_CMD+=("<redacted-hex:${#arg}-chars>")
+    REDACT_NEXT=0
+  elif [[ "$arg" == "--payload-hex" ]]; then
+    DISPLAY_CMD+=("$arg")
+    REDACT_NEXT=1
+  elif [[ "$arg" == --payload-hex=* ]]; then
+    _val="${arg#--payload-hex=}"
+    DISPLAY_CMD+=("--payload-hex=<redacted-hex:${#_val}-chars>")
+  else
+    DISPLAY_CMD+=("$arg")
+  fi
+done
+
+echo "[colab-proof] Executing: ${DISPLAY_CMD[*]}"
 set +e
 (cd "$REPO_ROOT" && "${COLAB_CMD[@]}") > >(tee "$TMP_LOG") 2> >(tee -a "$TMP_LOG" >&2)
 RUN_EXIT=$?
@@ -119,7 +136,7 @@ print(m.group(1) if m else "-1")
 PY
 )"
 
-python3 - "$RECEIPT_PATH" "$SCRIPT_REL" "$SCRIPT_SHA" "$RUNTIME_LABEL" "$STAMP" "$RUN_EXIT" "$ACTIVE_COUNT" "$TMP_LOG" "${COLAB_CMD[*]}" <<'PY'
+python3 - "$RECEIPT_PATH" "$SCRIPT_REL" "$SCRIPT_SHA" "$RUNTIME_LABEL" "$STAMP" "$RUN_EXIT" "$ACTIVE_COUNT" "$TMP_LOG" "${DISPLAY_CMD[*]}" <<'PY'
 import json
 import pathlib
 import sys

@@ -76,3 +76,14 @@ Cite only these plus sources already verified in the archive. Do not add a refer
 - Kunsch (1989), The Jackknife and the Bootstrap for General Stationary Observations, Annals of Statistics 17(3), 1217-1241, `10.1214/aos/1176347265`
 - Gromping (2006), Relative Importance for Linear Regression in R: The Package relaimpo, Journal of Statistical Software 17(1), `10.18637/jss.v017.i01`
 - Rule et al. (2019), Ten simple rules for writing and sharing computational analyses in Jupyter Notebooks, PLOS Computational Biology 15(7), e1007007, `10.1371/journal.pcbi.1007007`
+
+## 7. Clarifications after the Round 1 audit (2026-12-27)
+
+Sections 1-6 stay as written. These rules make them testable.
+
+1. **Results are generated at run time.** Any number that exists in `data/processed/` and is stated as a result must be rendered by a cell from the artifact. This covers the abstract, captions, alt text, `T5`, and Section 8.3.
+2. **Archive quotations may be static, if cited and tested.** Numbers that exist only in earlier archive audits (`A01-A32`, `K01-K22`) may stay in markdown when the same line or table row names the source ID. A test must compare them with the archive registry.
+3. **Design constants may be static** (thresholds, weights, window lengths, DOIs, dates).
+4. **No false self-description.** The notebook may not claim "zero hand-typed numbers" unless a test proves it. Preferred wording: "Results are rendered from saved artifacts at run time; numbers quoted from earlier audits are cited by ID."
+5. **`RQ4` follows Amendment `A2`:** same-release reproducibility check, revision question still open.
+6. **Lock status is stated per item.** `RQ1-RQ4` were worded on 2026-12-26, after the `B14`, `B05`, and `B07` results were known. The 9-version grid definitions were locked before computation in the `B07` plan, as a sensitivity analysis outside its main verdict, and that plan was not blind. Only the `B11` and `B08` rules were pre-registered before their estimates.

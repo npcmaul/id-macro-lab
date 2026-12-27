@@ -67,3 +67,65 @@
   - `MINOR-3` (minor test assertion tightenings in `tests/test_s12_b11_b08.py`) and `MINOR-7` (unused `annual` param in `qmean`) logged as non-blocking cleanup.
 - **Static & Hygiene Gates:** `pytest -v` -> `23 passed` (0 skipped); `ruff check scripts tests` -> `PASS`; `mypy --strict` (9 files) -> `PASS`; `python3 scripts/verify_colab_proof.py` -> `PASS`; `verify-hygiene.sh --base origin/main --json .` -> `PASS` (6/6 checks).
 - **Final Verdict:** **`PASS`** (Approved for feature-branch PR push/squash-merge to `main` and immediate dispatch of `S1.2b`).
+
+---
+
+## Wave 1 Slice `S1.2b` - Round 1 Audit (2026-12-27)
+
+- **Reviewer:** `@orchestrator` (Layer 1 direct read of all 88 cells against artifacts and archive). **No second auditor:** headless `agy` stopped at a sign-in prompt and produced no output, so the Tier 2 fresh-context audit is NOT done.
+- **Scope Read:** `notebooks/id_macrofinancial_regimes.ipynb`, `scripts/run_s12b_notebook.py`, `scripts/run_on_colab.sh` diff, `tests/test_notebook_contract.py`, `docs/FEATURE_MAP.md` diff, receipt `20261227T102621Z-run_s12b_notebook_.json`.
+- **Gates:** 6/6 `PASS`, `30 passed` (run before this read, not repeated in it). The gates do not test the defects below.
+- **What holds:** Chapters 0-9 in order, 6-part structure in all Ch. 4-7 subchapters, `F1-F9`, `T1-T5`, lock timestamps, references, and every number checked against artifacts or archive. No wrong result value found.
+
+### Findings
+
+- **`MAJOR-1` (`B08`/`RQ4` overclaim):** cell 73 says the refresh compares dates "roughly one year apart". The downloads are about 2 days apart and 18 of 20 raw files are byte-identical, so no revision was tested. "Survive fresh vintages" (0.1, 7.1-7.3, 8.1, 8.3) is unsupported.
+  - Root cause: `@orchestrator` wording in `pre_reg` Section 2 ("frozen `2025-12` archive snapshot"). The `S1.2a` review also passed `B08` as `invariant` without noticing. `S1.2a` numbers stand; that reading is withdrawn. Corrected in Amendment `A2`.
+- **`MAJOR-2` (false self-description):** 0.1 and 1.3 claim zero hand-typed numbers, but static decimals appear in cells 2, 17, 19, 25, 28, 38, 52, 57, 64, 82, 87 and in some captions and alt text. Values checked are correct; the claim is not. See contract Section 7.
+- **`MAJOR-3` (lock status overstated):** "four pre-registered research questions" (0.1) and "pre-registered 9-version" (1.3). The questions were worded after `B14`/`B05`/`B07` results were known, and the `B07` plan was not blind.
+- **`MINOR-1`:** `T4` `D1` and 4.1 omit that PCA was tried and dropped after results were seen (`A02`).
+- **`MINOR-2`:** 4.4 calls `K05` full-sample; it is the ex-1997-99 correlation.
+- **`MINOR-3`:** 5.4 says 5 remaining tests and lists 6.
+- **`MINOR-4`:** 3.4 says "nested" windows; they are not all nested.
+- **`MINOR-5`:** 5.5 attributes post-2003 ranking claims to `K4-K6`, which cover recovery and censoring only.
+- **`MINOR-6`:** `F8` alt text: `R^2` fell to `0.157` in `2017Q3` and was already back at `0.52` by `2019Q4`, before 2020.
+- **`MINOR-7`:** `F7` caption illustrates `level__locked` with a `bunga` value.
+- **`MINOR-8`:** 6.6 calls `0.2035 -> 0.3311` "modest" and says ex-sample `R^2` "stays close" although `real__locked` ranges `0.2028-0.2784`.
+- **`MINOR-9`:** 8.3 row 2 has a stray closing quotation mark.
+- **`TEST-GAP`:** no test covers static decimals, download dates, or `RQ4` wording.
+
+- **Verdict:** **`FAIL` (Round 1 of max 3)** - not committed, pushed, or merged. Fixes go to `@ds`; a new Colab CPU receipt and a re-audit are required.
+
+---
+
+## Wave 1 Slice `S1.2b` - Round 2 Tier 2 Isolated Audit (2026-12-28)
+
+- **Reviewer:** `@orchestrator` (Layer 1 full read of all 92 cells + visual check of `F8`/`F9` + direct gate execution) + Tier 2 Isolated Read-Only Subagent (`pro`, fresh context; `agy` CLI unavailable in sandbox)
+- **Scope Verified:** `notebooks/id_macrofinancial_regimes.ipynb` (`nbformat` 4.5, 92 cells, 32 sequential code cells, SHA-256 `4f6be072f142...` matching `OUT_SHA256_NOTEBOOK`), `scripts/run_s12b_notebook.py` (`ffc3235d16c3...`), `scripts/run_on_colab.sh`, `tests/test_notebook_contract.py`, `docs/FEATURE_MAP.md`, and receipt `20261227T222532Z-run_s12b_notebook_.json`.
+- **Gates:** 6/6 `PASS` (`verify_colab_proof.py` PASS, `colab usage` 0 active / 200.00 CU, `pytest -v` 34/34, `ruff` PASS, `mypy --strict` 11 files PASS, `verify-hygiene.sh` PASS 6/6).
+- **Round 1 Remediation Verified:** All Round 1 items (`MAJOR-1`, `MAJOR-2`, `MAJOR-3`, and `MINOR-1` through `MINOR-9`) are **FIXED** cleanly against `data/processed/` and the archive registries.
+
+### New / Remaining Findings (Caught by Tier 2 Fresh-Context Audit & Independently Verified)
+
+- **`MAJOR-R2-1` (`B08` raw-file audit coverage error - Cell `76` `7.2 Limit`, echoed in Cell `71` `7.1 Decision point`):** Cell `76` claims `"The remaining 17 raw files lacking an unrounded archive CSV overlap (n_overlap_obs = 0) are checked indirectly via the 6 reconstructed core indicators"`. In `data/processed/b08_vintage_revision_ledger.csv` and `scripts/run_s12_b11_b08.py` (`rebuild()`), **`18` (not `17`)** raw files have `n_overlap_obs = 0`; only **`7`** of those `18` feed `rebuild()` (plus `CRDQIDAPABIS`, making `8` of `20` total raw snapshots, not all `20` as Cell `71` implies), while the other **`11`** are checked by whole-file SHA-256 (`sha_changed = no`) only.
+- **`MAJOR-R2-2` (`kurs_cumulative` censoring error - Cell `40` `F4` caption & Cell `41` `5.2 Limit`):** Both cells claim `kurs_cumulative` stays censored across `"all four shocks"`. In `data/processed/recovery_matrix_b14_b05_b07.csv` (`baseline_q = 8`), `kurs_cumulative` is censored in **`3` of `4`** shocks (`1997Q3 >=114`, `2013Q3 >=50`, `2020Q1 >=24`) and **recovered in `7Q` after `2008Q3`**.
+- **`MINOR-R2-1` (Residual static empirical counts in markdown):** Cells `42`, `50`, `76`, `91` still contain hard-coded empirical counts/ratios (`5/9`, `9/9`, `17`, `18 of 20`, `84/84`) in markdown prose.
+- **`MINOR-R2-2` (`tests/test_notebook_contract.py` tightening):** B08 count checks match bare substring `"1"` (`n_chg`/`n_na`) against dates/IDs; `"not "` in `GUARD_MARKERS` / `B08_GUARD_MARKERS` is overly broad; add regression checks for `MAJOR-R2-1`, `MAJOR-R2-2`, and `MINOR-2..5, 7, 8`.
+- **`MINOR-R2-3` / `MINOR-R2-4` (Minor wording/polish):** Clarify `"within S1.2"` on pre-registration lock sentences where archive `B05`/`B14` plans were pre-locked; align UTC/WIB date note in `T4`; compute BIS `max_abs_diff` dynamically in Cell `75` instead of literal `0.0`.
+
+- **Verdict:** **`FAIL` (Round 2 of max 3)** - not committed, pushed, or merged. Dispatched to `@ds` for Round 3 remediation (1 Colab CPU session) and final re-audit.
+
+---
+
+## Wave 1 Slice `S1.2b` - Round 3 Final Verification (2026-12-28)
+
+- **Reviewer:** `@orchestrator` (Layer 1 direct verification of all Round 2 Tier 2 remediation targets, full Round 2 vs. Round 3 cell-level diff inspection, negative-proof check against preserved Round 2 snapshot, and independent execution of all 6 gates)
+- **Scope Verified:** `notebooks/id_macrofinancial_regimes.ipynb` (`nbformat` 4.5, 92 cells, 32 sequential code cells, 1,478,697 bytes `< 3 MB`, SHA-256 `9fc51e78d8aa35641b3380a215efb13ba2ded8127e1cb71b85b613e74c98085f` matching `OUT_SHA256_NOTEBOOK`), `scripts/run_s12b_notebook.py` (`ffc3235d16c3...`), `scripts/run_on_colab.sh`, `tests/test_notebook_contract.py` (14 tests), `docs/FEATURE_MAP.md`, `docs/ROADMAP.md`, `research/notebook_contract_s12b.md`, `research/pre_reg_s12_b11_b08.md` (Amendment `A2`), and receipt `data/colab_runs/20261227T223710Z-run_s12b_notebook_.json` (superseded Round 1 and Round 2 receipts removed).
+- **Remediation Checks (All Round 2 Tier 2 Findings Closed):**
+  - `MAJOR-R2-1` CLOSED: Cell `71` accurately states core indicators are rebuilt from `8` of `20` raw vintage files while remaining non-overlapping files are checked by whole-file SHA-256 only; Cell `75` dynamically prints `18` of `20` raw files with `n_overlap_obs = 0` (`7` feeding the `6` rebuilt core indicators, `8` total inputs to `rebuild()` including `CRDQIDAPABIS`, and `11` checked by whole-file SHA-256 only with `11/11` `sha_changed = no`) and computes BIS `max_abs_diff` (`0.0`) dynamically (also dynamic for `QIDPAM770A` in Cells `78` and `81`); Cell `76` removes false `17` raw files claim and points to the runtime split.
+  - `MAJOR-R2-2` CLOSED: Cell `40` dynamically computes `kurs_cumulative` censoring from `b14_map` (`3/4` shocks censored: `1997Q3 (>=114Q)`, `2013Q3 (>=50Q)`, `2020Q1 (>=24Q)`; recovered after `2008Q3` in `7Q`); Cell `41` aligns prose to three of four shocks recovering only after `2008Q3`.
+  - `MINOR-R2-1` / `MINOR-R2-3` / `MINOR-R2-4` CLOSED: Bare static empirical counts removed from markdown Cells `42`, `50`, `76`, `91`; `T4` header updated to `Lock date (UTC)`; Cells `00`, `02`, `91` clarify `"within S1.2, only the B11 and B08 rules were pre-registered before their estimates"`; `scripts/run_on_colab.sh` adds `--payload-hex=*` redaction.
+  - `MINOR-R2-2` CLOSED: `tests/test_notebook_contract.py` tightens structured `B08` count assertions, narrows `GUARD_MARKERS`/`B08_GUARD_MARKERS` (removing broad `"not "`), and adds 3 regression tests (`test_b08_raw_file_audit_coverage_regression`, `test_kurs_cumulative_censoring_regression`, `test_minor_audit_regressions_and_markdown_cleanups`). All 3 new regression tests independently verified to `FAIL` on the preserved Round 2 snapshot and `PASS` on Round 3.
+- **Colab Proof, Static & Hygiene Gates:** `python3 scripts/verify_colab_proof.py` -> `PASS`; `colab usage` -> `Active assignments: 0`, `200.00 CU`; `pytest -v` -> `37 passed` (0 skipped); `ruff check scripts tests` -> `PASS`; `mypy --strict` (11 source files) -> `PASS`; `verify-hygiene.sh --base origin/main --json .` -> `PASS` (6/6 checks).
+- **Open Unverified Disclosures Carried Forward:** `RQ4` (data revision robustness) remains **NOT YET ANSWERED** until `2` new versions contain actual value changes on quarters `<= 2025Q4`; interactive GitHub OAuth "Open In Colab" flow against the private repo remains unverified in headless CLI mode.
+- **Final Verdict:** **`PASS`** (Approved for feature-branch PR #5 push and squash-merge to `main`; next queued slice is `S1.3`).

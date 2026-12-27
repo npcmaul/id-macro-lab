@@ -1,6 +1,6 @@
 # Feature Map (`docs/FEATURE_MAP.md`)
 
-Materialized technical memory for `id-macrofinancial-regimes` (Wave 1 Slices `S1.1`, `S1.1g`, and `S1.2a` under Amendment `A1`).
+Materialized technical memory for `id-macrofinancial-regimes` (Wave 1 Slices `S1.1`, `S1.1g`, `S1.2a` under Amendment `A1`, and `S1.2b`).
 Strategic decisions live in `handoff/BRIEF.md` and `docs/ROADMAP.md`.
 
 ## 1. DX Foundations & Deterministic Bootstrap
@@ -9,12 +9,12 @@ Strategic decisions live in `handoff/BRIEF.md` and `docs/ROADMAP.md`.
 - **Canonical raw inputs:** `data/raw/` (8 verified artifacts indexed in `data/MANIFEST.json` with SHA-256, bytes, row count, period coverage, `source_label`, and explicit flags `used_in_s11_numeric_core`, `numeric_series_ends_le_2025`, and `contains_2026_metadata`). The first 7 artifacts are archive-parity raw files; the 8th is the fetched `data/raw/global_factors_1991_2025.csv` (`used_in_s11_numeric_core: false`, `numeric_series_ends_le_2025: true`, `contains_2026_metadata: false`, non-archive source label). `policy_episodes_v1.csv` carries `P34` (`2026-06-17`, UU 4/2026) marked `sepakat` and `literature_screening.csv` carries 55 `2026` metadata rows; both are excluded from numeric modeling, and `P34` MUST be excluded before `S1.4`.
 - **S1.2a fetch/quarantine on Colab CPU:** `bash scripts/run_on_colab.sh scripts/fetch_s12_inputs.py --fetch-quarantine` uses generic `User-Agent: macro-data-fetch/1.0`, one clean attempt per endpoint (no retries), drops every observation dated `>= 2026-01-01` before emit, and prints `===BEGIN_FILE===` blocks. Local unpack is `python3 scripts/fetch_s12_inputs.py --unpack-log <log-file> [--root DIR]`; it accepts only generated snapshots/manifest/global factors/processed outputs and rejects unexpected, absolute, or parent-traversal paths.
 - **S1.2a deterministic compute on Colab CPU:** pack inputs with `run_s12_b11_b08.pack_payload_hex(Path("."))` and run `bash scripts/run_on_colab.sh scripts/run_s12_b11_b08.py --payload-hex "$HEX"` twice with `sleep 2` between runs. The compute script performs no network fetch or unpacking; two independent runs must emit bit-identical `OUT_SHA256_*` and `OUT_SHA256_BUNDLE`.
-- **Colab CPU execution:** `bash scripts/run_on_colab.sh scripts/run_canonical_core.py --payload-hex "$HEX"` (default CPU runtime, stops on HTTP 503 / `outcome: 5`, verifies `Active assignments: 0`, writes receipt under `data/colab_runs/`).
+- **Colab CPU execution:** `bash scripts/run_on_colab.sh scripts/run_canonical_core.py --payload-hex "$HEX"` (default CPU runtime, stops on HTTP 503 / `outcome: 5`, verifies `Active assignments: 0`, writes receipt under `data/colab_runs/`, and redacts `--payload-hex` chunks in stdout/receipt `command` via `DISPLAY_CMD` to avoid Linux `MAX_ARG_STRLEN` failures).
 - **Payload packer helpers:** `run_canonical_core.pack_raw_payload_hex(Path("data/raw"))` preserves UTF-8 BOM and CRLF byte-exactly; `run_s12_b11_b08.pack_payload_hex(Path("."))` packs static inputs plus top-level `data/vintages/v1_2026_12/` snapshots as compressed JSON hex.
 - **Deterministic verification gates:**
   - `python3 scripts/verify_colab_proof.py`
   - `pytest`
-  - `ruff check scripts tests && mypy --strict scripts/run_canonical_core.py scripts/fetch_s12_inputs.py scripts/run_s12_b11_b08.py scripts/verify_colab_proof.py tests`
+  - `ruff check scripts tests && mypy --strict scripts/run_canonical_core.py scripts/fetch_s12_inputs.py scripts/run_s12_b11_b08.py scripts/run_s12b_notebook.py scripts/verify_colab_proof.py tests`
   - `bash <agent-stack-dir>/scripts/verify-hygiene.sh --base origin/main .`
 
 ## 2. Surface Topology
@@ -32,7 +32,9 @@ Strategic decisions live in `handoff/BRIEF.md` and `docs/ROADMAP.md`.
 | B11 Rolling 40Q Variance | `data/processed/b11_rolling_40q_variance.csv` | `primary` specification only; 9 index versions; 40-quarter backward windows (`N=888`: 6x101 + 3x94 gap burn-in) | Rolling rows use primary fixed-weight partner composite and `PPIACO`; no future-quarter leakage; `rolling_40q` range in summary |
 | B08 Vintage Revision Ledger | `data/processed/b08_vintage_revision_ledger.csv` | 26 rows = 20 `raw_vintage` + 6 `reconstructed_indicator` | `sha_changed = na` where formats differ or only a repo copy exists (`QIDPAM770A`, and `CRDQIDAPABIS` if applicable); revision comparisons use overlapping quarters `<= 2025Q4` only |
 | S1.2a Summary JSON | `data/processed/s12_b11_b08_summary.json` | Sorted keys; `b11_headline`, `b08_invariance`, hashes, disclosures | Per-series `above_chance_full`, per-spec `crisis_driven`, `crisis_driven_robust`, rolling range, provenance, B08 K05/K07/K2/K3a/K3b invariance verdicts |
-| CRISP-DM Colab Facade | `notebooks/id_macrofinancial_regimes.ipynb` | `nbformat` v4.5, 6 CRISP-DM stages | Fresh Colab bootstrap + non-destructive temp-dir run via `scripts/run_canonical_core.py` |
+| Scopus-Standard Colab Notebook | `notebooks/id_macrofinancial_regimes.ipynb` | `nbformat` v4.5, Ch. 0-9 (`F1-F9`, `T1-T5`), saved Colab CPU outputs | 6-part Ch. 4-7 analysis, runtime rendering of results/`T5`/`8.3`/captions/alt text, Amendment `A2` (`B08` same-release check `2026-12-25` vs `2026-12-27`, `RQ4` open), lock-status disclosures, `GH_TOKEN` bootstrap, zero Drive mount |
+| S1.2b Notebook Runner | `scripts/run_s12b_notebook.py` | `--pack-payload-hex`, `--payload-hex`, `--unpack-log` | Executes `.ipynb` top-to-bottom on Colab CPU with flushed per-cell logs, validates sequential counts/zero errors, emits base64 + SHA-256 |
+| Notebook Contract Tests | `tests/test_notebook_contract.py` | `pytest` | Enforces Ch. 0-9 order, 6-part Ch. 4-7, alternation, `F1-F9`/`T1-T5`, runtime parity, static markdown decimals vs constants/archive registry, `A2`/`RQ4` wording & dates, no false self-description, lock-status & minor audit fixes, 15 Crossref DOIs, zero leaks/2026 rows, runner unpack security |
 | Parity & Leakage Tests | `tests/test_canonical_parity.py` | `pytest` | Verifies 7 archive artifacts plus 8th fetched global-factors artifact, zero 2026 rows, golden values, archive cross-check, interior leakage, BOM/CRLF round-trip |
 | S1.2a Tests | `tests/test_s12_b11_b08.py` | `pytest` (synthetic-only compute; saved-output parity when present) | Shapley sum, independent Newey-West/Shapley/chance checks, partner composite recomputation, `+9e6`/`-9e6` look-ahead guard, zero-2026 and summary hash parity, deterministic 2x recomputation |
 | Colab Proof Validator | `scripts/verify_colab_proof.py` | CLI returning `0` (PASS) or `2` (FAIL) | Fails closed if any `scripts/*.py` lacks a valid current-SHA Colab receipt |

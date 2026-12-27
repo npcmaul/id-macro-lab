@@ -103,3 +103,23 @@ Upstream files now contain 2026 rows, so a changed whole-file SHA-256 is expecte
 - Split fetch and compute into `scripts/fetch_s12_inputs.py` (1 receipt) and `scripts/run_s12_b11_b08.py` (2 receipts), so fetched data keep their own proof.
 - HTTP `User-Agent` must be generic (`macro-data-fetch/1.0`), never the project or user name.
 - Maximum 4 Colab sessions for this slice. On `HTTP 503` stop at once; no probing sessions.
+
+---
+
+## 4. Amendment `A2` (2026-12-27, written AFTER all `B11` and `B08` results were known)
+
+**Status:** correction of interpretation, not a new pre-registered rule. No number in `data/processed/` changes. Where Sections 1-3 conflict with this section on `B08`, `A2` wins.
+
+### `A2.1` Correction of an `@orchestrator` error: the frozen snapshot is not from `2025-12`
+
+- **Error:** Section 2 calls the frozen files "the frozen `2025-12` archive snapshot". `2025-12` (`2025Q4`) is the last quarter kept, not the download date.
+- **Fact:** the frozen raw files were downloaded on 2026-12-25 (`kode-inti/SHA256SUMS-25des2026`, `kode-inti/README.md`; BIS copies `accessed_utc` 2026-12-25T22:41Z). Vintage `v1` was fetched on 2026-12-27 (receipt `20261227T092059Z`). The two downloads are about 2 days apart.
+- **Evidence that both are the same release:** 18 of 20 raw files are byte-identical to the frozen files (`sha_changed = no`), `QIDPAM770A` has zero value difference, and all 6 rebuilt indicators differ only by 6-decimal rounding. `IMF_CPI_IDN_M` is the only file with `sha_changed = yes`; its rebuilt indicator also matches to rounding.
+
+### `A2.2` What `B08` may and may not claim
+
+1. **Allowed:** the download-to-indicator pipeline reproduces the frozen indicators, and the 5 verdicts, from an independent re-download of the same release.
+2. **Not allowed:** "conclusions survive data revisions", "robust to vintages", "invariant to fresh data", or any wording that implies a revision was observed.
+3. **`RQ4` status:** NOT YET ANSWERED. `B08` stays open. `v1` is the baseline for later comparisons.
+4. **Closing rule (from `riset-lanjutan.csv` `B08`):** conclusions keep direction on 2 new versions. A version counts as new only if at least one core input series has a changed value on overlapping quarters `<= 2025Q4`. Rows `>= 2026` stay sealed (`B09`).
+5. **Context to report:** the archive records an earlier credit revision of about 25 percent within 6 months, so a real revision can be large.
