@@ -1,0 +1,4 @@
+benchmark,source_flag,status,window_full,n_full,r_full,window_ex_afc,n_ex_afc,r_ex_afc,samples_identical,overlap_dropped,r_lo_full,r_lo_ex_afc,plain_pass,independent_pass,note
+fx_rv,monthly_fallback_fred,OK,1991Q1-2025Q4,140,0.648574,1991Q1-2025Q4,130,0.390199,no,kurs,0.468391,0.349081,yes,yes,
+bond_spread,fred_IRLTLT01IDM156N_minus_GS10,BLOCKED,,0,,,0,,na,bunga,,,no,no,FRED IRLTLT01IDM156N HTTP 404 (no proxy substituted per Amendment A3)
+crisis_dummy,laeven_valencia_2020,BLOCKED,,0,,,0,,na,none,,,no,no,Candidate LV 2020 CSV URLs HTTP 404 (not hardcoded per Amendment A3)
