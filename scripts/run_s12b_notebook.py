@@ -1,4 +1,4 @@
-"""S1.2b/S1.3b Colab CPU notebook executor, payload packer, and log unpacker.
+"""S1.2b/S1.3b/S1.4b Colab CPU notebook executor, payload packer, and log unpacker.
 
 Executes notebooks/id_macrofinancial_regimes.ipynb top-to-bottom on Google
 Colab CPU with flushed per-cell progress prints, validates sequential execution
@@ -34,6 +34,11 @@ RAW_NEEDED = (
     "data/raw/s13_cpi_history_1980_2025.csv",
     "data/raw/s13_inflation_forecasts_1991_2025.csv",
     "data/raw/s13_fetch_meta.json",
+    "data/raw/policy_episodes_v1.csv",
+    "data/raw/s14_imf_srd_idn.csv",
+    "data/raw/s14_cobham_idn.csv",
+    "data/raw/s14_b03_legal_fetch.json",
+    "data/raw/s14_fetch_meta.json",
 )
 SCRIPTS_NEEDED = (
     "scripts/run_canonical_core.py",
@@ -41,6 +46,8 @@ SCRIPTS_NEEDED = (
     "scripts/run_s12_b11_b08.py",
     "scripts/fetch_s13_inputs.py",
     "scripts/run_s13_b06_a29.py",
+    "scripts/fetch_s14_inputs.py",
+    "scripts/run_s14_b01_b03.py",
     "scripts/verify_colab_proof.py",
 )
 SELF_SCRIPT = "scripts/run_s12b_notebook.py"

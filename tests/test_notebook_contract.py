@@ -21,6 +21,11 @@ RUNNER_PATH = REPO_ROOT / "scripts" / "run_s12b_notebook.py"
 CANON_PATH = REPO_ROOT / "data" / "processed" / "canonical_summary.json"
 S12_PATH = REPO_ROOT / "data" / "processed" / "s12_b11_b08_summary.json"
 S13_PATH = REPO_ROOT / "data" / "processed" / "s13_summary.json"
+S14_PATH = REPO_ROOT / "data" / "processed" / "s14_summary.json"
+B01_CSV_PATH = REPO_ROOT / "data" / "processed" / "b01_policy_validation.csv"
+B03_CSV_PATH = REPO_ROOT / "data" / "processed" / "b03_legal_text_verification.csv"
+S14_B03_FETCH_PATH = REPO_ROOT / "data" / "raw" / "s14_b03_legal_fetch.json"
+S14_META_PATH = REPO_ROOT / "data" / "raw" / "s14_fetch_meta.json"
 B06_CSV_PATH = REPO_ROOT / "data" / "processed" / "b06_external_benchmarks.csv"
 A29_CSV_PATH = REPO_ROOT / "data" / "processed" / "a29_exante_real_rate.csv"
 B08_LEDGER_PATH = REPO_ROOT / "data" / "processed" / "b08_vintage_revision_ledger.csv"
@@ -80,7 +85,7 @@ REQUIRED_SUBCHAPTERS = (
     "4.1", "4.2", "4.3", "4.4", "4.5", "4.6",
     "5.1", "5.2", "5.3", "5.4", "5.5",
     "6.1", "6.2", "6.3", "6.4", "6.5", "6.6",
-    "7.1", "7.2", "7.3", "7.4", "7.5",
+    "7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7",
     "8.1", "8.2", "8.3", "8.4",
     "9.1", "9.2", "9.3", "9.4", "9.5", "9.6",
 )
@@ -89,7 +94,7 @@ ANALYTICAL_SUBCHAPTERS = (
     "4.1", "4.2", "4.3", "4.4", "4.5", "4.6",
     "5.1", "5.2", "5.3", "5.4", "5.5",
     "6.1", "6.2", "6.3", "6.4", "6.5", "6.6",
-    "7.1", "7.2", "7.3", "7.4", "7.5",
+    "7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7",
 )
 
 CROSSREF_DOIS = (
@@ -396,7 +401,9 @@ def test_disclosures_references_hygiene_and_banned_phrases() -> None:
     )
     assert re.search(r"(?<![0-9])2026Q[1-4](?![0-9])", scrubbed_out) is None
     assert re.search(r"(?<![0-9])2026-(?:0[1-9]|1[0-2])-[0-9]{2}", scrubbed_out) is None
-    lock_meta_ctx = ("pre-reg", "locked", "lock", "amendment a3", "s1.3", "20261229")
+    lock_meta_ctx = (
+        "pre-reg", "locked", "lock", "amendment a3", "amendment a4", "s1.3", "s1.4", "20261229"
+    )
     for line in all_out.splitlines():
         if "2026" in line:
             line_no_b09 = line.replace("`B09` sealed until `2026Q4` GDP", "")
@@ -409,16 +416,21 @@ def test_disclosures_references_hygiene_and_banned_phrases() -> None:
                 .replace("2026-12-27", "")
                 .replace("2026-12-29", "")
             )
+            if "cutoff_exclusive" in line:
+                line_no_allowed_dates = line_no_allowed_dates.replace("2026-01-01", "")
             date_re = r"(?<![0-9])2026-(?:0[1-9]|1[0-2])-[0-9]{2}"
             assert re.search(date_re, line_no_allowed_dates) is None, (
                 f"Unexpected 2026 date token in cell output: {line}"
             )
             if "2026-12-29" in line:
                 assert any(ctx in line.lower() for ctx in lock_meta_ctx), (
-                    f"2026-12-29 outside lock/pre-reg/A3 metadata context: {line}"
+                    f"2026-12-29 outside lock/pre-reg/A3/A4 metadata context: {line}"
                 )
+            line_chk = line.replace("pre-2026", "").replace("EXCLUDED_2026", "")
+            if "2026" not in line_chk:
+                continue
             allowed = any(
-                tag in line
+                tag in line_chk
                 for tag in (
                     "2026122",
                     "zero_2026_rows",
@@ -433,7 +445,9 @@ def test_disclosures_references_hygiene_and_banned_phrases() -> None:
                     "2026-12-27",
                 )
             ) or (
-                "2026-12-29" in line and any(ctx in line.lower() for ctx in lock_meta_ctx)
+                "cutoff_exclusive" in line_chk and "2026-01-01" in line_chk
+            ) or (
+                "2026-12-29" in line_chk and any(ctx in line_chk.lower() for ctx in lock_meta_ctx)
             )
             assert allowed, f"Unexpected 2026 token in cell output: {line}"
 
@@ -1084,3 +1098,151 @@ def test_s13b_b06_a29_contract_and_parity() -> None:
         )
         is None
     )
+
+
+def test_s14b_b01_b03_contract_and_parity() -> None:
+    """Enforce S1.4b Ch. 7.6/7.7, F12-F13, T8-T9, s14 parity, A4, quarantine, and disclosures."""
+    cells: list[dict[str, Any]] = _load_nb()["cells"]
+    all_md = "\n".join(_cell_text(c["source"]) for c in cells if c["cell_type"] == "markdown")
+    rt_md = _runtime_md_outputs(cells)
+    combined = all_md + "\n" + rt_md
+
+    # Figures F12-F13 and Tables T8-T9
+    png_count = sum(
+        1
+        for cell in cells
+        for out in cell.get("outputs", [])
+        if isinstance(out.get("data"), dict) and "image/png" in out["data"]
+    )
+    assert png_count >= 13, f"Expected >= 13 PNG figures (F1-F13), found {png_count}"
+    for fid in ("F12", "F13"):
+        assert f"**Figure {fid}.**" in rt_md, f"Missing runtime caption for {fid}"
+        assert f"Alt text ({fid}):" in all_md, f"Missing markdown alt text for {fid}"
+    for tid in ("T8", "T9"):
+        assert f"**Table {tid}.**" in rt_md, f"Missing runtime table {tid}"
+
+    s14: dict[str, Any] = json.loads(S14_PATH.read_text(encoding="utf-8"))
+    s14_meta: dict[str, Any] = json.loads(S14_META_PATH.read_text(encoding="utf-8"))
+    s14_fetch: dict[str, Any] = json.loads(S14_B03_FETCH_PATH.read_text(encoding="utf-8"))
+    with B01_CSV_PATH.open(encoding="utf-8-sig", newline="") as handle:
+        b01_rows = list(csv.DictReader(handle))
+    with B03_CSV_PATH.open(encoding="utf-8-sig", newline="") as handle:
+        b03_rows = list(csv.DictReader(handle))
+
+    out_36 = _subchapter_code_output(cells, "3.6")
+    out_76 = _subchapter_code_output(cells, "7.6")
+    out_77 = _subchapter_code_output(cells, "7.7")
+    out_81 = _subchapter_code_output(cells, "8.1")
+    out_82 = _subchapter_code_output(cells, "8.2")
+    out_83 = _subchapter_code_output(cells, "8.3")
+    out_91 = _subchapter_code_output(cells, "9.1")
+
+    # 3.6 quarantine assertions
+    assert "s14_summary.zero_2026_rows = True" in out_36
+    assert "p33_http_requests = 0" in out_36
+    assert "['P33', 'P34']" in out_36
+
+    # 7.6 dynamic B01 parity + mandatory Tier 2 disclosures
+    b01_sm = s14["b01"]
+    b01_ex = b01_sm["ex_p16"]
+    b01_in = b01_sm["inclusive"]
+    b01_e20 = b01_sm["diagnostics"]["ex_p16_ex_p20"]
+    b01_src = s14_meta["b01_sources"]
+    for tok in (
+        b01_sm["policy_codes_verdict"],
+        f"{b01_ex['n_agree']}/{b01_ex['n_comp']}",
+        f"{float(b01_ex['agreement_pct']):.2f}%",
+        f"{b01_in['n_agree']}/{b01_in['n_comp']}",
+        f"{float(b01_in['agreement_pct']):.1f}%",
+        f"{b01_e20['n_agree']}/{b01_e20['n_comp']}",
+        f"{float(b01_e20['agreement_pct']):.1f}%",
+        "DOMFIN_PRIV_NUM(1996) = +1.000000",
+        "DOMFIN_OVL_NUM(1996) = +0.055556",
+        "DOMFIN_SUP_NUM",
+        "1999",
+        "DOMFIN_CREDIT_NUM[1973] = 0.0",
+        "no `1972` base year",
+        "2012",
+        "2015",
+        "2006",
+        "no_direct_parseable_xlsx",
+        f"HTTP {b01_src['s37_file']['http_status']}",
+        f"HTTP {b01_src['s29_page']['http_status']}",
+        f"HTTP {b01_src['s28_page']['http_status']}",
+        "['P33', 'P34']",
+    ):
+        assert tok in out_76, f"Ch. 7.6 missing required B01 token: {tok!r}"
+
+    # Verify all 10 comparable rows appear in Table T8
+    comp_rows = [r for r in b01_rows if r["match_outcome"] in ("agree", "disagree")]
+    assert len(comp_rows) == int(b01_in["n_comp"])
+    for r in comp_rows:
+        matches = [ln for ln in out_76.splitlines() if ln.startswith(f"| `{r['policy_id']}` |")]
+        assert len(matches) == 1, f"Missing/duplicate T8 row for {r['policy_id']}"
+        assert r["ext_source"] in matches[0] and r["match_outcome"] in matches[0]
+
+    # 7.7 dynamic B03 parity + exact portal counts recomputed from raw fetch JSON
+    b03_sm = s14["b03"]
+    assert b03_sm["p33_http_requests"] == 0
+    portal_counts: dict[str, int] = {}
+    for ep in s14_fetch["episodes"]:
+        for ch in ep.get("endpoints_checked", []):
+            h = ch["host"]
+            portal_counts[h] = portal_counts.get(h, 0) + 1
+    assert portal_counts["peraturan.go.id"] == 8
+    for tok in (
+        f"{b03_sm['upgraded_to_verified']}/{b03_sm['targets_checked']}",
+        f"`{b03_sm['unchanged_blocked_by_portal_waf']}`",
+        f"`{b03_sm['unchanged_official_source_not_found_automated']}`",
+        "EXCLUDED_2026",
+        f"`{portal_counts['peraturan.bpk.go.id']}/{portal_counts['peraturan.bpk.go.id']}`",
+        f"`{portal_counts['peraturan.go.id']}/{portal_counts['peraturan.go.id']}`",
+        f"`{portal_counts['www.bi.go.id']}/{portal_counts['www.bi.go.id']}`",
+        f"`{portal_counts['jdih.kemenkeu.go.id']}/{portal_counts['jdih.kemenkeu.go.id']}`",
+        "Kategori: Berita",
+        "official_press_release",
+        "PDF primary legal texts",
+        "p33",
+    ):
+        assert tok.lower() in out_77.lower(), f"Ch. 7.7 missing required B03 token: {tok!r}"
+
+    # Verify all 13 rows appear in Table T9 with provenance columns
+    assert len(b03_rows) == 13
+    for r in b03_rows:
+        matches = [ln for ln in out_77.splitlines() if ln.startswith(f"| `{r['policy_id']}` |")]
+        assert len(matches) == 1, f"Missing/duplicate T9 row for {r['policy_id']}"
+        assert r["response_kind"] in matches[0] and r["verification_outcome"] in matches[0]
+
+    # Cross-chapter checks (8.1-8.4, 9.1, 9.3, 9.4, 9.5)
+    assert "context_only" in out_81 and "0/12" in out_81
+    assert "context_only" in out_82 and "B03" in out_82
+    assert "context_only" in out_83 and "0/12" in out_83
+    sec_84 = _subchapter_section(all_md, "8.4")
+    assert "S1.4" in sec_84 and "closed" in sec_84.lower()
+    for fn in (
+        "b01_policy_validation.csv",
+        "b03_legal_text_verification.csv",
+        *sorted(s14["input_hashes"]),
+    ):
+        assert fn in out_91, f"Ch. 9.1 missing S1.4a hash row: {fn}"
+
+    sec_93 = _subchapter_section(all_md, "9.3")
+    sec_94 = _subchapter_section(all_md, "9.4")
+    sec_95 = _subchapter_section(all_md, "9.5")
+    assert "D16" in sec_93 and "D17" in sec_93 and "A4" in sec_93
+    assert "A4" in sec_94 and "20261229T103722Z" in sec_94
+    assert "20261229T104252Z" in sec_94 and "20261229T112320Z" in sec_94
+    assert "F1-F13" in sec_95 and "T1-T9" in sec_95
+
+    # Strict zero >= 2026 observation-data tokens in S1.4b outputs
+    s14_out = out_76 + "\n" + out_77
+    assert re.search(r"(?<![0-9])2026Q[1-4](?![0-9])", s14_out) is None
+    assert re.search(r"(?<![0-9])2026-(?:0[1-9]|1[0-2])-[0-9]{2}", s14_out) is None
+
+    # Never claim policy_episodes_v1.csv is validated/verified without explicit guard
+    for line in combined.splitlines():
+        low = line.lower()
+        if "policy_episodes_v1.csv" in low and (
+            "externally validated" in low or "is verified" in low
+        ):
+            assert any(m in low for m in GUARD_MARKERS), f"Unguarded policy claim: {line}"
