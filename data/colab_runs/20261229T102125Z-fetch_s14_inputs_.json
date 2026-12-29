@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "runner": "colab-cli",
+  "command": "colab run scripts/fetch_s14_inputs.py --fetch-quarantine",
+  "runtime": "colab-cpu",
+  "script_path": "scripts/fetch_s14_inputs.py",
+  "script_sha256": "797ea54c5adccae54a7fb38658d2a11e177f65a2740abdd5ddf1fe6cbb2d9dfe",
+  "timestamp_utc": "20261229T102125Z",
+  "exit_code": 0,
+  "active_assignments_after": 0,
+  "log_tail": "1998,IDN,TRADE_TARIFFS_NUM,0.8678333,\n1999,IDN,TRADE_TARIFFS_NUM,0.8356667,\n2000,IDN,TRADE_TARIFFS_NUM,0.8663333,\n2001,IDN,TRADE_TARIFFS_NUM,0.8978333,\n2002,IDN,TRADE_TARIFFS_NUM,0.8953333,\n2003,IDN,TRADE_TARIFFS_NUM,0.9046667,\n2004,IDN,TRADE_TARIFFS_NUM,0.9033333,\n2005,IDN,TRADE_TARIFFS_NUM,0.9038333,\n2006,IDN,TRADE_TARIFFS_NUM,0.9031667,\n2007,IDN,TRADE_TARIFFS_NUM,0.9073333,\n2008,IDN,TRADE_TARIFFS_NUM,0.886,\n2009,IDN,TRADE_TARIFFS_NUM,0.9173333,\n2010,IDN,TRADE_TARIFFS_NUM,0.919,\n2011,IDN,TRADE_TARIFFS_NUM,0.9173333,\n2012,IDN,TRADE_TARIFFS_NUM,0.9168333,\n2013,IDN,TRADE_TARIFFS_NUM,0.9161667,\n2014,IDN,TRADE_TARIFFS_NUM,0.8991849,\n===END_FILE:data/raw/s14_imf_srd_idn.csv===\n[colab] Stopping session 'run-a0a759'...\n[colab] Session terminated."
+}

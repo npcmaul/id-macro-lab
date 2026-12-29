@@ -1,0 +1,90 @@
+{
+  "amendment": "A4",
+  "b01": {
+    "by_status_sikap_makro": {
+      "diperdebatkan_ex_p16": {
+        "agreement_pct": 0.0,
+        "n_agree": 0,
+        "n_comp": 1
+      },
+      "diperdebatkan_inclusive": {
+        "agreement_pct": 50.0,
+        "n_agree": 1,
+        "n_comp": 2
+      },
+      "sepakat_ex_p16": {
+        "agreement_pct": 62.5,
+        "n_agree": 5,
+        "n_comp": 8
+      },
+      "sepakat_inclusive": {
+        "agreement_pct": 62.5,
+        "n_agree": 5,
+        "n_comp": 8
+      }
+    },
+    "cobham_spans_parsed": [
+      "1974-1978",
+      "1979-2005",
+      "2006-2014",
+      "2015-2023"
+    ],
+    "counts_by_outcome": {
+      "agree": 6,
+      "disagree": 4,
+      "out_of_benchmark_window": 11,
+      "untestable_source_blocked": 11
+    },
+    "ex_p16": {
+      "agreement_pct": 55.56,
+      "n_agree": 5,
+      "n_comp": 9
+    },
+    "inclusive": {
+      "agreement_pct": 60.0,
+      "n_agree": 6,
+      "n_comp": 10
+    },
+    "leaked_episode_ids": [
+      "P16"
+    ],
+    "n_pre2026_episodes": 32,
+    "pass_bar_met": false,
+    "pass_bar_n_comp_min": 10,
+    "pass_bar_pct_min": 80.0,
+    "policy_codes_verdict": "context_only",
+    "quarantined_excluded": [
+      "P33",
+      "P34"
+    ],
+    "sources_status": {
+      "S28_das": "BLOCKED",
+      "S29_imapp": "BLOCKED",
+      "S35_imf_srd": "OK",
+      "S37_irr": "BLOCKED",
+      "S38_cobham": "OK"
+    }
+  },
+  "b03": {
+    "excluded_2026_count": 1,
+    "p33_http_requests": 0,
+    "targets_checked": 12,
+    "unchanged_blocked_by_portal_waf": 11,
+    "unchanged_official_source_not_found_automated": 1,
+    "upgraded_to_verified": 0
+  },
+  "input_hashes": {
+    "data/raw/policy_episodes_v1.csv": "ceb66da3ee06869ec518e5fe1693780c32f6ba26d44a90407cf1629d6b0d51af",
+    "data/raw/s14_b03_legal_fetch.json": "4d795ceca64514a5f4c432d47102caa74ed7722886e3dc6b34471c6d587df1a9",
+    "data/raw/s14_cobham_idn.csv": "368091c17afb2410b1565e9e47e8416571d716ddcbea14a15e935bdfc81a2876",
+    "data/raw/s14_fetch_meta.json": "7b7968593de6a658fddc103ed8f4eb2af2dd44f6083ed30ab52e6d392617d026",
+    "data/raw/s14_imf_srd_idn.csv": "1f055546397bdaa57b84cc634b5b341de0e7b2db51be1a5395a9950133d3fa4c"
+  },
+  "no_p_values": true,
+  "output_hashes": {
+    "b01_policy_validation.csv": "7e74c142a3913318ac9655db0d87205cdae69e6211ba053fd624a5e61aa2ed5e",
+    "b03_legal_text_verification.csv": "b7ed314691bab1ad360d0514cde572d6d4bffeb5e2fe64a0b8526deeb2fa8d1e"
+  },
+  "schema_version": 1,
+  "zero_2026_rows": true
+}

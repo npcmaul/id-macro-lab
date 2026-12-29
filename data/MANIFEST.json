@@ -133,6 +133,50 @@
       "used_in_s11_numeric_core": false,
       "numeric_series_ends_le_2025": true,
       "contains_2026_metadata": false
+    },
+    {
+      "path": "data/raw/s14_b03_legal_fetch.json",
+      "sha256": "4d795ceca64514a5f4c432d47102caa74ed7722886e3dc6b34471c6d587df1a9",
+      "bytes": 23267,
+      "rows": 1,
+      "period_coverage": "12 pre-2026 episodes + P33 EXCLUDED_2026 (0 HTTP)",
+      "source_label": "S1.4a official Indonesian legal portal checks for 12 pre-2026 episodes (Colab CPU)",
+      "used_in_s11_numeric_core": false,
+      "numeric_series_ends_le_2025": true,
+      "contains_2026_metadata": false
+    },
+    {
+      "path": "data/raw/s14_cobham_idn.csv",
+      "sha256": "368091c17afb2410b1565e9e47e8416571d716ddcbea14a15e935bdfc81a2876",
+      "bytes": 1078,
+      "rows": 4,
+      "period_coverage": "1974-2023 (<=2025 truncated)",
+      "source_label": "Cobham Monetary Policy Frameworks Indonesia chronology (Colab CPU)",
+      "used_in_s11_numeric_core": false,
+      "numeric_series_ends_le_2025": true,
+      "contains_2026_metadata": false
+    },
+    {
+      "path": "data/raw/s14_fetch_meta.json",
+      "sha256": "7b7968593de6a658fddc103ed8f4eb2af2dd44f6083ed30ab52e6d392617d026",
+      "bytes": 3493,
+      "rows": 1,
+      "period_coverage": "S1.4a fetch metadata (<=2025 data cutoff)",
+      "source_label": "S1.4a Colab CPU fetch provenance metadata (URLs, HTTP statuses, SHA-256)",
+      "used_in_s11_numeric_core": false,
+      "numeric_series_ends_le_2025": true,
+      "contains_2026_metadata": false
+    },
+    {
+      "path": "data/raw/s14_imf_srd_idn.csv",
+      "sha256": "1f055546397bdaa57b84cc634b5b341de0e7b2db51be1a5395a9950133d3fa4c",
+      "bytes": 52184,
+      "rows": 1762,
+      "period_coverage": "1973-2014 (<=2025 truncated)",
+      "source_label": "IMF Structural Reform Database (SRD) Indonesia via SDMX 3.0 API (Colab CPU)",
+      "used_in_s11_numeric_core": false,
+      "numeric_series_ends_le_2025": true,
+      "contains_2026_metadata": false
     }
   ]
 }

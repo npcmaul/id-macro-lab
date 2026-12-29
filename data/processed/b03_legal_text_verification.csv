@@ -1,0 +1,14 @@
+policy_id,original_status,portals_checked,best_http_status,source_sha256,instrument_confirmed,date_confirmed,pasal_or_excerpt,new_status,verification_outcome
+P02,Partially verified,3,200,f08e4305939761a027e0111ce62f135f1e4432a0faf91fbf481ac4148cc60898,no,no,,Partially verified,blocked_by_portal_waf
+P06,Verified with limitations,3,200,13c229b642457c555a19793e3361413f5f704f9fe02707fc672aa5d3cba5eaaf,no,no,,Verified with limitations,blocked_by_portal_waf
+P08,Verified with limitations,3,200,1aea9ab735e8e907e63d50d2be1fe03d74224601e00132ffa7853134f15ac781,no,no,,Verified with limitations,blocked_by_portal_waf
+P10,Partially verified,3,200,444e545578a35c4d92c4f0c8e170cafa53708222e7ae1fb230de882ef9f7e923,no,no,,Partially verified,blocked_by_portal_waf
+P12,Verified with limitations,3,200,faaf1baf324d977947d9a14b1bf911fd580dd1432f73ae231625cc60cb3c3dd5,no,no,,Verified with limitations,blocked_by_portal_waf
+P13,Verified with limitations,3,200,791a96b2fdb1b5f6cd7e8b1bd8a70ffcdf85a523c7b63623d3f8f85118d3ef1c,no,no,,Verified with limitations,blocked_by_portal_waf
+P14,Verified with limitations,3,200,035b808e67acccb51ee3ceee0ebfd82c30d17d6c9c08fd57509b15fb32c8e906,no,no,,Verified with limitations,blocked_by_portal_waf
+P15,Verified with limitations,3,200,faf9561bf12bbcdf4f4abbefb6aaed9c70b79c1381547deb62448e4d6ec8b05c,no,no,,Verified with limitations,blocked_by_portal_waf
+P16,Verified with limitations,3,200,81c6caf7285c93190868882bc2aaa311604f3b1af43fc3c4fae44130421dbdda,no,no,,Verified with limitations,blocked_by_portal_waf
+P17,Verified with limitations,3,200,d1ba0aa9c4a2081bf224fdda200e37177e169500900e5924f02f870871bf2898,no,no,,Verified with limitations,blocked_by_portal_waf
+P21,Verified with limitations,3,200,0e3d1b0f07640c2579a6024c83b8055e80c2b659dd8280fa3bd64beb21a019d0,no,no,,Verified with limitations,blocked_by_portal_waf
+P29,Verified with limitations,3,200,5fff933bfe4e1c69c19c50d6a344dea1dae2b3fd1aed7951fc1f431bb7cd4163,no,no,,Verified with limitations,official_source_not_found_automated
+P33,Verified with limitations,0,,,no,no,,EXCLUDED_2026,EXCLUDED_2026

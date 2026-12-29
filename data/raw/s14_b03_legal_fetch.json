@@ -1,0 +1,547 @@
+{
+  "episodes": [
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=193+1950"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "ConnectionResetError",
+          "host": "www.bi.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://www.bi.go.id/id/layanan/museum-bi/uang-pemerintahan-dan-bank-indonesia.aspx"
+        },
+        {
+          "bytes": 213313,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "f08e4305939761a027e0111ce62f135f1e4432a0faf91fbf481ac4148cc60898",
+          "snippet": "rogram Perencanaan Video Sosialisasi Kamus Hukum Dokumen Pembentukan Rancangan PUU Naskah Akademik/Urgensi Hasil Analisis Risalah Pembahasan Kajian Hukum Informasi Penunjang Tarif Bunga Kurs Pajak Berita Jurnal HKN Statistik Penghargaan JDIH Perihal Tentang Kami Struktur Organisasi Anggota JDIHN Prasyarat Kebijakan Privasi FAQ Website Lama Hubungi Kami Filter Reset Jenis Dokumen Hukum Publikasi Status Tajuk Entri Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : gunting sjafruddin Filter 1 Relevansi Filter Sort Filt",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=gunting+sjafruddin"
+        }
+      ],
+      "hint_year": "1950",
+      "http_requests_made": 3,
+      "policy_id": "P02",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=Deklarasi+Ekonomi+1963"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/cari?q=Deklarasi+Ekonomi+1963"
+        },
+        {
+          "bytes": 236532,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "13c229b642457c555a19793e3361413f5f704f9fe02707fc672aa5d3cba5eaaf",
+          "snippet": "rogram Perencanaan Video Sosialisasi Kamus Hukum Dokumen Pembentukan Rancangan PUU Naskah Akademik/Urgensi Hasil Analisis Risalah Pembahasan Kajian Hukum Informasi Penunjang Tarif Bunga Kurs Pajak Berita Jurnal HKN Statistik Penghargaan JDIH Perihal Tentang Kami Struktur Organisasi Anggota JDIHN Prasyarat Kebijakan Privasi FAQ Website Lama Hubungi Kami Filter Reset Jenis Dokumen Hukum Publikasi Status Tajuk Entri Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : Deklarasi Ekonomi 1963 Filter 1 Relevansi Filter Sort",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=Deklarasi+Ekonomi+1963"
+        }
+      ],
+      "hint_year": "1963",
+      "http_requests_made": 3,
+      "policy_id": "P06",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=XXIII+MPRS+1966"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/cari?q=MPRS+XXIII+1966"
+        },
+        {
+          "bytes": 213297,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "1aea9ab735e8e907e63d50d2be1fe03d74224601e00132ffa7853134f15ac781",
+          "snippet": "rogram Perencanaan Video Sosialisasi Kamus Hukum Dokumen Pembentukan Rancangan PUU Naskah Akademik/Urgensi Hasil Analisis Risalah Pembahasan Kajian Hukum Informasi Penunjang Tarif Bunga Kurs Pajak Berita Jurnal HKN Statistik Penghargaan JDIH Perihal Tentang Kami Struktur Organisasi Anggota JDIHN Prasyarat Kebijakan Privasi FAQ Website Lama Hubungi Kami Filter Reset Jenis Dokumen Hukum Publikasi Status Tajuk Entri Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : stabilisasi 1966 Filter 1 Relevansi Filter Sort Filter",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=stabilisasi+1966"
+        }
+      ],
+      "hint_year": "1966",
+      "http_requests_made": 3,
+      "policy_id": "P08",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Details/49173"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/id/uu-no-13-tahun-1968"
+        },
+        {
+          "bytes": 236486,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "444e545578a35c4d92c4f0c8e170cafa53708222e7ae1fb230de882ef9f7e923",
+          "snippet": "rogram Perencanaan Video Sosialisasi Kamus Hukum Dokumen Pembentukan Rancangan PUU Naskah Akademik/Urgensi Hasil Analisis Risalah Pembahasan Kajian Hukum Informasi Penunjang Tarif Bunga Kurs Pajak Berita Jurnal HKN Statistik Penghargaan JDIH Perihal Tentang Kami Struktur Organisasi Anggota JDIHN Prasyarat Kebijakan Privasi FAQ Website Lama Hubungi Kami Filter Reset Jenis Dokumen Hukum Publikasi Status Tajuk Entri Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : UU 13 Tahun 1968 Filter 1 Relevansi Filter Sort Filter",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=UU+13+Tahun+1968"
+        }
+      ],
+      "hint_year": "1968",
+      "http_requests_made": 3,
+      "policy_id": "P10",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=devaluasi+1971"
+        },
+        {
+          "bytes": 213289,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "faaf1baf324d977947d9a14b1bf911fd580dd1432f73ae231625cc60cb3c3dd5",
+          "snippet": "rogram Perencanaan Video Sosialisasi Kamus Hukum Dokumen Pembentukan Rancangan PUU Naskah Akademik/Urgensi Hasil Analisis Risalah Pembahasan Kajian Hukum Informasi Penunjang Tarif Bunga Kurs Pajak Berita Jurnal HKN Statistik Penghargaan JDIH Perihal Tentang Kami Struktur Organisasi Anggota JDIHN Prasyarat Kebijakan Privasi FAQ Website Lama Hubungi Kami Filter Reset Jenis Dokumen Hukum Publikasi Status Tajuk Entri Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : 1971 rupiah 415 Filter 1 Relevansi Filter Sort Filter",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=1971+rupiah+415"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "ConnectionResetError",
+          "host": "www.bi.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://www.bi.go.id/id/layanan/museum-bi/uang-pemerintahan-dan-bank-indonesia.aspx"
+        }
+      ],
+      "hint_year": "1971",
+      "http_requests_made": 3,
+      "policy_id": "P12",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=pagu+kredit+1974"
+        },
+        {
+          "bytes": 236484,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "791a96b2fdb1b5f6cd7e8b1bd8a70ffcdf85a523c7b63623d3f8f85118d3ef1c",
+          "snippet": "rogram Perencanaan Video Sosialisasi Kamus Hukum Dokumen Pembentukan Rancangan PUU Naskah Akademik/Urgensi Hasil Analisis Risalah Pembahasan Kajian Hukum Informasi Penunjang Tarif Bunga Kurs Pajak Berita Jurnal HKN Statistik Penghargaan JDIH Perihal Tentang Kami Struktur Organisasi Anggota JDIHN Prasyarat Kebijakan Privasi FAQ Website Lama Hubungi Kami Filter Reset Jenis Dokumen Hukum Publikasi Status Tajuk Entri Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : pagu kredit 1974 Filter 1 Relevansi Filter Sort Filter",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=pagu+kredit+1974"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "ConnectionResetError",
+          "host": "www.bi.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://www.bi.go.id/id/publikasi/laporan/Pages/default.aspx"
+        }
+      ],
+      "hint_year": "1974",
+      "http_requests_made": 3,
+      "policy_id": "P13",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=119+KMK+1978"
+        },
+        {
+          "bytes": 213281,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "035b808e67acccb51ee3ceee0ebfd82c30d17d6c9c08fd57509b15fb32c8e906",
+          "snippet": "rogram Perencanaan Video Sosialisasi Kamus Hukum Dokumen Pembentukan Rancangan PUU Naskah Akademik/Urgensi Hasil Analisis Risalah Pembahasan Kajian Hukum Informasi Penunjang Tarif Bunga Kurs Pajak Berita Jurnal HKN Statistik Penghargaan JDIH Perihal Tentang Kami Struktur Organisasi Anggota JDIHN Prasyarat Kebijakan Privasi FAQ Website Lama Hubungi Kami Filter Reset Jenis Dokumen Hukum Publikasi Status Tajuk Entri Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : devaluasi 1978 Filter 1 Relevansi Filter Sort Filter S",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=devaluasi+1978"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/cari?q=devaluasi+1978"
+        }
+      ],
+      "hint_year": "1978",
+      "http_requests_made": 3,
+      "policy_id": "P14",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=devaluasi+1983"
+        },
+        {
+          "bytes": 213281,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "faf9561bf12bbcdf4f4abbefb6aaed9c70b79c1381547deb62448e4d6ec8b05c",
+          "snippet": "rogram Perencanaan Video Sosialisasi Kamus Hukum Dokumen Pembentukan Rancangan PUU Naskah Akademik/Urgensi Hasil Analisis Risalah Pembahasan Kajian Hukum Informasi Penunjang Tarif Bunga Kurs Pajak Berita Jurnal HKN Statistik Penghargaan JDIH Perihal Tentang Kami Struktur Organisasi Anggota JDIHN Prasyarat Kebijakan Privasi FAQ Website Lama Hubungi Kami Filter Reset Jenis Dokumen Hukum Publikasi Status Tajuk Entri Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : devaluasi 1983 Filter 1 Relevansi Filter Sort Filter S",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=devaluasi+1983"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/cari?q=devaluasi+1983"
+        }
+      ],
+      "hint_year": "1983",
+      "http_requests_made": 3,
+      "policy_id": "P15",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=deregulasi+perbankan+1983"
+        },
+        {
+          "bytes": 213309,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "81c6caf7285c93190868882bc2aaa311604f3b1af43fc3c4fae44130421dbdda",
+          "snippet": "rogram Perencanaan Video Sosialisasi Kamus Hukum Dokumen Pembentukan Rancangan PUU Naskah Akademik/Urgensi Hasil Analisis Risalah Pembahasan Kajian Hukum Informasi Penunjang Tarif Bunga Kurs Pajak Berita Jurnal HKN Statistik Penghargaan JDIH Perihal Tentang Kami Struktur Organisasi Anggota JDIHN Prasyarat Kebijakan Privasi FAQ Website Lama Hubungi Kami Filter Reset Jenis Dokumen Hukum Publikasi Status Tajuk Entri Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : paket 1 juni 1983 Filter 1 Relevansi Filter Sort Filte",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=paket+1+juni+1983"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/cari?q=perbankan+1+juni+1983"
+        }
+      ],
+      "hint_year": "1983",
+      "http_requests_made": 3,
+      "policy_id": "P16",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=devaluasi+1986"
+        },
+        {
+          "bytes": 213281,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "d1ba0aa9c4a2081bf224fdda200e37177e169500900e5924f02f870871bf2898",
+          "snippet": "rogram Perencanaan Video Sosialisasi Kamus Hukum Dokumen Pembentukan Rancangan PUU Naskah Akademik/Urgensi Hasil Analisis Risalah Pembahasan Kajian Hukum Informasi Penunjang Tarif Bunga Kurs Pajak Berita Jurnal HKN Statistik Penghargaan JDIH Perihal Tentang Kami Struktur Organisasi Anggota JDIHN Prasyarat Kebijakan Privasi FAQ Website Lama Hubungi Kami Filter Reset Jenis Dokumen Hukum Publikasi Status Tajuk Entri Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : devaluasi 1986 Filter 1 Relevansi Filter Sort Filter S",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=devaluasi+1986"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/cari?q=devaluasi+1986"
+        }
+      ],
+      "hint_year": "1986",
+      "http_requests_made": 3,
+      "policy_id": "P17",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=Keppres+26+Tahun+1998"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/id/keppres-no-26-tahun-1998"
+        },
+        {
+          "bytes": 236526,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "0e3d1b0f07640c2579a6024c83b8055e80c2b659dd8280fa3bd64beb21a019d0",
+          "snippet": "rogram Perencanaan Video Sosialisasi Kamus Hukum Dokumen Pembentukan Rancangan PUU Naskah Akademik/Urgensi Hasil Analisis Risalah Pembahasan Kajian Hukum Informasi Penunjang Tarif Bunga Kurs Pajak Berita Jurnal HKN Statistik Penghargaan JDIH Perihal Tentang Kami Struktur Organisasi Anggota JDIHN Prasyarat Kebijakan Privasi FAQ Website Lama Hubungi Kami Filter Reset Jenis Dokumen Hukum Publikasi Status Tajuk Entri Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : Keppres 26 Tahun 1998 Filter 1 Relevansi Filter Sort F",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=Keppres+26+Tahun+1998"
+        }
+      ],
+      "hint_year": "1998",
+      "http_requests_made": 3,
+      "policy_id": "P21",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 60342,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "setkab.go.id",
+          "http_status": 200,
+          "sha256": "5fff933bfe4e1c69c19c50d6a344dea1dae2b3fd1aed7951fc1f431bb7cd4163",
+          "snippet": "Sekretariat Kabinet Republik Indonesia | Pemerintah dan BI Berbagi Beban Pembiayaan Dampak Covid-19 - Sekretariat Kabinet Republik Indonesia BERANDA PROFIL Sejarah Sekretariat Kabinet Webmail PUBLIKASI Pidato Presiden Berita Opini Peraturan Galeri Galeri Foto Galeri Video Galeri Infografik Galeri Buku Elektronik Nusantara DWP SETKAB INFORMASI & LAYANAN PUBLIK Layanan Publik PPID LAPOR! SIPPU SISKAB JFP Link Lembaga Pengumuman Zona Integritas e-Announcement LHKPN PEMERINTAH Kabinet Pemerintahan Indonesia Capaian Pemerintah Pemantauan Dan Evaluas",
+          "title": "Sekretariat Kabinet Republik Indonesia | Pemerintah dan BI Berbagi Beban Pembiayaan Dampak Covid-19 - Sekretariat Kabinet Republik Indonesia",
+          "url": "https://setkab.go.id/pemerintah-dan-bi-berbagi-beban-pembiayaan-dampak-covid-19/"
+        },
+        {
+          "bytes": 22829,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "www.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "6f917bee2d8b83825e7b9f12c7487ef13a3b229203085b4c17b2516a4f8dc20a",
+          "snippet": "Kementerian Keuangan Republik Indonesia -->",
+          "title": "Kementerian Keuangan Republik Indonesia",
+          "url": "https://www.kemenkeu.go.id/informasi-publik/publikasi/berita-utama/Pemerintah-dan-BI-Sepakati-Berbagi-Beban-Pembiayaan-Dampak-COVID-19"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=Perpres+72+Tahun+2020"
+        }
+      ],
+      "hint_year": "2020",
+      "http_requests_made": 3,
+      "policy_id": "P29",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [],
+      "hint_year": "",
+      "http_requests_made": 0,
+      "note": "Quarantined under B09 2026 rule; zero HTTP requests issued.",
+      "policy_id": "P33",
+      "status": "EXCLUDED_2026"
+    }
+  ],
+  "excluded_2026_ids": [
+    "P33",
+    "P34"
+  ],
+  "schema_version": 1,
+  "target_count": 12,
+  "user_agent": "macro-data-fetch/1.0"
+}

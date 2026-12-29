@@ -83,15 +83,21 @@ def test_manifest_lineage_and_archive_parity() -> None:
     manifest = json.loads((REPO_ROOT / "data" / "MANIFEST.json").read_text(encoding="utf-8"))
     assert manifest["schema_version"] == 1
     artifacts: list[dict[str, Any]] = manifest["artifacts"]
-    assert len(artifacts) == 12
+    assert len(artifacts) == 16
     archive_artifacts, fetched_artifacts = artifacts[:7], artifacts[7:]
-    assert len(fetched_artifacts) == 5
-    for s13_entry in fetched_artifacts[1:]:
-        s13_fp = REPO_ROOT / str(s13_entry["path"])
-        assert s13_fp.is_file(), f"Missing fetched S1.3a artifact: {s13_entry['path']}"
-        assert _sha256(s13_fp) == str(s13_entry["sha256"])
-        assert len(s13_fp.read_bytes()) == int(s13_entry["bytes"])
-        assert s13_entry["contains_2026_metadata"] is False
+    assert len(fetched_artifacts) == 9
+    for fetched_entry in fetched_artifacts[1:]:
+        f_fp = REPO_ROOT / str(fetched_entry["path"])
+        assert f_fp.is_file(), f"Missing fetched artifact: {fetched_entry['path']}"
+        assert _sha256(f_fp) == str(fetched_entry["sha256"])
+        assert len(f_fp.read_bytes()) == int(fetched_entry["bytes"])
+        assert fetched_entry["used_in_s11_numeric_core"] is False
+        assert fetched_entry["numeric_series_ends_le_2025"] is True
+        assert fetched_entry["contains_2026_metadata"] is False
+        if str(fetched_entry["path"]).endswith(".csv"):
+            assert len(_read_csv(f_fp)) == int(fetched_entry["rows"])
+        else:
+            assert int(fetched_entry["rows"]) == 1
 
     for entry in archive_artifacts:
         rel_path = str(entry["path"])
