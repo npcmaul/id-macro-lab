@@ -148,3 +148,33 @@
   - Waived minor hygiene items: `s13_fetch_meta.json` `bis_xru_d.coverage_start` attribution; unused `imf_weo_*` URLs; combined raw LoC `1,001` across fetch + compute scripts vs soft `380` slice cap (waived with mandatory Tier 2 isolated audit).
 - **Static & Hygiene Gates:** `pytest -q` -> `44 passed` (0 skipped); `ruff check scripts/ tests/` -> `PASS`; `mypy --strict scripts/ tests/` -> `PASS` (14 source files); `python3 scripts/verify_colab_proof.py` -> `PASS`.
 - **Final Verdict:** **`PASS`** (Approved for squash-merge of PR #6 to `main` and dispatch of `S1.3b`).
+
+---
+
+## Wave 1 Slice `S1.3b` - Round 1 Tier 2 Isolated Audit (2026-12-29)
+
+- **Reviewer:** `@orchestrator` (Layer 1 visual inspection of `F10`/`F11` + direct gate execution) + Tier 2 Isolated Read-Only Subagent (`pro`, fresh context)
+- **Scope Verified:** `notebooks/id_macrofinancial_regimes.ipynb` (`nbformat` 4.5, 98 cells, 34 code cells, `1.86 MB < 3 MB`, commit `6708b8f`), `scripts/run_s12b_notebook.py`, `tests/test_notebook_contract.py`, `docs/FEATURE_MAP.md`, and Round 1 receipt `20261229T094947Z-run_s12b_notebook_.json`.
+- **What Held:** Zero edits to `scripts/fetch_s13_inputs.py`, `scripts/run_s13_b06_a29.py`, `data/raw/*`, `data/processed/*`; exact 6-part structure in `7.4` & `7.5`; `F10-F11` visually clean and colour-blind-safe; `T6-T7`, Amendment `A3`, `K3a` headline placement, oracle separation, and exact numerical recomputation all `PASS`.
+
+### Findings Requiring Remediation Before Final `PASS`
+
+1. **`MAJOR-1` (Factually disproved causal claim for `exante_ar1__locked` `2020Q1` censoring - Cell `84` line 200 & Cell `89`):** Claimed inflated `sd(ar1_rr)` (`11.76` pp) caused `2020Q1` censoring (`>=24Q`). Counterfactual rescaling down to `sd = 8.82`, `4.03`, and `3.57` pp (`sd(expost_rr)`) still stays `censored (>=24Q)` because `ar1_rr` drops far less than `expost_rr` during the `2022` inflation spike (`-1.17` / `-0.94` vs `-2.52` / `-3.53` pp relative to `2018Q1-2019Q4` baseline), leaving `2021Q2` and `2021Q4` non-consecutive. (This also refines the shorthand causal wording in the `S1.3a` non-blocking note above.)
+2. **`MAJOR-2` (Tautology, overly broad `2026-12-29` allowlist, and incomplete parity checks - `tests/test_notebook_contract.py`):** Line 1000 contained a literal tautology (`"2026-12-29" not in low_comb.replace("2026-12-29", "")`); lines 395/415/998-999 whitelisted any `2026` token sharing a line with `2026-12-29` without requiring metadata context and used `\b` instead of `(?<![0-9])`; `T6`/`T7`/`1998Q3` outlier parity checks missed exact 6-decimal CSV strings, `BLOCKED` rows, per-row `T7` fields, and outlier diagnostics.
+3. **`MINOR-1` & `MINOR-2`:** Stale `S1.3 queued` / `S1.2` / `S1.2b` wording in Cells `5`, `15`, `23`, `25`, `97` (`D5`, `9.5`); hardcoded `N=140`/`N=130` & `ex AFC` label and meta-commentary in Cell `81`; `no_infl_4ind` `w = 1/3` clarification in Cell `83`.
+
+- **Verdict:** **`FAIL` (Round 1 of max 3)** - PR #7 held; dispatched to `@ds` for Round 2 remediation (Colab CPU session 2 of 2).
+
+---
+
+## Wave 1 Slice `S1.3b` - Round 2 Final Verification (2026-12-29)
+
+- **Reviewer:** `@orchestrator` (Layer 1 direct verification of all Round 1 Tier 2 remediation targets, visual re-inspection of updated `F10`, full test diff audit, and independent gate execution on commit `3fb98c4`)
+- **Scope Verified:** `notebooks/id_macrofinancial_regimes.ipynb` (`nbformat` 4.5, 98 cells, 34 sequential code cells, `1,868,544` bytes `< 3 MB`, SHA-256 `f737ddc0c04c1a3d8c939e39d95c5ec2aac0f74a060052d8f6e3741049295110` matching `OUT_SHA256_NOTEBOOK`), `scripts/run_s12b_notebook.py` (`9ba7d50935b3...`), `tests/test_notebook_contract.py` (45 total tests across repo), `docs/FEATURE_MAP.md`, and Round 2 receipt `data/colab_runs/20261229T095857Z-run_s12b_notebook_.json` (superseded Round 1 receipt removed).
+- **Remediation Checks (All Round 1 Tier 2 Findings Closed):**
+  - `MAJOR-1` CLOSED: Cell `84` runs live counterfactual z-score denominator checks via `eval_spell_8q` at `sd = 11.76`, `8.82`, `4.03`, and `3.57` pp (`sd(expost_rr)`), confirming all four remain `censored (>=24Q)` and printing exact `2022Q2`/`2022Q3` baseline deltas (`-1.17` vs `-2.52` pp; `-0.94` vs `-3.53` pp; AR(1) forecast `7.59-7.69%`). Cell `89` (`T5` Construct row) updated to match.
+  - `MAJOR-2` CLOSED: Tautology removed; `(?<![0-9])` regexes and per-line `2026Q[1-4]` / disallowed `2026-MM-DD` guards enforced even on shared lines; every `2026-12-29` line verified to sit in explicit lock/pre-reg/Amendment `A3` metadata context; exact `T6` 6-decimal strings + `N=140`/`N=130` + `BLOCKED` rows, row-by-row `T7` parity, `1998Q3` outlier tokens, counterfactual `sd = 3.57` `censored`, and negative regression for the overstated `MAJOR-1` claim all asserted.
+  - `MINOR-1` & `MINOR-2` CLOSED: Cells `5`, `15` (now asserts `S13['zero_2026_rows']` and S1.3 raw max quarters `2025Q4`), `23`, `25`, `81` (dynamic `F10` labels visually re-verified clean with explicit `ex 1997Q3-1999Q4`, all 4 `B06` asserts, meta-commentary removed), `83` (`w = 1/|C|`), and `97` (`D5`, `9.5`) updated cleanly.
+- **Colab Proof, Static & Hygiene Gates:** `pytest -q` -> `45 passed` (0 skipped); `ruff check scripts/ tests/` -> `PASS`; `mypy --strict scripts/ tests/` -> `PASS` (14 source files); `python3 scripts/verify_colab_proof.py` -> `PASS`; `colab usage` -> `Active assignments: 0`, `400.00 CU`.
+- **Open Unverified Disclosures Carried Forward:** `RQ4` (`B08`) stays open under Amendment `A2`; interactive browser OAuth check for "Open In Colab" on the private repo remains unverified in headless CLI mode.
+- **Final Verdict:** **`PASS`** (Ready for operator confirmation to squash-merge PR #7 to `main` and move on to `S1.4`).

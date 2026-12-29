@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "runner": "colab-cli",
+  "command": "colab run scripts/run_s12b_notebook.py --payload-hex <redacted-hex:80000-chars> --payload-hex <redacted-hex:80000-chars> --payload-hex <redacted-hex:80000-chars> --payload-hex <redacted-hex:80000-chars> --payload-hex <redacted-hex:80000-chars> --payload-hex <redacted-hex:80000-chars> --payload-hex <redacted-hex:80000-chars> --payload-hex <redacted-hex:80000-chars> --payload-hex <redacted-hex:59556-chars>",
+  "runtime": "colab-cpu",
+  "script_path": "scripts/run_s12b_notebook.py",
+  "script_sha256": "9ba7d50935b358c9a06506ca8dd3081ab5162b4d7a149e56ba2d4e4e09e3622b",
+  "timestamp_utc": "20261229T095857Z",
+  "exit_code": 0,
+  "active_assignments_after": 0,
+  "log_tail": "dGhlIG1lZGl1bSB0ZXJtISosIEJJUyBXb3JraW5nIFBhcGVycyBOby4gMzgwLlxuIiwKICAgICItIERyZWhtYW5uLCBUc2F0c2Fy\nb25pcyAoMjAxNCksICpUaGUgY3JlZGl0LXRvLUdEUCBnYXAgYW5kIGNvdW50ZXJjeWNsaWNhbCBjYXBpdGFsIGJ1ZmZlcnM6IHF1\nZXN0aW9ucyBhbmQgYW5zd2VycyosICpCSVMgUXVhcnRlcmx5IFJldmlldyogTWFyY2ggMjAxNC5cbiIsCiAgICAiLSBFZGdlLCBN\nZWlzZW56YWhsICgyMDExKSwgKlRoZSB1bnJlbGlhYmlsaXR5IG9mIGNyZWRpdC10by1HRFAgcmF0aW8gZ2FwcyBpbiByZWFsLXRp\nbWUqLCBGUkIgRkVEUyAyMDExLTM3LlxuIiwKICAgICItIEdlcnNsLCBTZWlkbGVyICgyMDEyKSwgKkV4Y2Vzc2l2ZSBDcmVkaXQg\nR3Jvd3RoIGFuZCBDb3VudGVyY3ljbGljYWwgQ2FwaXRhbCBCdWZmZXJzIGluIEJhc2VsIElJSSosICpBY3RhIFZTRlMqIDYoMiks\nIDkxLTExOSAoTVBSQSA0MzY4OSkuXG4iLAogICAgIi0gQWxlc2luYSBldCBhbC4sICpJTUYgU3RydWN0dXJhbCBSZWZvcm0gRGF0\nYWJhc2UgKFNSRCkqLCBgMTk3My0yMDE0YCAoYFMzNWAsIHZlcmlmaWVkIGluIGBCMDJgKS5cbiIsCiAgICAiLSBHaXVsaWFubywg\nTWlzaHJhLCBTcGlsaW1iZXJnbywgY3Jvc3Mtc2VjdG9yIHJlZm9ybSBkYXRhc2V0LCBgMTk2MC0yMDA1YCAoYFMzNmAsIHZlcmlm\naWVkIGluIGBCMDJgKS4iCiAgIF0KICB9CiBdLAogIm1ldGFkYXRhIjogewogICJjb2xhYiI6IHsKICAgImluY2x1ZGVfY29sYWJf\nbGluayI6IHRydWUsCiAgICJuYW1lIjogImlkX21hY3JvZmluYW5jaWFsX3JlZ2ltZXMuaXB5bmIiLAogICAicHJvdmVuYW5jZSI6\nIFtdCiAgfSwKICAia2VybmVsc3BlYyI6IHsKICAgImRpc3BsYXlfbmFtZSI6ICJQeXRob24gMyIsCiAgICJsYW5ndWFnZSI6ICJw\neXRob24iLAogICAibmFtZSI6ICJweXRob24zIgogIH0sCiAgImxhbmd1YWdlX2luZm8iOiB7CiAgICJuYW1lIjogInB5dGhvbiIs\nCiAgICJ2ZXJzaW9uIjogIjMuMTIiCiAgfQogfSwKICJuYmZvcm1hdCI6IDQsCiAibmJmb3JtYXRfbWlub3IiOiA1Cn0K\n===END_FILE:notebooks/id_macrofinancial_regimes.ipynb===\nOUT_SHA256_NOTEBOOK=f737ddc0c04c1a3d8c939e39d95c5ec2aac0f74a060052d8f6e3741049295110\nNOTEBOOK_BYTES=1868544\nZERO_CELL_ERRORS=true\n[colab] Stopping session 'run-28b23b'...\n[colab] Session terminated."
+}
