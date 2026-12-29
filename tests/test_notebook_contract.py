@@ -396,8 +396,27 @@ def test_disclosures_references_hygiene_and_banned_phrases() -> None:
     )
     assert re.search(r"(?<![0-9])2026Q[1-4](?![0-9])", scrubbed_out) is None
     assert re.search(r"(?<![0-9])2026-(?:0[1-9]|1[0-2])-[0-9]{2}", scrubbed_out) is None
+    lock_meta_ctx = ("pre-reg", "locked", "lock", "amendment a3", "s1.3", "20261229")
     for line in all_out.splitlines():
         if "2026" in line:
+            line_no_b09 = line.replace("`B09` sealed until `2026Q4` GDP", "")
+            assert re.search(r"(?<![0-9])2026Q[1-4](?![0-9])", line_no_b09) is None, (
+                f"Unexpected 2026 quarter token in cell output: {line}"
+            )
+            line_no_allowed_dates = (
+                line.replace(">= 2026-01-01", "")
+                .replace("2026-12-25", "")
+                .replace("2026-12-27", "")
+                .replace("2026-12-29", "")
+            )
+            date_re = r"(?<![0-9])2026-(?:0[1-9]|1[0-2])-[0-9]{2}"
+            assert re.search(date_re, line_no_allowed_dates) is None, (
+                f"Unexpected 2026 date token in cell output: {line}"
+            )
+            if "2026-12-29" in line:
+                assert any(ctx in line.lower() for ctx in lock_meta_ctx), (
+                    f"2026-12-29 outside lock/pre-reg/A3 metadata context: {line}"
+                )
             allowed = any(
                 tag in line
                 for tag in (
@@ -412,8 +431,9 @@ def test_disclosures_references_hygiene_and_banned_phrases() -> None:
                     "literature_screening.csv",
                     "2026-12-25",
                     "2026-12-27",
-                    "2026-12-29",
                 )
+            ) or (
+                "2026-12-29" in line and any(ctx in line.lower() for ctx in lock_meta_ctx)
             )
             assert allowed, f"Unexpected 2026 token in cell output: {line}"
 
@@ -917,17 +937,29 @@ def test_s13b_b06_a29_contract_and_parity() -> None:
 
     for tok in (
         s13["b06"]["label_verdict"],
+        fx["r_full"],
+        fx["r_ex_afc"],
+        fx["r_lo_full"],
+        fx["r_lo_ex_afc"],
         f"{float(fx['r_full']):.4f}",
         f"{float(fx['r_ex_afc']):.4f}",
         f"{float(fx['r_lo_full']):.4f}",
         f"{float(fx['r_lo_ex_afc']):.4f}",
+        f"N={fx['n_full']}",
+        f"N={fx['n_ex_afc']}",
         "ex 1997Q3-1999Q4",
         "monthly_fallback_fred",
         "CCUSMA02IDM618N",
         "monthly average",
+        "bond_spread",
+        "crisis_dummy",
         "BLOCKED",
     ):
         assert tok in out_74, f"Ch. 7.4 missing required B06 runtime token: {tok!r}"
+    for b_key in ("bond_spread", "crisis_dummy"):
+        assert any(
+            f"`{b_key}`" in ln and "BLOCKED" in ln for ln in out_74.splitlines()
+        ), f"Ch. 7.4 Table T6 missing BLOCKED row for {b_key}"
 
     oracle = s13["a29"]["oracle_upper_bound"]
     for tok in (
@@ -945,13 +977,55 @@ def test_s13b_b06_a29_contract_and_parity() -> None:
         "1998Q1",
         "beta_t",
         "sd(ar1_rr)",
+        "-0.686961",
+        "0.556773",
+        "-23.96%",
+        "94.06%",
+        "11.76",
+        "+0.014444",
+        "+0.018055",
+        "3.57",
+        "censored",
         "strictly positive across ALL `140` quarterly",
     ):
         assert tok in out_75, f"Ch. 7.5 missing required A29 runtime token: {tok!r}"
+    assert "compresses post-2020 rate-component swings so the composite fails" not in low_comb
 
     for r in a29_rows:
         if r["status"] == "OK":
             assert f"{float(r['net_infl_coef_per_1pp']):+.6f}" in out_75
+            if r["rec_2020_status"] == "censored":
+                rec_tok = f">={r['rec_2020_min_dur']}Q (censored)"
+            else:
+                rec_tok = f"{r['rec_2020_8q']}Q"
+            v_tag = f"{r['variant']}/{r['credit_mode']}"
+            assert rec_tok in out_75, (
+                f"Ch. 7.5 missing recovery token {rec_tok!r} for {v_tag}"
+            )
+            if r["mean_ar1_beta"]:
+                assert r["mean_ar1_beta"] in out_75
+            assert f"{r['top10_overlap_2005q4_2006q3']}/4" in out_75
+            row_lines = [
+                ln
+                for ln in out_75.splitlines()
+                if f"| `{r['variant']}` | `{r['credit_mode']}` |" in ln
+            ]
+            assert len(row_lines) == 1, f"Missing/duplicate T7 row for {v_tag}"
+            rline = row_lines[0]
+            k3a_tok = (
+                f"**no ({r['peak_1997']})**"
+                if r["k3a_peak_1998q3"] != "yes"
+                else f"yes ({r['peak_1997']})"
+            )
+            for cell_tok in (
+                f"{float(r['net_infl_coef_per_1pp']):+.6f}",
+                rec_tok,
+                f"{r['top10_overlap_2005q4_2006q3']}/4",
+                f"| {r['k2_mean97_gt_20']} |",
+                k3a_tok,
+                f"| {r['k3b_peak_2020q2']} |",
+            ):
+                assert cell_tok in rline, f"T7 row {v_tag} missing {cell_tok!r}: {rline}"
 
     # K3a safe-core break headline in 0.1, 7.5, and 8.1
     sec_01 = _subchapter_section(all_md, "0.1")
@@ -995,6 +1069,18 @@ def test_s13b_b06_a29_contract_and_parity() -> None:
 
     # Zero >= 2026 data dates in S1.3b outputs (lock date 2026-12-29 metadata only)
     assert "2026-12-29" in all_md
-    scrubbed_74_75 = (out_74 + "\n" + out_75).replace("2026-12-29", "")
-    assert re.search(r"\b2026(?:Q[1-4]|-(?:0[1-9]|1[0-2])-\d{2})\b", scrubbed_74_75) is None
-    assert "2026-12-29" not in low_comb.replace("2026-12-29", "")
+    lock_meta_ctx = ("pre-reg", "locked", "lock", "amendment a3", "s1.3", "20261229")
+    for line in combined.splitlines():
+        if "2026-12-29" in line:
+            assert any(ctx in line.lower() for ctx in lock_meta_ctx), (
+                f"2026-12-29 outside lock/pre-reg/A3 metadata context: {line}"
+            )
+    s13_out = out_74 + "\n" + out_75
+    assert re.search(r"(?<![0-9])2026Q[1-4](?![0-9])", s13_out) is None
+    assert (
+        re.search(
+            r"(?<![0-9])2026-(?:0[1-9]|1[0-2])-[0-9]{2}",
+            s13_out.replace("2026-12-29", ""),
+        )
+        is None
+    )
