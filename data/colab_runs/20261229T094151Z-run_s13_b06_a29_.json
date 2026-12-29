@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "runner": "colab-cli",
+  "command": "colab run scripts/run_s13_b06_a29.py --payload-hex <redacted-hex:30032-chars>",
+  "runtime": "colab-cpu",
+  "script_path": "scripts/run_s13_b06_a29.py",
+  "script_sha256": "714c8d30fdc3bb1ef4512e30b16f3444eaaebdba52e75bb673ae55363ef802de",
+  "timestamp_utc": "20261229T094151Z",
+  "exit_code": 0,
+  "active_assignments_after": 0,
+  "log_tail": "  },\n  \"no_p_values\": true,\n  \"output_hashes\": {\n    \"a29_exante_real_rate.csv\": \"bee37f48f28d29f7e9796c1ad2a9cc648b717ad12dc5212a6806860fbd8aacad\",\n    \"b06_external_benchmarks.csv\": \"115b747d64327808a543dd2886d638f35f26a6683cbcabc60565ce277d9af09c\"\n  },\n  \"schema_version\": 1,\n  \"zero_2026_rows\": true\n}\n===END_FILE:s13_summary.json===\nOUT_SHA256_B06=115b747d64327808a543dd2886d638f35f26a6683cbcabc60565ce277d9af09c\nOUT_SHA256_A29=bee37f48f28d29f7e9796c1ad2a9cc648b717ad12dc5212a6806860fbd8aacad\nOUT_SHA256_SUMMARY=6192a9a2e1fcd4e497a78b03de809cdb9fd3ad55f80530f227c12238f4351f58\nOUT_SHA256_BUNDLE=2064aa16b8149e4a3524ee81e6a06e6cb82afe63c0419abdbfb9db30bbc6ed62\nZERO_2026_ROWS=true\nB06_LABEL=Macro Conditions Index (permanent)\nA29_REVERSAL=unresolved\nA29_K22=9Q survives causal checks\n[colab] Stopping session 'run-0a1ba2'...\n[colab] Session terminated."
+}
