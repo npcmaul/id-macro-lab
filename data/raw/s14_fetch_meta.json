@@ -86,17 +86,17 @@
       "status": "BLOCKED"
     },
     "s38_cobham": {
-      "bytes": 76443,
+      "bytes": 76435,
       "content_type": "text/html",
       "error": "",
       "http_status": 200,
       "rows_dropped_post_2025": 0,
       "rows_kept": 4,
-      "sha256": "9327064ee6e373c5cac9e9df73edb43dd81393b8076aa1e6e2426c18f9aaf9e3",
+      "sha256": "8976747adcad7aa2b33193116bb43abeb616b6afce80d890c634a7027e3f21f0",
       "status": "OK",
       "tables_found": 1,
       "url": "https://monetaryframeworks.org/indonesia/",
-      "year_max": 2016,
+      "year_max": 2023,
       "year_min": 1974
     }
   },

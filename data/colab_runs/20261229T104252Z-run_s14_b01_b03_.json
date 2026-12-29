@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "runner": "colab-cli",
+  "command": "colab run scripts/run_s14_b01_b03.py --payload-hex <redacted-hex:45818-chars>",
+  "runtime": "colab-cpu",
+  "script_path": "scripts/run_s14_b01_b03.py",
+  "script_sha256": "5a980dc5896424e456e5ab17bb1a3a2497f17a433be9f4a57fe4c6e68664efaf",
+  "timestamp_utc": "20261229T104252Z",
+  "exit_code": 0,
+  "active_assignments_after": 0,
+  "log_tail": "    \"data/raw/s14_cobham_idn.csv\": \"8d167ee01220ef32cad5bcaba66ebf7780ff3e5ea9906029e808469be22d37de\",\n    \"data/raw/s14_fetch_meta.json\": \"3f8b5bd1d8f89dee4601ac1b71f3255bda6960cbd9a652366db102c56e3bc8c1\",\n    \"data/raw/s14_imf_srd_idn.csv\": \"1f055546397bdaa57b84cc634b5b341de0e7b2db51be1a5395a9950133d3fa4c\"\n  },\n  \"no_p_values\": true,\n  \"output_hashes\": {\n    \"b01_policy_validation.csv\": \"a19b2efe20a282abd7a9b76df2e4dec4f51530c4a3d043258499387e8ed1d0a8\",\n    \"b03_legal_text_verification.csv\": \"5aef8566032f852e29ed4a981213871fa294dad667b570f978de5c445415eec4\"\n  },\n  \"schema_version\": 1,\n  \"zero_2026_rows\": true\n}\n===END_FILE:s14_summary.json===\nOUT_SHA256_B01=a19b2efe20a282abd7a9b76df2e4dec4f51530c4a3d043258499387e8ed1d0a8\nOUT_SHA256_B03=5aef8566032f852e29ed4a981213871fa294dad667b570f978de5c445415eec4\nOUT_SHA256_SUMMARY=08cd68c5e153a6d5deff86d705237b7918b0c23fd3c8f8e67359be9958438a27\nOUT_SHA256_BUNDLE=7bda9c849fff1fcd82c110bf60d3348d31e526bef0160c0510c98a7a2ddc4415\nZERO_2026_ROWS=true\n[colab] Stopping session 'run-60f0fa'...\n[colab] Session terminated."
+}

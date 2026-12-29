@@ -129,10 +129,12 @@ ALLOWED_B03_HOSTS = frozenset({
     "www.kemenkeu.go.id",
 })
 B03_KEYWORDS = re.compile(
-    r"(?:UU|Undang-Undang|Keppres|Keputusan Presiden|Perpres|Peraturan Presiden|"
-    r"Perpu|PP|KMK|SKB|Ketetapan MPRS|TAP MPRS|Pasal|Lembaran Negara|"
-    r"Ditetapkan|Diundangkan|Bank Sentral|Bank Umum|Jaminan|Deklarasi Ekonomi|"
-    r"burden sharing|berbagi beban|Gunting|devaluasi|pagu kredit|deregulasi)",
+    r"\b(?:UU\s+(?:No|Nomor|\d)|Undang-Undang|Keppres|Keputusan Presiden|"
+    r"Perpres|Peraturan Presiden|Perpu|PP\s+(?:No|Nomor|\d)|KMK|SKB|"
+    r"Ketetapan MPRS|TAP\s+MPRS|Pasal\s+\d+|Lembaran\s+Negara|"
+    r"Ditetapkan|Diundangkan|Bank Sentral|Bank Umum|Jaminan|"
+    r"Deklarasi Ekonomi|burden sharing|berbagi beban|Gunting|"
+    r"devaluasi|pagu kredit|deregulasi)\b",
     re.I,
 )
 
@@ -228,12 +230,26 @@ def http_get(
         return 0, "", None, type(exc).__name__
 
 
+def _strip_html_noise(txt: str) -> str:
+    txt = re.sub(r"(?s)<!--.*?-->", " ", txt)
+    txt = re.sub(
+        r"(?is)<(script|style|noscript|svg|head|title|nav|header|footer)\b[^>]*>.*?</\1>",
+        " ",
+        txt,
+    )
+    txt = re.sub(r"(?s)<[^>]+>", " ", txt)
+    return " ".join(html.unescape(txt).split())
+
+
 def html_to_text(raw: bytes) -> str:
     txt = raw.decode("utf-8", errors="replace")
-    txt = re.sub(r"(?is)<(script|style|noscript|svg).*?>.*?</\1>", " ", txt)
-    txt = re.sub(r"(?s)<[^>]+>", " ", txt)
-    txt = html.unescape(txt)
-    return " ".join(txt.split())
+    txt_nc = re.sub(r"(?s)<!--.*?-->", " ", txt)
+    for tag in ("article", "main"):
+        blocks = re.findall(rf"(?is)<{tag}\b[^>]*>(.*?)</{tag}>", txt_nc)
+        cleaned = " ".join(_strip_html_noise(b) for b in blocks).strip()
+        if cleaned:
+            return cleaned
+    return _strip_html_noise(txt_nc)
 
 
 def extract_title(raw: bytes) -> str:
@@ -242,7 +258,7 @@ def extract_title(raw: bytes) -> str:
     return " ".join(html.unescape(m.group(1)).split())[:200] if m else ""
 
 
-def extract_snippet(text: str, hint_year: str, limit: int = 550) -> str:
+def extract_snippet(text: str, hint_year: str, limit: int = 1200) -> str:
     if not text:
         return ""
     m = B03_KEYWORDS.search(text)
@@ -322,6 +338,24 @@ def parse_srd_csv(raw: bytes) -> tuple[str, int, dict[str, Any]]:
     return buf.getvalue(), len(out_rows), info
 
 
+def parse_cobham_span(period_raw: str) -> tuple[int, int]:
+    """Parse Cobham span like '1974-78', '1979-2005', '2006-14', '2015-23'."""
+    m = re.match(r"^\s*((?:19|20)\d{2})\s*[-\u2013\u2014]\s*(\d{2,4})\s*$", period_raw)
+    if not m:
+        raise ValueError(f"Unparseable Cobham period_raw: {period_raw!r}")
+    y0 = int(m.group(1))
+    end_s = m.group(2)
+    if len(end_s) == 4:
+        y1 = int(end_s)
+    else:
+        century = (y0 // 100) * 100
+        y1 = century + int(end_s)
+        if y1 < y0:
+            y1 += 100
+    assert y0 <= y1, f"Invalid Cobham span order: {y0}-{y1}"
+    return y0, y1
+
+
 def parse_cobham_html(raw: bytes) -> tuple[str, int, dict[str, Any]]:
     """Parse monetaryframeworks.org/indonesia/ HTML chronology (<= 2025)."""
     parser = _TableParser()
@@ -334,27 +368,48 @@ def parse_cobham_html(raw: bytes) -> tuple[str, int, dict[str, Any]]:
         for row in tbl[1:]:
             if len(row) < 2:
                 continue
-            joined = " | ".join(row)
-            yr_matches = [
-                int(y) for y in re.findall(r"\b(19\d{2}|20\d{2})\b", row[0] + " " + row[1])
-            ]
-            if not yr_matches:
-                yr_matches = [int(y) for y in re.findall(r"\b(19\d{2}|20\d{2})\b", joined)]
-            if not yr_matches:
+            period_cell = row[0].strip()
+            y0: int | None = None
+            y1: int | None = None
+            try:
+                y0, y1 = parse_cobham_span(period_cell)
+            except ValueError:
+                m_span = re.search(
+                    r"\b((?:19|20)\d{2})\s*(?:[-\u2013\u2014]|to)+\s*"
+                    r"(\d{2,4}|present)?\b",
+                    period_cell,
+                    re.I,
+                )
+                if m_span:
+                    y0 = int(m_span.group(1))
+                    end_tok = (m_span.group(2) or "").lower()
+                    if end_tok == "present":
+                        y1 = CUTOFF_YEAR
+                    elif end_tok:
+                        y0, y1 = parse_cobham_span(f"{y0}-{end_tok}")
+                    else:
+                        y1 = y0
+                else:
+                    yr_matches = [
+                        int(y) for y in re.findall(r"\b(19\d{2}|20\d{2})\b", period_cell)
+                    ]
+                    if yr_matches:
+                        y0 = yr_matches[0]
+                        y1 = yr_matches[1] if len(yr_matches) > 1 else y0
+            if y0 is None or y1 is None:
                 continue
-            y0 = yr_matches[0]
-            y1 = yr_matches[1] if len(yr_matches) > 1 else y0
             if y0 > CUTOFF_YEAR:
                 dropped += 1
                 continue
             y1 = min(y1, CUTOFF_YEAR)
+            assert y0 <= y1 <= CUTOFF_YEAR, f"Invalid Cobham years: {y0}-{y1}"
             regime = row[1] if len(row) > 1 else ""
             notes = " ; ".join(row[2:])[:300] if len(row) > 2 else ""
             out_rows.append({
-                "period_raw": row[0][:60],
+                "period_raw": period_cell[:60],
                 "year_start": str(y0),
                 "year_end": str(y1),
-                "regime": regime[:200],
+                "regime": regime[:2000],
                 "notes": notes,
             })
     if not out_rows:
@@ -362,7 +417,7 @@ def parse_cobham_html(raw: bytes) -> tuple[str, int, dict[str, Any]]:
         plain = html_to_text(raw)
         for m in re.finditer(
             r"((?:19|20)\d{2})\s*(?:[-\u2013\u2014]|to)+\s*"
-            r"((?:19|20)\d{2}|present)?\s*[:.,]?\s*([^.;]{8,220})",
+            r"(\d{2,4}|present)?\s*[:.,]?\s*([^.;]{8,220})",
             plain,
             re.I,
         ):
@@ -370,14 +425,20 @@ def parse_cobham_html(raw: bytes) -> tuple[str, int, dict[str, Any]]:
             if y0 > CUTOFF_YEAR:
                 dropped += 1
                 continue
-            y1s = m.group(2) or ""
-            y1 = CUTOFF_YEAR if y1s.lower() == "present" else (int(y1s) if y1s.isdigit() else y0)
+            y1s = (m.group(2) or "").lower()
+            if y1s == "present":
+                y1 = CUTOFF_YEAR
+            elif y1s.isdigit():
+                y0, y1 = parse_cobham_span(f"{y0}-{y1s}")
+            else:
+                y1 = y0
             y1 = min(y1, CUTOFF_YEAR)
+            assert y0 <= y1 <= CUTOFF_YEAR, f"Invalid Cobham fallback years: {y0}-{y1}"
             out_rows.append({
                 "period_raw": f"{y0}-{y1s or y0}",
                 "year_start": str(y0),
                 "year_end": str(y1),
-                "regime": " ".join(m.group(3).split())[:200],
+                "regime": " ".join(m.group(3).split())[:2000],
                 "notes": "text_fallback",
             })
     buf = io.StringIO()
@@ -802,18 +863,36 @@ def unpack_log(log_path: Path, root: Path) -> None:
     txt = log_path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
     pairs = re.findall(r"===BEGIN_FILE:(\S+)===\n(.*?)===END_FILE:\1===", txt, re.S)
     assert pairs, "No BEGIN_FILE blocks found in log"
+    q_re = re.compile(r"(?<![0-9])202[6-9]Q[1-4](?![0-9])")
+    d_re = re.compile(r"(?<![0-9])202[6-9]-(?:0[1-9]|1[0-2])-[0-9]{2}")
     written: dict[str, tuple[int, str, int]] = {}
     for p, body in pairs:
+        assert ".." not in p and not p.startswith("/"), f"Disallowed path in log: {p}"
         assert p in ALLOWED_PATHS, f"Unexpected path in log: {p}"
         if p.endswith(".csv"):
             rows = list(csv.DictReader(io.StringIO(body)))
             for r in rows:
-                ycol = r.get("year") or r.get("year_start") or ""
-                if ycol.isdigit():
-                    assert int(ycol) <= CUTOFF_YEAR, f"Post-2025 row in {p}: {ycol}"
+                ycol = (r.get("year") or "").strip()
+                if ycol:
+                    assert ycol.isdigit() and int(ycol) <= CUTOFF_YEAR, (
+                        f"Post-2025 row in {p}: {ycol}"
+                    )
+                ys_s = (r.get("year_start") or "").strip()
+                ye_s = (r.get("year_end") or "").strip()
+                if ys_s or ye_s:
+                    assert ys_s.isdigit() and ye_s.isdigit(), (
+                        f"Invalid year span in {p}: {ys_s}-{ye_s}"
+                    )
+                    ys, ye = int(ys_s), int(ye_s)
+                    assert ys <= ye <= CUTOFF_YEAR, f"Invalid/post-2025 span in {p}: {ys}-{ye}"
             nrows = len(rows)
         else:
             json.loads(body)
+            scrubbed = body.replace('"cutoff_exclusive": "2026-01-01"', "").replace(
+                "Issues/2026/03/06/", ""
+            )
+            assert q_re.search(scrubbed) is None, f"Disallowed >=2026 quarter token in {p}"
+            assert d_re.search(scrubbed) is None, f"Disallowed >=2026 date token in {p}"
             nrows = 1
         raw_b = body.encode("utf-8")
         target = root / p

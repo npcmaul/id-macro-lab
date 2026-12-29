@@ -136,8 +136,8 @@
     },
     {
       "path": "data/raw/s14_b03_legal_fetch.json",
-      "sha256": "4d795ceca64514a5f4c432d47102caa74ed7722886e3dc6b34471c6d587df1a9",
-      "bytes": 23267,
+      "sha256": "0c1f8cfa3eb0101b29d14b6f10ce941479b221f87aa59f7fc0b8641885c1efc3",
+      "bytes": 31019,
       "rows": 1,
       "period_coverage": "12 pre-2026 episodes + P33 EXCLUDED_2026 (0 HTTP)",
       "source_label": "S1.4a official Indonesian legal portal checks for 12 pre-2026 episodes (Colab CPU)",
@@ -147,8 +147,8 @@
     },
     {
       "path": "data/raw/s14_cobham_idn.csv",
-      "sha256": "368091c17afb2410b1565e9e47e8416571d716ddcbea14a15e935bdfc81a2876",
-      "bytes": 1078,
+      "sha256": "8d167ee01220ef32cad5bcaba66ebf7780ff3e5ea9906029e808469be22d37de",
+      "bytes": 2203,
       "rows": 4,
       "period_coverage": "1974-2023 (<=2025 truncated)",
       "source_label": "Cobham Monetary Policy Frameworks Indonesia chronology (Colab CPU)",
@@ -158,7 +158,7 @@
     },
     {
       "path": "data/raw/s14_fetch_meta.json",
-      "sha256": "7b7968593de6a658fddc103ed8f4eb2af2dd44f6083ed30ab52e6d392617d026",
+      "sha256": "3f8b5bd1d8f89dee4601ac1b71f3255bda6960cbd9a652366db102c56e3bc8c1",
       "bytes": 3493,
       "rows": 1,
       "period_coverage": "S1.4a fetch metadata (<=2025 data cutoff)",

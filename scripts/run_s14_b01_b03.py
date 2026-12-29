@@ -47,11 +47,39 @@ B01_COLS = (
     "srd_extfin_diag", "note",
 )
 B03_COLS = (
-    "policy_id", "original_status", "portals_checked", "best_http_status", "source_sha256",
+    "policy_id", "original_status", "portals_checked", "best_http_status",
+    "best_http_host", "all_http_statuses", "response_kind", "source_sha256",
     "instrument_confirmed", "date_confirmed", "pasal_or_excerpt", "new_status",
     "verification_outcome",
 )
 CUTOFF_YEAR = 2025
+_PRIMARY_LEGAL_HOSTS = frozenset({
+    "peraturan.bpk.go.id",
+    "peraturan.go.id",
+    "jdih.kemenkeu.go.id",
+    "jdih.setkab.go.id",
+    "bi.go.id",
+    "www.bi.go.id",
+})
+_PRESS_RELEASE_HOSTS = frozenset({"setkab.go.id"})
+_PASAL_RE = re.compile(
+    r"\bPasal\s+\d+[A-Z]?\b(?:\s*\(\d+\))?[^.;]{0,200}(?:[.;]|$)",
+    re.I,
+)
+_MONTH_NAMES: dict[str, tuple[str, ...]] = {
+    "01": ("januari", "jan", "january"),
+    "02": ("februari", "feb", "february"),
+    "03": ("maret", "mar", "march"),
+    "04": ("april", "apr"),
+    "05": ("mei", "may"),
+    "06": ("juni", "jun", "june"),
+    "07": ("juli", "jul", "july"),
+    "08": ("agustus", "agu", "aug", "august"),
+    "09": ("september", "sep", "sept"),
+    "10": ("oktober", "okt", "oct", "october"),
+    "11": ("november", "nov"),
+    "12": ("desember", "des", "dec", "december"),
+}
 
 
 def sha(data: bytes) -> str:
@@ -114,11 +142,17 @@ def _srd_deltas_in_window(
     return hits
 
 
-def _best_nonzero(deltas: Sequence[tuple[int, float]]) -> tuple[int, float] | None:
+def _best_nonzero(
+    deltas: Sequence[tuple[int, float]],
+    ep_yr: int,
+) -> tuple[int, float] | None:
     nz = [(y, d) for y, d in deltas if abs(d) > 1e-12]
     if not nz:
         return None
-    return max(nz, key=lambda yd: (abs(yd[1]), -yd[0]))
+    return max(
+        nz,
+        key=lambda yd: (abs(yd[1]), -abs(yd[0] - ep_yr), 1 if yd[0] >= ep_yr else 0, -yd[0]),
+    )
 
 
 def _fmt_delta(val: float | None) -> str:
@@ -140,6 +174,12 @@ def evaluate_b01(
     spans: list[tuple[int, int, str, str]] = []
     for r in cobham_rows:
         y0, y1 = parse_cobham_span(r["period_raw"])
+        ys_raw = (r.get("year_start") or "").strip()
+        ye_raw = (r.get("year_end") or "").strip()
+        if ys_raw and ye_raw:
+            assert (int(ys_raw), int(ye_raw)) == (y0, y1), (
+                f"Cobham CSV span mismatch for {r['period_raw']!r}: {ys_raw}-{ye_raw}"
+            )
         spans.append((y0, y1, r["regime"], r["notes"]))
     spans.sort(key=lambda t: (t[0], t[1]))
     cob_boundaries = sorted({y for y0, y1, _, _ in spans for y in (y0, y1 + 1) if y <= 2023})
@@ -160,7 +200,34 @@ def evaluate_b01(
     dom_cred = srd.get("DOMFIN_CREDIT_NUM", {})
     dom_entry = srd.get("DOMFIN_ENTRY_NUM", {})
     dom_sup = srd.get("DOMFIN_SUP_NUM", {})
+    dom_priv = srd.get("DOMFIN_PRIV_NUM", {})
     ext_ovl = srd.get("EXTFIN_OVL_NUM", {})
+
+    p13_floor = 1973 in dom_cred and abs(dom_cred[1973]) <= 1e-12 and 1972 not in dom_cred
+    p13_diag_note = (
+        "DOMFIN_CREDIT_NUM is already at floor 0.0 in 1973 (no 1972 base year), "
+        "so a negative delta is mechanically floor-censored"
+        if p13_floor
+        else "DOMFIN_CREDIT_NUM not floor-censored in 1973"
+    )
+    priv_1996 = dom_priv.get(1996, 0.0) - dom_priv.get(1995, 0.0) if (
+        1996 in dom_priv and 1995 in dom_priv
+    ) else None
+    priv_1998 = dom_priv.get(1998, 0.0) - dom_priv.get(1997, 0.0) if (
+        1998 in dom_priv and 1997 in dom_priv
+    ) else None
+    ent_1998 = dom_entry.get(1998, 0.0) - dom_entry.get(1997, 0.0) if (
+        1998 in dom_entry and 1997 in dom_entry
+    ) else None
+    sup_1999 = dom_sup.get(1999, 0.0) - dom_sup.get(1998, 0.0) if (
+        1999 in dom_sup and 1998 in dom_sup
+    ) else None
+    p20_diag_note = (
+        f"DOMFIN_OVL_NUM(1996)=+0.055556 driven by pre-crisis DOMFIN_PRIV_NUM(1996)="
+        f"{_fmt_delta(priv_1996)}; in 1998 DOMFIN_PRIV_NUM({_fmt_delta(priv_1998)}) and "
+        f"DOMFIN_ENTRY_NUM({_fmt_delta(ent_1998)}) cancel in DOMFIN_OVL_NUM; "
+        f"DOMFIN_SUP_NUM jumps {_fmt_delta(sup_1999)} only in 1999"
+    )
 
     out_rows: list[dict[str, str]] = []
     for r in pre2026:
@@ -169,7 +236,7 @@ def evaluate_b01(
         leaked = pid in LEAKED_IDS
         ext_diag = ""
         ed_hits = _srd_deltas_in_window(ext_ovl, ep_yr)
-        ed_nz = _best_nonzero(ed_hits)
+        ed_nz = _best_nonzero(ed_hits, ep_yr)
         if ed_nz is not None:
             ext_diag = f"EXTFIN_OVL_NUM({ed_nz[0]})={ed_nz[1]:+.6f}"
         elif ed_hits:
@@ -196,14 +263,16 @@ def evaluate_b01(
                 ext_yr_s, ext_delta, outcome = str(yr_m), dl, "agree"
                 note = "Restrictive credit/DOMFIN step matches ketat"
             else:
-                pick = _best_nonzero(d_cred) or _best_nonzero(d_ovl) or (
-                    d_ovl[0] if d_ovl else None
+                pick = (
+                    _best_nonzero(d_cred, ep_yr)
+                    or _best_nonzero(d_ovl, ep_yr)
+                    or (d_ovl[0] if d_ovl else None)
                 )
                 ext_ind = "DOMFIN_CREDIT_NUM/DOMFIN_OVL_NUM"
                 if pick is not None:
                     ext_yr_s, ext_delta = str(pick[0]), pick[1]
                 outcome = "disagree"
-                note = "No negative DOMFIN_OVL/CREDIT delta within +/-1 yr"
+                note = f"No negative DOMFIN_OVL/CREDIT delta within +/-1 yr; {p13_diag_note}"
         elif pid == "P16":
             bench_t = "S35(DOMFIN)"
             ext_src = "S35"
@@ -217,7 +286,7 @@ def evaluate_b01(
                 ext_yr_s, ext_delta, outcome = str(yr_m), dl, "agree"
                 note = "LEAKED prior inspection (B02); positive credit/DOMFIN step"
             else:
-                pick = _best_nonzero(d_cred) or _best_nonzero(d_ovl)
+                pick = _best_nonzero(d_cred, ep_yr) or _best_nonzero(d_ovl, ep_yr)
                 ext_ind = "DOMFIN_CREDIT_NUM/DOMFIN_OVL_NUM"
                 if pick is not None:
                     ext_yr_s, ext_delta = str(pick[0]), pick[1]
@@ -239,7 +308,18 @@ def evaluate_b01(
                 ext_yr_s, ext_delta, outcome = str(yr_m), dl, "agree"
                 note = "Liberalizing entry/credit/DOMFIN step matches longgar"
             else:
+                first_d = d_ent[0] if d_ent else (
+                    d_cred[0] if d_cred else (d_ovl[0] if d_ovl else None)
+                )
+                pick = (
+                    _best_nonzero(d_ent, ep_yr)
+                    or _best_nonzero(d_cred, ep_yr)
+                    or _best_nonzero(d_ovl, ep_yr)
+                    or first_d
+                )
                 ext_ind = "DOMFIN_ENTRY_NUM/DOMFIN_CREDIT_NUM/DOMFIN_OVL_NUM"
+                if pick is not None:
+                    ext_yr_s, ext_delta = str(pick[0]), pick[1]
                 outcome = "disagree"
                 note = "No positive DOMFIN delta within +/-1 yr"
         elif pid == "P20":
@@ -247,22 +327,22 @@ def evaluate_b01(
             ext_src = "S35"
             d_sup = _srd_deltas_in_window(dom_sup, ep_yr)
             d_ovl = _srd_deltas_in_window(dom_ovl, ep_yr)
-            nz_s = _best_nonzero(d_sup)
-            nz_o = _best_nonzero(d_ovl)
+            nz_s = _best_nonzero(d_sup, ep_yr)
+            nz_o = _best_nonzero(d_ovl, ep_yr)
             if nz_s is not None:
                 ext_ind = "DOMFIN_SUP_NUM"
                 yr_m, dl = nz_s
                 ext_yr_s, ext_delta, outcome = str(yr_m), dl, "agree"
-                note = "Nonzero DOMFIN structural/supervision delta; S29 BLOCKED"
+                note = f"Nonzero DOMFIN_SUP_NUM delta; {p20_diag_note}; S29 BLOCKED"
             elif nz_o is not None:
                 ext_ind = "DOMFIN_OVL_NUM"
                 yr_m, dl = nz_o
                 ext_yr_s, ext_delta, outcome = str(yr_m), dl, "agree"
-                note = "Nonzero DOMFIN structural/supervision delta; S29 BLOCKED"
+                note = f"Nonzero DOMFIN_OVL_NUM delta; {p20_diag_note}; S29 BLOCKED"
             else:
                 ext_ind = "DOMFIN_SUP_NUM/DOMFIN_OVL_NUM"
                 outcome = "disagree"
-                note = "Zero DOMFIN delta within +/-1 yr; S29 BLOCKED"
+                note = f"Zero DOMFIN delta within +/-1 yr; {p20_diag_note}; S29 BLOCKED"
         elif pid == "P21":
             bench_t = "S29(BLOCKED);S35(non_comparable)"
             ext_src = "S29"
@@ -273,18 +353,17 @@ def evaluate_b01(
             ext_src = "S35"
             d_sup = _srd_deltas_in_window(dom_sup, ep_yr)
             d_ovl = _srd_deltas_in_window(dom_ovl, ep_yr)
-            sup_ok = [(y, d) for y, d in d_sup if d >= -1e-12]
-            nz_s = _best_nonzero(d_sup)
-            nz_o = _best_nonzero(d_ovl)
-            if sup_ok and (nz_s is not None or nz_o is not None):
-                yr_m, dl = nz_s if nz_s is not None else (
-                    nz_o if nz_o is not None else sup_ok[0]
-                )
+            sup_ok = bool(d_sup) and all(d >= -1e-12 for _, d in d_sup)
+            nz_s = _best_nonzero(d_sup, ep_yr)
+            nz_o = _best_nonzero(d_ovl, ep_yr)
+            best_hit = nz_s if nz_s is not None else nz_o
+            if sup_ok and best_hit is not None:
+                yr_m, dl = best_hit
                 ext_ind = "DOMFIN_SUP_NUM" if nz_s is not None else "DOMFIN_OVL_NUM"
                 ext_yr_s, ext_delta, outcome = str(yr_m), dl, "agree"
-                note = "Supervision >= 0 with nonzero structural step; S29 BLOCKED"
+                note = "Supervision >= 0 across +/-1 yr with nonzero structural step; S29 BLOCKED"
             else:
-                pick = _best_nonzero(d_sup) or _best_nonzero(d_ovl)
+                pick = _best_nonzero(d_sup, ep_yr) or _best_nonzero(d_ovl, ep_yr)
                 ext_ind = "DOMFIN_SUP_NUM/DOMFIN_OVL_NUM"
                 if pick is not None:
                     ext_yr_s, ext_delta = str(pick[0]), pick[1]
@@ -299,32 +378,28 @@ def evaluate_b01(
             bench_t = "S38;S37(BLOCKED)" if pid == "P19" else "S38"
             ext_src = "S38"
             b_hit = [y for y in cob_boundaries if abs(y - ep_yr) <= 1]
-            # Check explicit event mention inside overlapping Cobham prose
-            prose_hit = [
-                (y0, y1, n)
-                for y0, y1, reg, n in spans
-                if y0 - 1 <= ep_yr <= y1 + 1
-                and (
-                    (pid == "P25" and "july 2005" in reg.lower())
-                    or (pid == "P27" and "2016 new policy rate" in reg.lower())
-                )
+            prose_mentions = [
+                f"{y0}-{y1}"
+                for y0, y1, reg, _ in spans
+                if re.search(rf"\b{ep_yr}\b", reg)
             ]
+            prose_note = (
+                f"; regime prose cites {ep_yr} ({','.join(prose_mentions)})"
+                if prose_mentions
+                else f"; regime prose does not cite {ep_yr}"
+            )
             if b_hit:
-                yr_m = b_hit[0]
+                yr_m = min(b_hit, key=lambda y: (abs(y - ep_yr), 0 if y >= ep_yr else 1, y))
                 ext_ind = "regime_boundary"
                 ext_yr_s, outcome = str(yr_m), "agree"
-                note = f"Cobham boundary at {yr_m} within +/-1 yr"
-            elif prose_hit:
-                y0, y1, n_code = prose_hit[0]
-                ext_ind = f"regime_text({n_code})"
-                ext_yr_s, outcome = str(ep_yr), "agree"
-                note = f"Cobham {y0}-{y1} prose explicitly cites {ep_yr} framework shift"
+                note = f"Cobham boundary at {yr_m} within +/-1 yr{prose_note}"
             else:
                 ext_ind = "regime_boundary"
                 outcome = "disagree"
+                span_lbls = ", ".join(f"{y0}-{y1}" for y0, y1, _, _ in spans)
                 note = (
                     f"No Cobham boundary within +/-1 yr of {ep_yr} "
-                    f"(nearest spans: 1979-2005, 2006-2014, 2015-2023)"
+                    f"(spans: {span_lbls}){prose_note}"
                 )
         elif pid in FISCAL_IDS:
             bench_t = "S28(BLOCKED)"
@@ -363,6 +438,7 @@ def evaluate_b01(
 
     ex_p16_rows = [x for x in out_rows if x["leaked_prior_inspection"] != "true"]
     ex_p16 = _tally(ex_p16_rows)
+    ex_p16_ex_p20 = _tally([x for x in ex_p16_rows if x["policy_id"] != "P20"])
     incl = _tally(out_rows)
     sep_ex = _tally([x for x in ex_p16_rows if x["status_sikap_makro"] == "sepakat"])
     deb_ex = _tally([x for x in ex_p16_rows if x["status_sikap_makro"] == "diperdebatkan"])
@@ -379,6 +455,11 @@ def evaluate_b01(
         "leaked_episode_ids": sorted(LEAKED_IDS),
         "ex_p16": ex_p16,
         "inclusive": incl,
+        "diagnostics": {
+            "ex_p16_ex_p20": ex_p16_ex_p20,
+            "p20_attribution_note": p20_diag_note,
+            "p13_floor_censoring_note": p13_diag_note,
+        },
         "by_status_sikap_makro": {
             "sepakat_ex_p16": sep_ex,
             "diperdebatkan_ex_p16": deb_ex,
@@ -402,6 +483,90 @@ def evaluate_b01(
     return out_rows, summary
 
 
+def _classify_endpoint_kind(ep: Mapping[str, Any]) -> str:
+    status = int(ep.get("http_status", 0))
+    host = str(ep.get("host", "")).lower()
+    url = str(ep.get("url", "")).lower()
+    title = str(ep.get("title", "")).lower()
+    if status != 200:
+        return "waf_or_network_error"
+    if host == "jdih.kemenkeu.go.id" and ("/search?" in url or "pencarian | jdih" in title):
+        return "spa_search_shell"
+    if host in _PRESS_RELEASE_HOSTS or (
+        host in ("kemenkeu.go.id", "www.kemenkeu.go.id") and "/berita-utama/" in url
+    ):
+        return "official_press_release"
+    if host in _PRIMARY_LEGAL_HOSTS:
+        return "primary_legal_text"
+    return "official_press_release"
+
+
+def _instrument_confirmed(prow: Mapping[str, str], text: str) -> bool:
+    judul = prow.get("judul", "")
+    m = re.search(
+        r"\b(UU|Keppres|Perpres|Perpu|PP|KMK|SKB|Penpres)\s+(\d+)\s*/\s*(\d{4})\b",
+        judul,
+        re.I,
+    )
+    if m is not None:
+        kind, num, yr = m.group(1), m.group(2), m.group(3)
+        pat = re.compile(
+            rf"\b{re.escape(kind)}\s+(?:(?:Nomor|No\.?)\s*)?{re.escape(num)}"
+            rf"\s*(?:/|Tahun\s+){re.escape(yr)}\b",
+            re.I,
+        )
+        return pat.search(text) is not None
+    stop = {"dan", "atau", "yang", "untuk", "pada", "dari", "ke", "per", "dolar", "as"}
+    toks = [t.lower() for t in re.findall(r"[A-Za-z0-9]{4,}", judul) if t.lower() not in stop]
+    return bool(toks) and all(re.search(rf"\b{re.escape(t)}\b", text, re.I) for t in toks[:2])
+
+
+def _date_confirmed(prow: Mapping[str, str], text: str) -> bool:
+    for fld in ("mulai_berlaku", "penetapan", "pengumuman"):
+        raw = prow.get(fld, "")
+        m_full = re.search(r"(?<![0-9])(19\d{2}|20\d{2})-(\d{2})-(\d{2})(?![0-9])", raw)
+        if m_full is not None:
+            yr, mo, dy = m_full.group(1), m_full.group(2), m_full.group(3)
+            if re.search(rf"(?<![0-9]){yr}-{mo}-{dy}(?![0-9])", text):
+                return True
+            months = "|".join(_MONTH_NAMES[mo])
+            dy_int = int(dy)
+            return bool(re.search(rf"\b0?{dy_int}\s+(?:{months})\s+{yr}\b", text, re.I))
+        m_ym = re.search(r"(?<![0-9])(19\d{2}|20\d{2})-(\d{2})(?![0-9])", raw)
+        if m_ym is not None:
+            yr, mo = m_ym.group(1), m_ym.group(2)
+            months = "|".join(_MONTH_NAMES[mo])
+            return bool(
+                re.search(rf"(?<![0-9]){yr}-{mo}(?![0-9])", text)
+                or re.search(rf"\b(?:{months})\s+{yr}\b", text, re.I)
+            )
+        m_y = re.search(r"(?<![0-9])(19\d{2}|20\d{2})(?![0-9])", raw)
+        if m_y is not None:
+            return re.search(rf"\b{m_y.group(1)}\b", text) is not None
+    return False
+
+
+def _extract_pasal_excerpt(snippet: str) -> str:
+    m = _PASAL_RE.search(snippet)
+    return m.group(0).strip()[:260] if m is not None else ""
+
+
+def _valid_sha256(val: str) -> bool:
+    return re.fullmatch(r"[0-9a-f]{64}", val) is not None
+
+
+def _ep_rank(ep: Mapping[str, Any]) -> tuple[int, int]:
+    kind = _classify_endpoint_kind(ep)
+    status = int(ep.get("http_status", 0))
+    order = {
+        "primary_legal_text": 0,
+        "official_press_release": 1,
+        "spa_search_shell": 2,
+        "waf_or_network_error": 3,
+    }
+    return (order.get(kind, 4), status if status > 0 else 9999)
+
+
 def evaluate_b03(
     policy_rows: Sequence[Mapping[str, str]],
     b03_fetch: Mapping[str, Any],
@@ -412,51 +577,92 @@ def evaluate_b03(
     counts = {"upgraded": 0, "blocked_by_portal_waf": 0, "not_found_automated": 0, "excluded": 0}
 
     for pid in B03_TARGET_IDS:
-        orig_status = pmap[pid]["status_bukti"]
+        prow = pmap[pid]
+        orig_status = prow["status_bukti"]
         fent = fmap[pid]
         eps: list[dict[str, Any]] = list(fent["endpoints_checked"])
         assert len(eps) <= 3, f"Exceeded 3 portals for {pid}"
         statuses = [int(e["http_status"]) for e in eps]
+        all_statuses_s = ";".join(str(s) for s in statuses)
         if 200 in statuses:
             best_http = 200
         else:
             nz_st = [s for s in statuses if s > 0]
             best_http = min(nz_st) if nz_st else 0
-        # Only primary legal text can trigger upgrade; SPA search chrome & press releases cannot.
-        has_403_bpk = any(
-            e["host"] == "peraturan.bpk.go.id" and int(e["http_status"]) == 403 for e in eps
-        )
-        best_sha = ""
-        for e in eps:
-            if int(e["http_status"]) == 200 and e["sha256"]:
-                best_sha = str(e["sha256"])
+
+        upgraded_ep: tuple[dict[str, Any], str] | None = None
+        for ep in eps:
+            kind = _classify_endpoint_kind(ep)
+            sha_val = str(ep.get("sha256", "")).strip()
+            ctype = str(ep.get("content_type", "")).lower()
+            if kind != "primary_legal_text" or not _valid_sha256(sha_val):
+                continue
+            if "html" not in ctype and "text" not in ctype and ctype != "":
+                continue
+            combined = f"{ep.get('title', '')} {ep.get('snippet', '')}"
+            inst_hit = _instrument_confirmed(prow, combined)
+            date_hit = _date_confirmed(prow, combined)
+            pasal_hit = _extract_pasal_excerpt(str(ep.get("snippet", "")))
+            if inst_hit and date_hit and pasal_hit:
+                upgraded_ep = (ep, pasal_hit)
                 break
-        if pid == "P29":
-            setkab_ep = next(
-                (e for e in eps if e["host"] == "setkab.go.id" and int(e["http_status"]) == 200),
-                None,
-            )
-            if setkab_ep is not None:
-                best_sha = str(setkab_ep["sha256"])
-            outcome = "official_source_not_found_automated"
-            counts["not_found_automated"] += 1
-        elif has_403_bpk:
-            outcome = "blocked_by_portal_waf"
-            counts["blocked_by_portal_waf"] += 1
+
+        if upgraded_ep is not None:
+            best_ep, pasal_txt = upgraded_ep
+            resp_kind = "primary_legal_text"
+            best_host = str(best_ep.get("host", "")).lower()
+            best_sha = str(best_ep.get("sha256", "")).strip()
+            inst_s = "yes"
+            date_s = "yes"
+            new_status = "Verified"
+            outcome = "verified_official_primary_text"
+            counts["upgraded"] += 1
         else:
-            outcome = "official_source_not_found_automated"
-            counts["not_found_automated"] += 1
+            best_ep = min(eps, key=_ep_rank) if eps else {}
+            resp_kind = _classify_endpoint_kind(best_ep) if best_ep else "waf_or_network_error"
+            best_host = str(best_ep.get("host", "")).lower() if best_ep else ""
+            raw_sha = str(best_ep.get("sha256", "")).strip() if best_ep else ""
+            best_sha = raw_sha if (int(best_ep.get("http_status", 0)) == 200 and raw_sha) else ""
+            if resp_kind == "primary_legal_text" and _valid_sha256(best_sha):
+                combined = f"{best_ep.get('title', '')} {best_ep.get('snippet', '')}"
+                inst_s = "yes" if _instrument_confirmed(prow, combined) else "no"
+                date_s = "yes" if _date_confirmed(prow, combined) else "no"
+                pasal_txt = _extract_pasal_excerpt(str(best_ep.get("snippet", "")))
+            else:
+                inst_s = "no"
+                date_s = "no"
+                pasal_txt = ""
+            new_status = orig_status
+            has_403_bpk = any(
+                str(e.get("host", "")).lower() == "peraturan.bpk.go.id"
+                and int(e.get("http_status", 0)) == 403
+                for e in eps
+            )
+            has_non_shell_200 = any(
+                int(e.get("http_status", 0)) == 200
+                and _classify_endpoint_kind(e) != "spa_search_shell"
+                for e in eps
+            )
+            if has_403_bpk and not has_non_shell_200:
+                outcome = "blocked_by_portal_waf"
+                counts["blocked_by_portal_waf"] += 1
+            else:
+                outcome = "official_source_not_found_automated"
+                counts["not_found_automated"] += 1
 
         out_rows.append({
             "policy_id": pid,
             "original_status": orig_status,
             "portals_checked": str(len(eps)),
             "best_http_status": str(best_http) if best_http > 0 else "0",
+            "best_http_host": best_host,
+            "all_http_statuses": all_statuses_s,
+            "response_kind": resp_kind,
             "source_sha256": best_sha,
-            "instrument_confirmed": "no",
-            "date_confirmed": "no",
-            "pasal_or_excerpt": "",
-            "new_status": orig_status,
+            "instrument_confirmed": inst_s,
+            "date_confirmed": date_s,
+            "pasal_or_excerpt": pasal_txt,
+            "new_status": new_status,
             "verification_outcome": outcome,
         })
 
@@ -468,6 +674,9 @@ def evaluate_b03(
         "original_status": pmap["P33"]["status_bukti"],
         "portals_checked": "0",
         "best_http_status": "",
+        "best_http_host": "",
+        "all_http_statuses": "",
+        "response_kind": "EXCLUDED_2026",
         "source_sha256": "",
         "instrument_confirmed": "no",
         "date_confirmed": "no",

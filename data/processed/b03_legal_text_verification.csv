@@ -1,14 +1,14 @@
-policy_id,original_status,portals_checked,best_http_status,source_sha256,instrument_confirmed,date_confirmed,pasal_or_excerpt,new_status,verification_outcome
-P02,Partially verified,3,200,f08e4305939761a027e0111ce62f135f1e4432a0faf91fbf481ac4148cc60898,no,no,,Partially verified,blocked_by_portal_waf
-P06,Verified with limitations,3,200,13c229b642457c555a19793e3361413f5f704f9fe02707fc672aa5d3cba5eaaf,no,no,,Verified with limitations,blocked_by_portal_waf
-P08,Verified with limitations,3,200,1aea9ab735e8e907e63d50d2be1fe03d74224601e00132ffa7853134f15ac781,no,no,,Verified with limitations,blocked_by_portal_waf
-P10,Partially verified,3,200,444e545578a35c4d92c4f0c8e170cafa53708222e7ae1fb230de882ef9f7e923,no,no,,Partially verified,blocked_by_portal_waf
-P12,Verified with limitations,3,200,faaf1baf324d977947d9a14b1bf911fd580dd1432f73ae231625cc60cb3c3dd5,no,no,,Verified with limitations,blocked_by_portal_waf
-P13,Verified with limitations,3,200,791a96b2fdb1b5f6cd7e8b1bd8a70ffcdf85a523c7b63623d3f8f85118d3ef1c,no,no,,Verified with limitations,blocked_by_portal_waf
-P14,Verified with limitations,3,200,035b808e67acccb51ee3ceee0ebfd82c30d17d6c9c08fd57509b15fb32c8e906,no,no,,Verified with limitations,blocked_by_portal_waf
-P15,Verified with limitations,3,200,faf9561bf12bbcdf4f4abbefb6aaed9c70b79c1381547deb62448e4d6ec8b05c,no,no,,Verified with limitations,blocked_by_portal_waf
-P16,Verified with limitations,3,200,81c6caf7285c93190868882bc2aaa311604f3b1af43fc3c4fae44130421dbdda,no,no,,Verified with limitations,blocked_by_portal_waf
-P17,Verified with limitations,3,200,d1ba0aa9c4a2081bf224fdda200e37177e169500900e5924f02f870871bf2898,no,no,,Verified with limitations,blocked_by_portal_waf
-P21,Verified with limitations,3,200,0e3d1b0f07640c2579a6024c83b8055e80c2b659dd8280fa3bd64beb21a019d0,no,no,,Verified with limitations,blocked_by_portal_waf
-P29,Verified with limitations,3,200,5fff933bfe4e1c69c19c50d6a344dea1dae2b3fd1aed7951fc1f431bb7cd4163,no,no,,Verified with limitations,official_source_not_found_automated
-P33,Verified with limitations,0,,,no,no,,EXCLUDED_2026,EXCLUDED_2026
+policy_id,original_status,portals_checked,best_http_status,best_http_host,all_http_statuses,response_kind,source_sha256,instrument_confirmed,date_confirmed,pasal_or_excerpt,new_status,verification_outcome
+P02,Partially verified,3,200,jdih.kemenkeu.go.id,403;0;200,spa_search_shell,c2db385d127870a736b0e042ba3bc72c3919386fd7d4ed34e155a26e965a2ba7,no,no,,Partially verified,blocked_by_portal_waf
+P06,Verified with limitations,3,200,jdih.kemenkeu.go.id,403;0;200,spa_search_shell,986df0d30f4bdaed503e87c240400155367cab8d045c92a9442b9c12cfb58490,no,no,,Verified with limitations,blocked_by_portal_waf
+P08,Verified with limitations,3,200,jdih.kemenkeu.go.id,403;0;200,spa_search_shell,07edc65a65a95efa04e0cbdbd08add8405f9dda8831c1e6e8b9b0ec10db49590,no,no,,Verified with limitations,blocked_by_portal_waf
+P10,Partially verified,3,200,jdih.kemenkeu.go.id,403;0;200,spa_search_shell,cc8d7356a2b4f8b1c48156689e089079d4b12ac04577ab3e06b88cca40caf00c,no,no,,Partially verified,blocked_by_portal_waf
+P12,Verified with limitations,3,200,jdih.kemenkeu.go.id,403;200;0,spa_search_shell,393171ae3f442a5cead4f92f969c3af89e000e8039bc7af796fd5587035c97e8,no,no,,Verified with limitations,blocked_by_portal_waf
+P13,Verified with limitations,3,200,jdih.kemenkeu.go.id,403;200;0,spa_search_shell,13c248e3df305f1013aee07995babddef993fac7a0efe2e5bdc02218e0fe528d,no,no,,Verified with limitations,blocked_by_portal_waf
+P14,Verified with limitations,3,200,jdih.kemenkeu.go.id,403;200;0,spa_search_shell,cc17e86dc155aa99ab4f44d3def1c57491feb4a4e717ddeff6661dde531e94a2,no,no,,Verified with limitations,blocked_by_portal_waf
+P15,Verified with limitations,3,200,jdih.kemenkeu.go.id,403;200;0,spa_search_shell,cb34e1f7fd5a4d56e9c614f188f3bf138c1c4ff38231a85b4ed319657fa5b37b,no,no,,Verified with limitations,blocked_by_portal_waf
+P16,Verified with limitations,3,200,jdih.kemenkeu.go.id,403;200;0,spa_search_shell,f85cc18226e0f0d661838e80f210b0510b432b195677f6f18814a8b4c7837cfb,no,no,,Verified with limitations,blocked_by_portal_waf
+P17,Verified with limitations,3,200,jdih.kemenkeu.go.id,403;200;0,spa_search_shell,0c1f0d161b926952e43eb898cff0d1e9ed9e7e93e1bf93931991a327aadfc565,no,no,,Verified with limitations,blocked_by_portal_waf
+P21,Verified with limitations,3,200,jdih.kemenkeu.go.id,403;0;200,spa_search_shell,1eba34338b98f292e53efaeff4905d3c27922acd10577373002482a8c4df6de4,no,no,,Verified with limitations,blocked_by_portal_waf
+P29,Verified with limitations,3,200,setkab.go.id,200;200;403,official_press_release,2cfc6e5777948716e03b9b6bd1b7991dceb7ada846aff79dcf936de8d32205e9,no,no,,Verified with limitations,official_source_not_found_automated
+P33,Verified with limitations,0,,,,EXCLUDED_2026,,no,no,,EXCLUDED_2026,EXCLUDED_2026
