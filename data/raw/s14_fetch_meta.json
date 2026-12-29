@@ -1,0 +1,130 @@
+{
+  "b01_sources": {
+    "s28_page": {
+      "bytes": 0,
+      "content_type": "",
+      "error": "HTTP 404",
+      "http_status": 404,
+      "sha256": "",
+      "url": "https://www.imf.org/en/Publications/WP/Issues/2026/03/06/AI-Meets-Fiscal-Policy-Mapping-Government-Spending-Actions-Across-64-Countries-574286"
+    },
+    "s28_status": {
+      "reason": "HTTP 404",
+      "status": "BLOCKED"
+    },
+    "s29_page": {
+      "bytes": 0,
+      "content_type": "",
+      "error": "HTTP 403",
+      "http_status": 403,
+      "sha256": "",
+      "url": "https://www.elibrary-areaer.imf.org/Macroprudential/Pages/iMaPPDatabase.aspx"
+    },
+    "s29_status": {
+      "reason": "HTTP 403",
+      "status": "BLOCKED"
+    },
+    "s35_imf_srd": {
+      "bytes": 152078,
+      "content_type": "application/vnd.sdmx.data+csv",
+      "error": "",
+      "http_status": 200,
+      "rows_dropped_post_2025": 0,
+      "rows_kept": 1762,
+      "sha256": "55ff519ba17c725e3c3eb4ceb4bad118c19029d900e124bdb62898753b8e47d9",
+      "source_columns": [
+        "STRUCTURE[;]",
+        "STRUCTURE_ID",
+        "ACTION",
+        "COUNTRY",
+        "INDICATOR",
+        "FREQUENCY",
+        "TIME_PERIOD",
+        "OBS_VALUE",
+        "SCALE",
+        "PRECISION",
+        "DECIMALS_DISPLAYED",
+        "SR_CATEGORY",
+        "SR_TYPE",
+        "UNIT",
+        "DERIVATION_TYPE",
+        "OVERLAP",
+        "INCOME_GROUP"
+      ],
+      "status": "OK",
+      "unique_indicators": 44,
+      "url": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/SRD/+/*?c%5BCOUNTRY%5D=IDN",
+      "year_max": 2014,
+      "year_min": 1973
+    },
+    "s37_file": {
+      "bytes": 17365252,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "error": "",
+      "http_status": 200,
+      "sha256": "baeb6ef4adc11e797bb605ed27eba902d0392f13c80e802cb61f436bf11f1d6e",
+      "url": "https://www.ilzetzki.com/_files/ugd/b3763a_4c0cbdb614a54dbda4ce87db5e20a0ee.xlsx?dn=Anchor_monthly_1946-2025.xlsx"
+    },
+    "s37_page_1": {
+      "bytes": 337778,
+      "content_type": "text/html",
+      "error": "",
+      "http_status": 200,
+      "sha256": "c657ab61e76481b9f79aa3cbc9047bc7feebfcab9189e3111740e31ae942f6e9",
+      "url": "https://www.ilzetzki.com/irr-data"
+    },
+    "s37_page_2": {
+      "bytes": 0,
+      "content_type": "",
+      "error": "HTTP 404",
+      "http_status": 404,
+      "sha256": "",
+      "url": "https://carmenreinhart.com/exchange-rate-regime-classification/"
+    },
+    "s37_status": {
+      "reason": "no_direct_parseable_xlsx",
+      "status": "BLOCKED"
+    },
+    "s38_cobham": {
+      "bytes": 76435,
+      "content_type": "text/html",
+      "error": "",
+      "http_status": 200,
+      "rows_dropped_post_2025": 0,
+      "rows_kept": 4,
+      "sha256": "8976747adcad7aa2b33193116bb43abeb616b6afce80d890c634a7027e3f21f0",
+      "status": "OK",
+      "tables_found": 1,
+      "url": "https://monetaryframeworks.org/indonesia/",
+      "year_max": 2023,
+      "year_min": 1974
+    }
+  },
+  "b03_targets": [
+    "P02",
+    "P06",
+    "P08",
+    "P10",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P16",
+    "P17",
+    "P21",
+    "P29"
+  ],
+  "cutoff_exclusive": "2026-01-01",
+  "emitted_files": [
+    "data/raw/s14_b03_legal_fetch.json",
+    "data/raw/s14_cobham_idn.csv",
+    "data/raw/s14_imf_srd_idn.csv"
+  ],
+  "excluded_episodes": [
+    "P33",
+    "P34"
+  ],
+  "schema_version": 1,
+  "user_agent": "macro-data-fetch/1.0",
+  "zero_2026_rows": true
+}

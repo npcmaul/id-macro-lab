@@ -1,0 +1,547 @@
+{
+  "episodes": [
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=193+1950"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "ConnectionResetError",
+          "host": "www.bi.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://www.bi.go.id/id/layanan/museum-bi/uang-pemerintahan-dan-bank-indonesia.aspx"
+        },
+        {
+          "bytes": 201229,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "c2db385d127870a736b0e042ba3bc72c3919386fd7d4ed34e155a26e965a2ba7",
+          "snippet": "Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : gunting sjafruddin Filter 1 Relevansi Ditemukan 10.000 hasil Dalam 0.004 detik Relevan Terbaru Terlama Pratinjau BIDANG FISKAL | HUKUM KEUANGAN NEGARA 176/PMK.010/2022 Pengenaan Bea Masuk Antidumping terhadap Impor Produk Polyester Staple Fiber (PSF) dari India, Republik Rakyat Tiongkok, dan Taiwan Ditetapkan: 24 Nov 2022 Diundangkan: 02 Des 2022 Pratinjau KEMENTERIAN DESA DAN PEMBANGUNAN DAERAH TERTINGGAL | PNBP PMK 105 TAHUN 2024 Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak yang Bersifat Volatil yang Berlaku pada Kementerian Desa dan Pembangunan Daerah Tertinggal Ditetapkan: 13 Des 2024 Diundangkan: 19 Des 2024 Pratinjau HUKUM DAGANG | BIDANG BEA CUKAI 16/KM.4/2023 Penetapan Jenis Satuan Barang Berupa Beras Yang Digunakan Dalam Pemberitahuan Pabean Impor Ditetapkan: 31 Mei 2023 Diundangkan: 31 Mei 2023 Pratinjau KEMENTERIAN PERDAGANGAN | PENERIMAAN NEGARA BUKAN PAJAK 173/PMK.02/2022 Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak Kebutuhan Mendesak atas Jasa Pemeriksaan Produk Halal yang Berlaku pada Kementerian Perdagang... Ditetapkan: 22 Nov 2022 Diundangkan: 23 Nov 2022 Pratinj",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=gunting+sjafruddin"
+        }
+      ],
+      "hint_year": "1950",
+      "http_requests_made": 3,
+      "policy_id": "P02",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=Deklarasi+Ekonomi+1963"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/cari?q=Deklarasi+Ekonomi+1963"
+        },
+        {
+          "bytes": 224448,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "986df0d30f4bdaed503e87c240400155367cab8d045c92a9442b9c12cfb58490",
+          "snippet": "Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : Deklarasi Ekonomi 1963 Filter 1 Relevansi Ditemukan 10.000 hasil Dalam 0.004 detik Relevan Terbaru Terlama Tidak Berlaku Pratinjau TARIF BLU | BIDANG PERBENDAHARAAN | POLITEKNIK NEGERI MALANG 75/PMK.05/2015 Tarif Layanan Badan Layanan Umum Politeknik Negeri Malang pada Kementerian Riset, Teknologi, dan Pendidikan Tinggi. Ditetapkan: 14 Apr 2015 Diundangkan: 14 Apr 2015 Pratinjau ANGGOTA DIREKSI | PENGANGKATAN 78/PMK.06/2015 Tata Cara Pengangkatan dan Pemberhentian Anggota Direksi Perusahaan Perseroan (Persero) di Bawah Pembinaan dan Pengawasan Menteri Keuangan. Ditetapkan: 14 Apr 2015 Diundangkan: 16 Apr 2015 Tidak Berlaku Pratinjau TARIF BLU | INSTITUT AGAMA ISLAM NEGERI WALISONGO SEMARANG | KEMENTERIAN AGAMA 77/PMK.05/2015 Tarif Layanan Badan Layanan Umum Institut Agama Islam Negeri Walisongo Semarang pada Kementerian Agama. Ditetapkan: 14 Apr 2015 Diundangkan: 14 Apr 2015 Tidak Berlaku Pratinjau TARIF BLU | KEMENTERIAN RISET DAN TEKNOLOGI | TARIF LAYANAN BLU 73/PMK.05/2015 Tarif Layanan Badan Layanan Umum Universitas Tadulako pada Kementerian Riset, Teknologi, dan Pendidikan Tinggi. Ditetapkan: 09 Ap",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=Deklarasi+Ekonomi+1963"
+        }
+      ],
+      "hint_year": "1963",
+      "http_requests_made": 3,
+      "policy_id": "P06",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=XXIII+MPRS+1966"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/cari?q=MPRS+XXIII+1966"
+        },
+        {
+          "bytes": 201213,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "07edc65a65a95efa04e0cbdbd08add8405f9dda8831c1e6e8b9b0ec10db49590",
+          "snippet": "k Polyester Staple Fiber (PSF) dari India, Republik Rakyat Tiongkok, dan Taiwan Ditetapkan: 24 Nov 2022 Diundangkan: 02 Des 2022 Pratinjau KEMENTERIAN DESA DAN PEMBANGUNAN DAERAH TERTINGGAL | PNBP PMK 105 TAHUN 2024 Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak yang Bersifat Volatil yang Berlaku pada Kementerian Desa dan Pembangunan Daerah Tertinggal Ditetapkan: 13 Des 2024 Diundangkan: 19 Des 2024 Pratinjau HUKUM DAGANG | BIDANG BEA CUKAI 16/KM.4/2023 Penetapan Jenis Satuan Barang Berupa Beras Yang Digunakan Dalam Pemberitahuan Pabean Impor Ditetapkan: 31 Mei 2023 Diundangkan: 31 Mei 2023 Pratinjau KEMENTERIAN PERDAGANGAN | PENERIMAAN NEGARA BUKAN PAJAK 173/PMK.02/2022 Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak Kebutuhan Mendesak atas Jasa Pemeriksaan Produk Halal yang Berlaku pada Kementerian Perdagang... Ditetapkan: 22 Nov 2022 Diundangkan: 23 Nov 2022 Pratinjau BIDANG PERBENDAHARAAN | HUKUM KEUANGAN NEGARA PMK 167 TAHUN 2023 Tata Cara Pelaksanaan Subsidi Bunga/Subsidi Margin Kredit Usaha Alat dan Mesin Pertanian Ditetapkan: 29 Des 2023 Diundangkan: 29 Des 2023 Tidak Berlaku Pratinjau KEGIATAN MEMBANGUN SENDIRI | PAJAK PERTAMBAHAN NILAI 61/PMK.03/2022 Pa",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=stabilisasi+1966"
+        }
+      ],
+      "hint_year": "1966",
+      "http_requests_made": 3,
+      "policy_id": "P08",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Details/49173"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/id/uu-no-13-tahun-1968"
+        },
+        {
+          "bytes": 235397,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "cc8d7356a2b4f8b1c48156689e089079d4b12ac04577ab3e06b88cca40caf00c",
+          "snippet": "iteknik Negeri Malang pada Kementerian Riset, Teknologi, dan Pendidikan Tinggi. Ditetapkan: 14 Apr 2015 Diundangkan: 14 Apr 2015 Pratinjau ANGGOTA DIREKSI | PENGANGKATAN 78/PMK.06/2015 Tata Cara Pengangkatan dan Pemberhentian Anggota Direksi Perusahaan Perseroan (Persero) di Bawah Pembinaan dan Pengawasan Menteri Keuangan. Ditetapkan: 14 Apr 2015 Diundangkan: 16 Apr 2015 Tidak Berlaku Pratinjau TARIF BLU | INSTITUT AGAMA ISLAM NEGERI WALISONGO SEMARANG | KEMENTERIAN AGAMA 77/PMK.05/2015 Tarif Layanan Badan Layanan Umum Institut Agama Islam Negeri Walisongo Semarang pada Kementerian Agama. Ditetapkan: 14 Apr 2015 Diundangkan: 14 Apr 2015 Tidak Berlaku Pratinjau TARIF BLU | KEMENTERIAN RISET DAN TEKNOLOGI | TARIF LAYANAN BLU 73/PMK.05/2015 Tarif Layanan Badan Layanan Umum Universitas Tadulako pada Kementerian Riset, Teknologi, dan Pendidikan Tinggi. Ditetapkan: 09 Apr 2015 Diundangkan: 09 Apr 2015 Tidak Berlaku Pratinjau KANTOR PELAYANAN PAJAK | ACCOUNT REPRESENTATIVE 79/PMK.01/2015 Account Representative pada Kantor Pelayanan Pajak. Ditetapkan: 14 Apr 2015 Diundangkan: 14 Apr 2015 Pratinjau BIDANG UMUM | PELAKSANAAN 80/PMK.01/2015 Pelaksanaan Putusan Hukum. Ditetapkan: 15 Apr 2015 D",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=UU+13+Tahun+1968"
+        }
+      ],
+      "hint_year": "1968",
+      "http_requests_made": 3,
+      "policy_id": "P10",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=devaluasi+1971"
+        },
+        {
+          "bytes": 201205,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "393171ae3f442a5cead4f92f969c3af89e000e8039bc7af796fd5587035c97e8",
+          "snippet": "k Polyester Staple Fiber (PSF) dari India, Republik Rakyat Tiongkok, dan Taiwan Ditetapkan: 24 Nov 2022 Diundangkan: 02 Des 2022 Pratinjau KEMENTERIAN DESA DAN PEMBANGUNAN DAERAH TERTINGGAL | PNBP PMK 105 TAHUN 2024 Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak yang Bersifat Volatil yang Berlaku pada Kementerian Desa dan Pembangunan Daerah Tertinggal Ditetapkan: 13 Des 2024 Diundangkan: 19 Des 2024 Pratinjau HUKUM DAGANG | BIDANG BEA CUKAI 16/KM.4/2023 Penetapan Jenis Satuan Barang Berupa Beras Yang Digunakan Dalam Pemberitahuan Pabean Impor Ditetapkan: 31 Mei 2023 Diundangkan: 31 Mei 2023 Pratinjau KEMENTERIAN PERDAGANGAN | PENERIMAAN NEGARA BUKAN PAJAK 173/PMK.02/2022 Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak Kebutuhan Mendesak atas Jasa Pemeriksaan Produk Halal yang Berlaku pada Kementerian Perdagang... Ditetapkan: 22 Nov 2022 Diundangkan: 23 Nov 2022 Pratinjau BIDANG PERBENDAHARAAN | HUKUM KEUANGAN NEGARA PMK 167 TAHUN 2023 Tata Cara Pelaksanaan Subsidi Bunga/Subsidi Margin Kredit Usaha Alat dan Mesin Pertanian Ditetapkan: 29 Des 2023 Diundangkan: 29 Des 2023 Tidak Berlaku Pratinjau KEGIATAN MEMBANGUN SENDIRI | PAJAK PERTAMBAHAN NILAI 61/PMK.03/2022 Pa",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=1971+rupiah+415"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "ConnectionResetError",
+          "host": "www.bi.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://www.bi.go.id/id/layanan/museum-bi/uang-pemerintahan-dan-bank-indonesia.aspx"
+        }
+      ],
+      "hint_year": "1971",
+      "http_requests_made": 3,
+      "policy_id": "P12",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=pagu+kredit+1974"
+        },
+        {
+          "bytes": 235395,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "13c248e3df305f1013aee07995babddef993fac7a0efe2e5bdc02218e0fe528d",
+          "snippet": "Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : pagu kredit 1974 Filter 1 Relevansi Filter Sort Filter Sort Filter Sort Filter Sort Filter Sort Filter Sort Filter Sort Filter Sort Filter Sort Filter Sort Ditemukan 10.000 hasil Dalam 0.004 detik Relevan Terbaru Terlama Tidak Berlaku Pratinjau TARIF BLU | BIDANG PERBENDAHARAAN | POLITEKNIK NEGERI MALANG 75/PMK.05/2015 Tarif Layanan Badan Layanan Umum Politeknik Negeri Malang pada Kementerian Riset, Teknologi, dan Pendidikan Tinggi. Ditetapkan: 14 Apr 2015 Diundangkan: 14 Apr 2015 Pratinjau ANGGOTA DIREKSI | PENGANGKATAN 78/PMK.06/2015 Tata Cara Pengangkatan dan Pemberhentian Anggota Direksi Perusahaan Perseroan (Persero) di Bawah Pembinaan dan Pengawasan Menteri Keuangan. Ditetapkan: 14 Apr 2015 Diundangkan: 16 Apr 2015 Tidak Berlaku Pratinjau TARIF BLU | INSTITUT AGAMA ISLAM NEGERI WALISONGO SEMARANG | KEMENTERIAN AGAMA 77/PMK.05/2015 Tarif Layanan Badan Layanan Umum Institut Agama Islam Negeri Walisongo Semarang pada Kementerian Agama. Ditetapkan: 14 Apr 2015 Diundangkan: 14 Apr 2015 Tidak Berlaku Pratinjau TARIF BLU | KEMENTERIAN RISET DAN TEKNOLOGI | TARIF LAYANAN BLU 73/PMK.05/2015 Tarif Layanan B",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=pagu+kredit+1974"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "ConnectionResetError",
+          "host": "www.bi.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://www.bi.go.id/id/publikasi/laporan/Pages/default.aspx"
+        }
+      ],
+      "hint_year": "1974",
+      "http_requests_made": 3,
+      "policy_id": "P13",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=119+KMK+1978"
+        },
+        {
+          "bytes": 201197,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "cc17e86dc155aa99ab4f44d3def1c57491feb4a4e717ddeff6661dde531e94a2",
+          "snippet": "Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : devaluasi 1978 Filter 1 Relevansi Ditemukan 10.000 hasil Dalam 0.004 detik Relevan Terbaru Terlama Pratinjau BIDANG FISKAL | HUKUM KEUANGAN NEGARA 176/PMK.010/2022 Pengenaan Bea Masuk Antidumping terhadap Impor Produk Polyester Staple Fiber (PSF) dari India, Republik Rakyat Tiongkok, dan Taiwan Ditetapkan: 24 Nov 2022 Diundangkan: 02 Des 2022 Pratinjau KEMENTERIAN DESA DAN PEMBANGUNAN DAERAH TERTINGGAL | PNBP PMK 105 TAHUN 2024 Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak yang Bersifat Volatil yang Berlaku pada Kementerian Desa dan Pembangunan Daerah Tertinggal Ditetapkan: 13 Des 2024 Diundangkan: 19 Des 2024 Pratinjau HUKUM DAGANG | BIDANG BEA CUKAI 16/KM.4/2023 Penetapan Jenis Satuan Barang Berupa Beras Yang Digunakan Dalam Pemberitahuan Pabean Impor Ditetapkan: 31 Mei 2023 Diundangkan: 31 Mei 2023 Pratinjau KEMENTERIAN PERDAGANGAN | PENERIMAAN NEGARA BUKAN PAJAK 173/PMK.02/2022 Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak Kebutuhan Mendesak atas Jasa Pemeriksaan Produk Halal yang Berlaku pada Kementerian Perdagang... Ditetapkan: 22 Nov 2022 Diundangkan: 23 Nov 2022 Pratinjau B",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=devaluasi+1978"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/cari?q=devaluasi+1978"
+        }
+      ],
+      "hint_year": "1978",
+      "http_requests_made": 3,
+      "policy_id": "P14",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=devaluasi+1983"
+        },
+        {
+          "bytes": 201197,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "cb34e1f7fd5a4d56e9c614f188f3bf138c1c4ff38231a85b4ed319657fa5b37b",
+          "snippet": "Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : devaluasi 1983 Filter 1 Relevansi Ditemukan 10.000 hasil Dalam 0.007 detik Relevan Terbaru Terlama Pratinjau BIDANG FISKAL | HUKUM KEUANGAN NEGARA 176/PMK.010/2022 Pengenaan Bea Masuk Antidumping terhadap Impor Produk Polyester Staple Fiber (PSF) dari India, Republik Rakyat Tiongkok, dan Taiwan Ditetapkan: 24 Nov 2022 Diundangkan: 02 Des 2022 Pratinjau KEMENTERIAN DESA DAN PEMBANGUNAN DAERAH TERTINGGAL | PNBP PMK 105 TAHUN 2024 Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak yang Bersifat Volatil yang Berlaku pada Kementerian Desa dan Pembangunan Daerah Tertinggal Ditetapkan: 13 Des 2024 Diundangkan: 19 Des 2024 Pratinjau HUKUM DAGANG | BIDANG BEA CUKAI 16/KM.4/2023 Penetapan Jenis Satuan Barang Berupa Beras Yang Digunakan Dalam Pemberitahuan Pabean Impor Ditetapkan: 31 Mei 2023 Diundangkan: 31 Mei 2023 Pratinjau KEMENTERIAN PERDAGANGAN | PENERIMAAN NEGARA BUKAN PAJAK 173/PMK.02/2022 Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak Kebutuhan Mendesak atas Jasa Pemeriksaan Produk Halal yang Berlaku pada Kementerian Perdagang... Ditetapkan: 22 Nov 2022 Diundangkan: 23 Nov 2022 Pratinjau B",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=devaluasi+1983"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/cari?q=devaluasi+1983"
+        }
+      ],
+      "hint_year": "1983",
+      "http_requests_made": 3,
+      "policy_id": "P15",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=deregulasi+perbankan+1983"
+        },
+        {
+          "bytes": 201225,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "f85cc18226e0f0d661838e80f210b0510b432b195677f6f18814a8b4c7837cfb",
+          "snippet": "k Polyester Staple Fiber (PSF) dari India, Republik Rakyat Tiongkok, dan Taiwan Ditetapkan: 24 Nov 2022 Diundangkan: 02 Des 2022 Pratinjau KEMENTERIAN DESA DAN PEMBANGUNAN DAERAH TERTINGGAL | PNBP PMK 105 TAHUN 2024 Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak yang Bersifat Volatil yang Berlaku pada Kementerian Desa dan Pembangunan Daerah Tertinggal Ditetapkan: 13 Des 2024 Diundangkan: 19 Des 2024 Pratinjau HUKUM DAGANG | BIDANG BEA CUKAI 16/KM.4/2023 Penetapan Jenis Satuan Barang Berupa Beras Yang Digunakan Dalam Pemberitahuan Pabean Impor Ditetapkan: 31 Mei 2023 Diundangkan: 31 Mei 2023 Pratinjau KEMENTERIAN PERDAGANGAN | PENERIMAAN NEGARA BUKAN PAJAK 173/PMK.02/2022 Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak Kebutuhan Mendesak atas Jasa Pemeriksaan Produk Halal yang Berlaku pada Kementerian Perdagang... Ditetapkan: 22 Nov 2022 Diundangkan: 23 Nov 2022 Pratinjau BIDANG PERBENDAHARAAN | HUKUM KEUANGAN NEGARA PMK 167 TAHUN 2023 Tata Cara Pelaksanaan Subsidi Bunga/Subsidi Margin Kredit Usaha Alat dan Mesin Pertanian Ditetapkan: 29 Des 2023 Diundangkan: 29 Des 2023 Tidak Berlaku Pratinjau KEGIATAN MEMBANGUN SENDIRI | PAJAK PERTAMBAHAN NILAI 61/PMK.03/2022 Pa",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=paket+1+juni+1983"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/cari?q=perbankan+1+juni+1983"
+        }
+      ],
+      "hint_year": "1983",
+      "http_requests_made": 3,
+      "policy_id": "P16",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=devaluasi+1986"
+        },
+        {
+          "bytes": 201197,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "0c1f0d161b926952e43eb898cff0d1e9ed9e7e93e1bf93931991a327aadfc565",
+          "snippet": "Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : devaluasi 1986 Filter 1 Relevansi Ditemukan 10.000 hasil Dalam 0.004 detik Relevan Terbaru Terlama Pratinjau BIDANG FISKAL | HUKUM KEUANGAN NEGARA 176/PMK.010/2022 Pengenaan Bea Masuk Antidumping terhadap Impor Produk Polyester Staple Fiber (PSF) dari India, Republik Rakyat Tiongkok, dan Taiwan Ditetapkan: 24 Nov 2022 Diundangkan: 02 Des 2022 Pratinjau KEMENTERIAN DESA DAN PEMBANGUNAN DAERAH TERTINGGAL | PNBP PMK 105 TAHUN 2024 Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak yang Bersifat Volatil yang Berlaku pada Kementerian Desa dan Pembangunan Daerah Tertinggal Ditetapkan: 13 Des 2024 Diundangkan: 19 Des 2024 Pratinjau HUKUM DAGANG | BIDANG BEA CUKAI 16/KM.4/2023 Penetapan Jenis Satuan Barang Berupa Beras Yang Digunakan Dalam Pemberitahuan Pabean Impor Ditetapkan: 31 Mei 2023 Diundangkan: 31 Mei 2023 Pratinjau KEMENTERIAN PERDAGANGAN | PENERIMAAN NEGARA BUKAN PAJAK 173/PMK.02/2022 Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak Kebutuhan Mendesak atas Jasa Pemeriksaan Produk Halal yang Berlaku pada Kementerian Perdagang... Ditetapkan: 22 Nov 2022 Diundangkan: 23 Nov 2022 Pratinjau B",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=devaluasi+1986"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/cari?q=devaluasi+1986"
+        }
+      ],
+      "hint_year": "1986",
+      "http_requests_made": 3,
+      "policy_id": "P17",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=Keppres+26+Tahun+1998"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "URLError",
+          "host": "peraturan.go.id",
+          "http_status": 0,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.go.id/id/keppres-no-26-tahun-1998"
+        },
+        {
+          "bytes": 235437,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "jdih.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "1eba34338b98f292e53efaeff4905d3c27922acd10577373002482a8c4df6de4",
+          "snippet": "Utama Nomor Tahun Tema Label Tersedia Konsolidasi Tersedia Terjemahan Search : Keppres 26 Tahun 1998 Filter 1 Relevansi Filter Sort Filter Sort Filter Sort Filter Sort Filter Sort Filter Sort Filter Sort Filter Sort Filter Sort Filter Sort Ditemukan 10.000 hasil Dalam 0.003 detik Relevan Terbaru Terlama Tidak Berlaku Pratinjau TARIF BLU | BIDANG PERBENDAHARAAN | POLITEKNIK NEGERI MALANG 75/PMK.05/2015 Tarif Layanan Badan Layanan Umum Politeknik Negeri Malang pada Kementerian Riset, Teknologi, dan Pendidikan Tinggi. Ditetapkan: 14 Apr 2015 Diundangkan: 14 Apr 2015 Pratinjau ANGGOTA DIREKSI | PENGANGKATAN 78/PMK.06/2015 Tata Cara Pengangkatan dan Pemberhentian Anggota Direksi Perusahaan Perseroan (Persero) di Bawah Pembinaan dan Pengawasan Menteri Keuangan. Ditetapkan: 14 Apr 2015 Diundangkan: 16 Apr 2015 Tidak Berlaku Pratinjau TARIF BLU | INSTITUT AGAMA ISLAM NEGERI WALISONGO SEMARANG | KEMENTERIAN AGAMA 77/PMK.05/2015 Tarif Layanan Badan Layanan Umum Institut Agama Islam Negeri Walisongo Semarang pada Kementerian Agama. Ditetapkan: 14 Apr 2015 Diundangkan: 14 Apr 2015 Tidak Berlaku Pratinjau TARIF BLU | KEMENTERIAN RISET DAN TEKNOLOGI | TARIF LAYANAN BLU 73/PMK.05/2015 Tarif Laya",
+          "title": "Pencarian | JDIH Kementerian Keuangan",
+          "url": "https://jdih.kemenkeu.go.id/search?search=Keppres+26+Tahun+1998"
+        }
+      ],
+      "hint_year": "1998",
+      "http_requests_made": 3,
+      "policy_id": "P21",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [
+        {
+          "bytes": 60342,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "setkab.go.id",
+          "http_status": 200,
+          "sha256": "2cfc6e5777948716e03b9b6bd1b7991dceb7ada846aff79dcf936de8d32205e9",
+          "snippet": "Pemerintah dan BI Berbagi Beban Pembiayaan Dampak Covid-19 Oleh Humas Dipublikasikan pada 7 Juli 2020 Kategori: Berita Dibaca: 2.681 Kali Menteri Keuangan, Sri Mulyani, saat memberikan keterangan. (Foto: Dokumentasi Setkab) Menteri Keuangan (Menkeu) Sri Mulyani Indrawati menjelaskan dampak Covid-19 di bidang ekonomi membuat pemerintah mengubah postur APBN melalui Perpres 72/2020 yang memuat kenaikan belanja, defisit, utang, dan penurunan penerimaan. Dampak Covid membuat kenaikan tambahan pembiayaan sebesar Rp903,46 triliun dari yang tadinya Rp741,8 triliun menjadi Rp1.645,3 triliun. Oleh karena itu, Pemerintah melalui Kementerian Keuangan (Kemenkeu) dan Bank Indonesia (BI) berbagi beban yang diumumkan melalui konferensi pers virtual Burden Sharing Antara Pemerintah dan Bank Indonesia, Senin (6/7), di Provinsi DKI Jakarta. Ia melanjutkan, untuk pembiayaan tersebut, dalam UU Nomor 2/2020 pemerintah menggunakan sumber pendanaan dari sumber pemerintah sendiri yaitu SAL dan sumber-sumber termasuk dari Badan Layanan Umum (BLU). Jumlah dari Saldo Anggaran Lebih (SAL) Rp70,64 triliun sedangkan dari Badan Layanan Umum (BLU), dana abadi dan dana pemerintah lainnya total Rp104,9 triliun. Angg",
+          "title": "Sekretariat Kabinet Republik Indonesia | Pemerintah dan BI Berbagi Beban Pembiayaan Dampak Covid-19 - Sekretariat Kabinet Republik Indonesia",
+          "url": "https://setkab.go.id/pemerintah-dan-bi-berbagi-beban-pembiayaan-dampak-covid-19/"
+        },
+        {
+          "bytes": 22829,
+          "content_type": "text/html",
+          "detail_links": [],
+          "error": "",
+          "host": "www.kemenkeu.go.id",
+          "http_status": 200,
+          "sha256": "6f917bee2d8b83825e7b9f12c7487ef13a3b229203085b4c17b2516a4f8dc20a",
+          "snippet": "",
+          "title": "Kementerian Keuangan Republik Indonesia",
+          "url": "https://www.kemenkeu.go.id/informasi-publik/publikasi/berita-utama/Pemerintah-dan-BI-Sepakati-Berbagi-Beban-Pembiayaan-Dampak-COVID-19"
+        },
+        {
+          "bytes": 0,
+          "content_type": "",
+          "detail_links": [],
+          "error": "HTTP 403",
+          "host": "peraturan.bpk.go.id",
+          "http_status": 403,
+          "sha256": "",
+          "snippet": "",
+          "title": "",
+          "url": "https://peraturan.bpk.go.id/Search?keywords=Perpres+72+Tahun+2020"
+        }
+      ],
+      "hint_year": "2020",
+      "http_requests_made": 3,
+      "policy_id": "P29",
+      "status": "CHECKED"
+    },
+    {
+      "endpoints_checked": [],
+      "hint_year": "",
+      "http_requests_made": 0,
+      "note": "Quarantined under B09 2026 rule; zero HTTP requests issued.",
+      "policy_id": "P33",
+      "status": "EXCLUDED_2026"
+    }
+  ],
+  "excluded_2026_ids": [
+    "P33",
+    "P34"
+  ],
+  "schema_version": 1,
+  "target_count": 12,
+  "user_agent": "macro-data-fetch/1.0"
+}

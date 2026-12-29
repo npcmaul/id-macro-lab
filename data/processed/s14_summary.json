@@ -1,0 +1,99 @@
+{
+  "amendment": "A4",
+  "b01": {
+    "by_status_sikap_makro": {
+      "diperdebatkan_ex_p16": {
+        "agreement_pct": 0.0,
+        "n_agree": 0,
+        "n_comp": 1
+      },
+      "diperdebatkan_inclusive": {
+        "agreement_pct": 50.0,
+        "n_agree": 1,
+        "n_comp": 2
+      },
+      "sepakat_ex_p16": {
+        "agreement_pct": 62.5,
+        "n_agree": 5,
+        "n_comp": 8
+      },
+      "sepakat_inclusive": {
+        "agreement_pct": 62.5,
+        "n_agree": 5,
+        "n_comp": 8
+      }
+    },
+    "cobham_spans_parsed": [
+      "1974-1978",
+      "1979-2005",
+      "2006-2014",
+      "2015-2023"
+    ],
+    "counts_by_outcome": {
+      "agree": 6,
+      "disagree": 4,
+      "out_of_benchmark_window": 11,
+      "untestable_source_blocked": 11
+    },
+    "diagnostics": {
+      "ex_p16_ex_p20": {
+        "agreement_pct": 50.0,
+        "n_agree": 4,
+        "n_comp": 8
+      },
+      "p13_floor_censoring_note": "DOMFIN_CREDIT_NUM is already at floor 0.0 in 1973 (no 1972 base year), so a negative delta is mechanically floor-censored",
+      "p20_attribution_note": "DOMFIN_OVL_NUM(1996)=+0.055556 driven by pre-crisis DOMFIN_PRIV_NUM(1996)=+1.000000; in 1998 DOMFIN_PRIV_NUM(-1.000000) and DOMFIN_ENTRY_NUM(+1.000000) cancel in DOMFIN_OVL_NUM; DOMFIN_SUP_NUM jumps +1.000000 only in 1999"
+    },
+    "ex_p16": {
+      "agreement_pct": 55.56,
+      "n_agree": 5,
+      "n_comp": 9
+    },
+    "inclusive": {
+      "agreement_pct": 60.0,
+      "n_agree": 6,
+      "n_comp": 10
+    },
+    "leaked_episode_ids": [
+      "P16"
+    ],
+    "n_pre2026_episodes": 32,
+    "pass_bar_met": false,
+    "pass_bar_n_comp_min": 10,
+    "pass_bar_pct_min": 80.0,
+    "policy_codes_verdict": "context_only",
+    "quarantined_excluded": [
+      "P33",
+      "P34"
+    ],
+    "sources_status": {
+      "S28_das": "BLOCKED",
+      "S29_imapp": "BLOCKED",
+      "S35_imf_srd": "OK",
+      "S37_irr": "BLOCKED",
+      "S38_cobham": "OK"
+    }
+  },
+  "b03": {
+    "excluded_2026_count": 1,
+    "p33_http_requests": 0,
+    "targets_checked": 12,
+    "unchanged_blocked_by_portal_waf": 11,
+    "unchanged_official_source_not_found_automated": 1,
+    "upgraded_to_verified": 0
+  },
+  "input_hashes": {
+    "data/raw/policy_episodes_v1.csv": "ceb66da3ee06869ec518e5fe1693780c32f6ba26d44a90407cf1629d6b0d51af",
+    "data/raw/s14_b03_legal_fetch.json": "0c1f8cfa3eb0101b29d14b6f10ce941479b221f87aa59f7fc0b8641885c1efc3",
+    "data/raw/s14_cobham_idn.csv": "8d167ee01220ef32cad5bcaba66ebf7780ff3e5ea9906029e808469be22d37de",
+    "data/raw/s14_fetch_meta.json": "3f8b5bd1d8f89dee4601ac1b71f3255bda6960cbd9a652366db102c56e3bc8c1",
+    "data/raw/s14_imf_srd_idn.csv": "1f055546397bdaa57b84cc634b5b341de0e7b2db51be1a5395a9950133d3fa4c"
+  },
+  "no_p_values": true,
+  "output_hashes": {
+    "b01_policy_validation.csv": "a19b2efe20a282abd7a9b76df2e4dec4f51530c4a3d043258499387e8ed1d0a8",
+    "b03_legal_text_verification.csv": "5aef8566032f852e29ed4a981213871fa294dad667b570f978de5c445415eec4"
+  },
+  "schema_version": 1,
+  "zero_2026_rows": true
+}
