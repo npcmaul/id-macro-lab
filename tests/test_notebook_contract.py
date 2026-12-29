@@ -20,6 +20,9 @@ NB_PATH = REPO_ROOT / "notebooks" / "id_macrofinancial_regimes.ipynb"
 RUNNER_PATH = REPO_ROOT / "scripts" / "run_s12b_notebook.py"
 CANON_PATH = REPO_ROOT / "data" / "processed" / "canonical_summary.json"
 S12_PATH = REPO_ROOT / "data" / "processed" / "s12_b11_b08_summary.json"
+S13_PATH = REPO_ROOT / "data" / "processed" / "s13_summary.json"
+B06_CSV_PATH = REPO_ROOT / "data" / "processed" / "b06_external_benchmarks.csv"
+A29_CSV_PATH = REPO_ROOT / "data" / "processed" / "a29_exante_real_rate.csv"
 B08_LEDGER_PATH = REPO_ROOT / "data" / "processed" / "b08_vintage_revision_ledger.csv"
 RECOVERY_PATH = REPO_ROOT / "data" / "processed" / "recovery_matrix_b14_b05_b07.csv"
 B11_CSV_PATH = REPO_ROOT / "data" / "processed" / "b11_global_variance_share.csv"
@@ -77,7 +80,7 @@ REQUIRED_SUBCHAPTERS = (
     "4.1", "4.2", "4.3", "4.4", "4.5", "4.6",
     "5.1", "5.2", "5.3", "5.4", "5.5",
     "6.1", "6.2", "6.3", "6.4", "6.5", "6.6",
-    "7.1", "7.2", "7.3",
+    "7.1", "7.2", "7.3", "7.4", "7.5",
     "8.1", "8.2", "8.3", "8.4",
     "9.1", "9.2", "9.3", "9.4", "9.5", "9.6",
 )
@@ -86,7 +89,7 @@ ANALYTICAL_SUBCHAPTERS = (
     "4.1", "4.2", "4.3", "4.4", "4.5", "4.6",
     "5.1", "5.2", "5.3", "5.4", "5.5",
     "6.1", "6.2", "6.3", "6.4", "6.5", "6.6",
-    "7.1", "7.2", "7.3",
+    "7.1", "7.2", "7.3", "7.4", "7.5",
 )
 
 CROSSREF_DOIS = (
@@ -389,6 +392,7 @@ def test_disclosures_references_hygiene_and_banned_phrases() -> None:
         .replace("`B09` sealed until `2026Q4` GDP", "")
         .replace("2026-12-25", "")
         .replace("2026-12-27", "")
+        .replace("2026-12-29", "")
     )
     assert re.search(r"(?<![0-9])2026Q[1-4](?![0-9])", scrubbed_out) is None
     assert re.search(r"(?<![0-9])2026-(?:0[1-9]|1[0-2])-[0-9]{2}", scrubbed_out) is None
@@ -408,6 +412,7 @@ def test_disclosures_references_hygiene_and_banned_phrases() -> None:
                     "literature_screening.csv",
                     "2026-12-25",
                     "2026-12-27",
+                    "2026-12-29",
                 )
             )
             assert allowed, f"Unexpected 2026 token in cell output: {line}"
@@ -872,3 +877,124 @@ def test_minor_audit_regressions_and_markdown_cleanups() -> None:
         assert "within `s1.2`, only the `b11` and `b08` rules" in sec, (
             f"Ch. {sub} missing 'within S1.2' pre-registration qualifier"
         )
+
+
+def test_s13b_b06_a29_contract_and_parity() -> None:
+    """Enforce S1.3b Ch. 7.4/7.5, F10-F11, T6-T7, s13 parity, K3a headline, A3, and bans."""
+    cells: list[dict[str, Any]] = _load_nb()["cells"]
+    all_md = "\n".join(_cell_text(c["source"]) for c in cells if c["cell_type"] == "markdown")
+    rt_md = _runtime_md_outputs(cells)
+    combined = all_md + "\n" + rt_md
+    low_comb = combined.lower()
+
+    # Figures F10-F11 and Tables T6-T7
+    png_count = sum(
+        1
+        for cell in cells
+        for out in cell.get("outputs", [])
+        if isinstance(out.get("data"), dict) and "image/png" in out["data"]
+    )
+    assert png_count >= 11, f"Expected >= 11 PNG figures (F1-F11), found {png_count}"
+    for fid in ("F10", "F11"):
+        assert f"**Figure {fid}.**" in rt_md, f"Missing runtime caption for {fid}"
+        assert f"Alt text ({fid}):" in all_md, f"Missing markdown alt text for {fid}"
+    for tid in ("T6", "T7"):
+        assert f"**Table {tid}.**" in rt_md, f"Missing runtime table {tid}"
+
+    # Runtime token parity against data/processed/s13_summary.json & CSVs
+    s13: dict[str, Any] = json.loads(S13_PATH.read_text(encoding="utf-8"))
+    with B06_CSV_PATH.open(encoding="utf-8-sig", newline="") as handle:
+        b06_rows = {r["benchmark"]: r for r in csv.DictReader(handle)}
+    with A29_CSV_PATH.open(encoding="utf-8-sig", newline="") as handle:
+        a29_rows = list(csv.DictReader(handle))
+
+    fx = b06_rows["fx_rv"]
+    out_74 = _subchapter_code_output(cells, "7.4")
+    out_75 = _subchapter_code_output(cells, "7.5")
+    out_81 = _subchapter_code_output(cells, "8.1")
+    out_91 = _subchapter_code_output(cells, "9.1")
+    out_92 = _subchapter_code_output(cells, "9.2")
+
+    for tok in (
+        s13["b06"]["label_verdict"],
+        f"{float(fx['r_full']):.4f}",
+        f"{float(fx['r_ex_afc']):.4f}",
+        f"{float(fx['r_lo_full']):.4f}",
+        f"{float(fx['r_lo_ex_afc']):.4f}",
+        "ex 1997Q3-1999Q4",
+        "monthly_fallback_fred",
+        "CCUSMA02IDM618N",
+        "monthly average",
+        "BLOCKED",
+    ):
+        assert tok in out_74, f"Ch. 7.4 missing required B06 runtime token: {tok!r}"
+
+    oracle = s13["a29"]["oracle_upper_bound"]
+    for tok in (
+        s13["a29"]["reading_rule_1_reversal"],
+        s13["a29"]["reading_rule_1_count"],
+        s13["a29"]["reading_rule_2_k22"],
+        s13["a29"]["reading_rule_2_count"],
+        "oracle_infl_t_plus_4",
+        "oracle upper bound",
+        "NOT a result",
+        f"{float(oracle['net_infl_coef_per_1pp']):+.6f}",
+        "weo_forecast",
+        "BLOCKED",
+        "1998Q3",
+        "1998Q1",
+        "beta_t",
+        "sd(ar1_rr)",
+        "strictly positive across ALL `140` quarterly",
+    ):
+        assert tok in out_75, f"Ch. 7.5 missing required A29 runtime token: {tok!r}"
+
+    for r in a29_rows:
+        if r["status"] == "OK":
+            assert f"{float(r['net_infl_coef_per_1pp']):+.6f}" in out_75
+
+    # K3a safe-core break headline in 0.1, 7.5, and 8.1
+    sec_01 = _subchapter_section(all_md, "0.1")
+    for label, txt in (("0.1", sec_01), ("7.5", out_75), ("8.1", out_81)):
+        assert "K3a" in txt and "1998Q1" in txt and "no_infl_4ind" in txt, (
+            f"Ch. {label} missing K3a safe-core break headline"
+        )
+
+    # oracle_infl_t_plus_4 must always be labeled as upper bound / NOT a result / separated
+    for line in combined.splitlines():
+        if "oracle_infl_t_plus_4" in line:
+            low = line.lower()
+            assert any(
+                tag in low
+                for tag in ("upper bound", "not a result", "never cite", "excluded", "separated")
+            ), f"Unguarded oracle_infl_t_plus_4 mention: {line}"
+
+    # Amendment A3 in 9.3 (T4) and 9.4 (Deviations), lock date 2026-12-29
+    sec_93 = _subchapter_section(all_md, "9.3")
+    sec_94 = _subchapter_section(all_md, "9.4")
+    for label, txt in (("9.3", sec_93), ("9.4", sec_94)):
+        assert "A3" in txt and "2026-12-29" in txt, (
+            f"Ch. {label} missing Amendment A3 / 2026-12-29"
+        )
+    assert "D14" in sec_93 and "D15" in sec_93
+
+    # S1.3a hashes in 9.1 and AR(1) lookahead guard in 9.2
+    for fn in ("b06_external_benchmarks.csv", "a29_exante_real_rate.csv"):
+        assert fn in out_91, f"Ch. 9.1 missing S1.3a output hash row: {fn}"
+    assert "check_no_lookahead_ar1" in out_92 and "PASS" in out_92
+
+    # Banned A29 & B06 phrases allowed ONLY inside explicit refusal / guard lines
+    a29_banned = ("true real rate", "expectations-anchored", "financial stress index")
+    for phrase in a29_banned:
+        for line in combined.splitlines():
+            low = line.lower()
+            if phrase in low:
+                assert any(marker in low for marker in GUARD_MARKERS), (
+                    f"Unguarded banned phrase '{phrase}' in line: {line}"
+                )
+
+    # Zero >= 2026 data dates in S1.3b outputs (lock date 2026-12-29 metadata only)
+    assert "2026-12-29" in all_md
+    scrubbed_74_75 = (out_74 + "\n" + out_75).replace("2026-12-29", "")
+    assert re.search(r"\b2026(?:Q[1-4]|-(?:0[1-9]|1[0-2])-\d{2})\b", scrubbed_74_75) is None
+    assert "2026-12-29" not in low_comb.replace("2026-12-29", "")
