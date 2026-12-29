@@ -178,3 +178,44 @@
 - **Colab Proof, Static & Hygiene Gates:** `pytest -q` -> `45 passed` (0 skipped); `ruff check scripts/ tests/` -> `PASS`; `mypy --strict scripts/ tests/` -> `PASS` (14 source files); `python3 scripts/verify_colab_proof.py` -> `PASS`; `colab usage` -> `Active assignments: 0`, `400.00 CU`.
 - **Open Unverified Disclosures Carried Forward:** `RQ4` (`B08`) stays open under Amendment `A2`; interactive browser OAuth check for "Open In Colab" on the private repo remains unverified in headless CLI mode.
 - **Final Verdict:** **`PASS`** (Ready for operator confirmation to squash-merge PR #7 to `main` and move on to `S1.4`).
+
+---
+
+## Wave 1 Slice `S1.4a` - Round 1 Tier 2 Isolated Audit (2026-12-29)
+
+- **Reviewer:** `@orchestrator` (Layer 1 direct verification & gate execution) + Tier 2 Isolated Read-Only Subagent (`pro`, fresh context)
+- **Scope Verified:** `feat/s14a-b01-b03` commit `31be99b` (PR #8): `scripts/fetch_s14_inputs.py`, `scripts/run_s14_b01_b03.py`, `tests/test_s14_b01_b03.py`, `tests/test_canonical_parity.py`, `research/pre_reg_s14_b01_b03.md` (Amendment `A4`), raw & processed `S1.4a` artifacts, `data/MANIFEST.json`, `docs/FEATURE_MAP.md`, and Round 1 Colab CPU receipts (`20261229T102125Z`, `20261229T102746Z`, `20261229T102801Z`).
+- **What Held:** `B09` `2026` quarantine (`P33`/`P34` excluded with `0` HTTP requests), frozen `policy_episodes_v1.csv`, `MANIFEST.json` parity (`16/16`), Colab proof (`400.00 CU`, `0` active sessions), and headline `B01` `context_only` verdict.
+- **Findings (`0 CRITICAL`, `7 MAJOR`):**
+  1. `MAJOR-1` (Cobham parser & dead `prose_hit`): 2-digit shorthand years corrupted `year_end`; `200`-char `regime` cap truncated prose; asymmetric `prose_hit` dead code in `evaluate_b01`.
+  2. `MAJOR-2` (`P24`/`P26` latent bug & tie-break): `DOMFIN_SUP_NUM` check used `any` instead of `all(d >= -1e-12)`; `_best_nonzero` tie-broke `P26` to pre-enactment `2010` instead of `2012`.
+  3. `MAJOR-3` (`P20`, `P13`, `P18` transparency): Undisclosed `P20` `1996` `DOMFIN_PRIV_NUM` driver / `1998` offset (`ex_p16_ex_p20` diagnostic) and `P13` `1973` floor-censoring; empty `P18` disagree fields.
+  4. `MAJOR-4` (`B03` hardcoded stub): `evaluate_b03` hardcoded `"no"` and `if pid == "P29"` instead of evaluating endpoint evidence with `best_http_host`, `all_http_statuses`, and `response_kind`.
+  5. `MAJOR-5` (`B03` HTML/keyword extraction & `unpack_log` guards): `B03_KEYWORDS` matched `PUU`/`PPID`/`SIPPU`; `html_to_text` clipped `P29` `setkab.go.id` body and leaked `"-->"` on `kemenkeu.go.id`; `unpack_log` needed tighter `<= 2025` / `>= 2026` guards.
+  6. `MAJOR-6` (Pre-registration Amendment `A4` count): Listed `peraturan.go.id` as `7/7` instead of `8/8`.
+  7. `MAJOR-7` (Test coverage): Lacked synthetic counterfactual tests for `evaluate_b01` and `evaluate_b03`, independent raw-data recomputation tests, and `fetch_s14_inputs` unit tests.
+- **Verdict:** **`FAIL` (Round 1 of max 3)** - PR #8 held; dispatched to `@ds` for Round 2 remediation.
+
+---
+
+## Wave 1 Slice `S1.4a` - Round 2 Tier 2 Isolated Audit (2026-12-29)
+
+- **Reviewer:** `@orchestrator` (Layer 1 direct gate execution & receipt parity) + Tier 2 Isolated Read-Only Subagent (`pro`, fresh context)
+- **Scope Verified:** `feat/s14a-b01-b03` commit `587ddf2` (PR #8, `18` files changed vs `origin/main`): `scripts/fetch_s14_inputs.py` (SHA-256 `6112c13e...`), `scripts/run_s14_b01_b03.py` (SHA-256 `5a980dc5...`), `tests/test_s14_b01_b03.py` (`8` tests), `tests/test_canonical_parity.py`, `research/pre_reg_s14_b01_b03.md` (Amendment `A4` Round 2 Fetch Refresh), `data/MANIFEST.json` (`16/16` artifacts), raw inputs (`s14_imf_srd_idn.csv`, `s14_cobham_idn.csv`, `s14_b03_legal_fetch.json`, `s14_fetch_meta.json`), processed outputs (`b01_policy_validation.csv`, `b03_legal_text_verification.csv`, `s14_summary.json`), `docs/FEATURE_MAP.md`, and `docs/ROADMAP.md`.
+- **Colab Proof & Determinism:** `python3 scripts/verify_colab_proof.py` -> `PASS`; `colab usage` -> `Active assignments: 0`, `399.99 CU` (`0.00/hr`). Refreshed fetch receipt (`20261229T103722Z-fetch_s14_inputs_.json`) and twin Colab CPU compute receipts (`20261229T104252Z-run_s14_b01_b03_.json`, `20261229T112320Z-run_s14_b01_b03_.json`; superseded Round 1 receipts removed) match disk script SHA-256 and emit bit-identical `OUT_SHA256_B01=a19b2efe20a282abd7a9b76df2e4dec4f51530c4a3d043258499387e8ed1d0a8`, `OUT_SHA256_B03=5aef8566032f852e29ed4a981213871fa294dad667b570f978de5c445415eec4`, `OUT_SHA256_SUMMARY=08cd68c5e153a6d5deff86d705237b7918b0c23fd3c8f8e67359be9958438a27`, `OUT_SHA256_BUNDLE=7bda9c849fff1fcd82c110bf60d3348d31e526bef0160c0510c98a7a2ddc4415`, and `ZERO_2026_ROWS=true`, matching all 3 processed files on disk byte-for-byte.
+- **Independent Audit Results (`0 CRITICAL`, `0 MAJOR`, `6 MINOR` non-blocking):**
+  - `Check A` (`MAJOR-1`/`MAJOR-5` CLOSED): `parse_cobham_span`/`parse_cobham_html` expand 2-digit shorthand years (`1974-1978`, `1979-2005`, `2006-2014`, `2015-2023`, `year_max: 2023`) with untruncated prose (`327-627` chars, cap `2000`); `html_to_text()` strips comments/nav/header/footer and prefers `<article>/<main>` (`P29` `setkab.go.id` extracts real `Kategori: Berita` body; `www.kemenkeu.go.id` emits clean `""`); `unpack_log` enforces traversal, `<= 2025`, and `>= 2026` guards.
+  - `Check B` (`MAJOR-1`/`MAJOR-2`/`MAJOR-3` CLOSED): Zero `prose_hit` dead code; `P24`/`P26` enforce `all(d >= -1e-12)` on `DOMFIN_SUP_NUM`; `_best_nonzero` tie-breaks `P26` to post-enactment `2012` (`+1.0`); `P20` (`DOMFIN_PRIV_NUM(1996)=+1.0`, `1998` `PRIV`/`ENTRY` cancel, `1999` `SUP=+1.0`, diagnostic `ex_p16_ex_p20=4/8=50.0%`) and `P13` (`1973` floor-censored) disclosed alongside locked primary `ex_p16=5/9=55.56%` (`context_only`, `pass_bar_met: false`) and inclusive `6/10=60.0%`; `P18` disagree fields populated. Independent raw-data recomputation confirmed `0` mismatches across all `32` pre-2026 rows and byte-for-byte parity on all 3 outputs.
+  - `Check C` (`MAJOR-4` CLOSED): Hardcoded stub removed; `evaluate_b03` upgrades genuine official `primary_legal_text` HTTP 200 responses with valid SHA-256, instrument ID, date, and `Pasal` excerpt while rejecting SPA search shells (`11/12` `jdih.kemenkeu.go.id` -> `blocked_by_portal_waf`), press releases (`1/12` `P29` `setkab.go.id` -> `official_source_not_found_automated`), and WAF/network errors; `P33` is `EXCLUDED_2026` with `0` HTTP requests; `upgraded_to_verified = 0`.
+  - `Check D` (`MAJOR-6` CLOSED): `peraturan.go.id` corrected to `8/8`; Amendment `A4` Round 2 Fetch Refresh matches disk digests and receipts; zero `>= 2026` data leakage; `policy_episodes_v1.csv`, `B09` sealed archive, and `main` untouched; `16/16` `MANIFEST.json` parity.
+  - `Check E` (`MAJOR-7` CLOSED): `tests/test_s14_b01_b03.py` adds genuine counterfactuals for `evaluate_b01` and `evaluate_b03`, independent raw SRD/Cobham recomputation, `fetch_s14_inputs` unit guards, and twin receipt verification; `docs/FEATURE_MAP.md` matches live artifacts.
+- **Non-Blocking Minor Disclosures Carried Forward to `S1.4b`:**
+  - `MINOR-1`: `B03_KEYWORDS` regex `UU\s+(?:No|Nomor|\d)` lacks `+` after `\d` (misses bare `"UU 13/1968"` without `No`/`Nomor`; zero live snippet impact).
+  - `MINOR-2`: `unpack_log` uses global `str.replace()` for the two allowed metadata tokens; synthetic unclosed `<!--` edge case not present in live fetches.
+  - `MINOR-3`: `p20_diag_note` formats `DOMFIN_OVL_NUM(1996)=+0.055556` as a literal string (exact on live SRD).
+  - `MINOR-4`: `_instrument_confirmed` / `_date_confirmed` edge cases (`Undang-Undang` spelled out, `penetapan` fallback, PDF content-type not parsed; zero live impact since `0` `primary_legal_text` HTTP 200 retrieved).
+  - `MINOR-5`: Optional test assertion tightenings (`"UU 13/1968"`, isolated `B03` missing-field checks, bundle formula recomputation).
+  - `MINOR-6`: Combined raw script LoC (`923` + `811` lines) exceeds soft `<= 380` slice guideline (waived with mandatory Tier 2 isolated audit).
+  - Also carry explicit `S1.4b` framing disclosures: `ex_p16` primary vs `ex_p16_ex_p20` diagnostic, `P13`/`P26`/`P27` boundary caveats, `S37` downloadable-but-unparsed layout vs `S29`/`S28` HTTP 403/404, and `B03` portal WAF/SPA/PDF limits.
+- **Static & Hygiene Gates:** `pytest -q --tb=short` -> `53 passed` (`100%`, 0 skipped); `ruff check scripts/ tests/` -> `PASS`; `mypy --strict scripts/ tests/` -> `PASS` (`17` source files); `python3 scripts/verify_colab_proof.py` -> `PASS`; `verify-hygiene.sh --base origin/main --json .` -> `PASS` (`6/6`, `AUDIT_TIER: TIER_2_REQUIRED`).
+- **Final Verdict:** **`PASS`** (Ready for operator 1-Click Push/Squash-Merge approval on PR #8 to `main`, committing this review log + `docs/ROADMAP.md` `PASS` update, and moving on to `S1.4b`).

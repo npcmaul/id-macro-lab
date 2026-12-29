@@ -5,7 +5,7 @@ Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after `inte
 ## Active Milestone: `Wave 1 - Self-Contained CRISP-DM Research Engine & Full Q2ABC Extensions`
 
 - **Real-World Reference:** OWID deterministic ETL + Chicago Fed NFCI + `specr`/Boba specification-curve analysis
-- **Walking Skeleton Status:** `PASS` (`S1.1`, `S1.1g`, `S1.2a`, `S1.2b`, `S1.3a`, `S1.3b` verified -> `S1.4a` building)
+- **Walking Skeleton Status:** `PASS` (`S1.1`, `S1.1g`, `S1.2a`, `S1.2b`, `S1.3a`, `S1.3b`, `S1.4a` verified -> `S1.4b` queued)
 - **Slice Cap & Concurrency:** `<= 400` net logic LoC per slice; sequential `1` L2 bot (`@ds`) per turn; all compute on Google Colab CPU (`colab stop --all`, `0` leaked sessions); `kode-inti/arsip/` and 2026 data strictly sealed (`B09`).
 
 | ID | Wave | Branch | Slice | Depends On | Est. Scope | Status |
@@ -16,7 +16,7 @@ Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after `inte
 | `S1.2b` | `W1` | `@ds` | Global/Scopus-Standard Colab Notebook (`notebooks/id_macrofinancial_regimes.ipynb`): Chapters 0-9 per `research/notebook_contract_s12b.md` (question, decision point, method, evidence, reading, limit in every analytical subchapter; `F1-F9`, `T1-T5`; Amendment `A2` same-release framing; `RQ4` open) | `S1.2a` | `<= 350` LoC | `PASS` |
 | `S1.3a` | `W1` | `@ds` | `Q2B` Compute Engine per `research/pre_reg_s13_b06_a29.md` (Amendment `A3`): `B06` 3 free benchmarks (`fx_rv` pass, `bond_spread`/`crisis_dummy` `BLOCKED` -> permanent `Macro Conditions Index`) + `A29` causal variants (`exante_ar1`, `no_infl_4ind`, `weo_forecast` `BLOCKED`; Rule 1 `unresolved`, Rule 2 `9Q survives`, `K3a` break in `no_infl_4ind` flipped/no-credit) | `S1.2b` | `<= 380` LoC | `PASS` |
 | `S1.3b` | `W1` | `@ds` | `Q2B` Notebook Append per `research/notebook_contract_s13b.md`: append `B06` + `A29` (6-part analytical subchapters `7.4-7.5`, figures `F10-F11`, tables `T6-T7`, Amendment `A3` + Tier 2 counterfactual disclosures) to `notebooks/id_macrofinancial_regimes.ipynb` | `S1.3a` | `<= 350` LoC | `PASS` |
-| `S1.4a` | `W1` | `@ds` | `Q2C` Compute & Legal Ledger per `research/pre_reg_s14_b01_b03.md`: `B01` external policy validation (`S35` IMF SRD + `S38`/`S37`/`S29`/`S28`, ex-`P16` leak, `>= 10` & `>= 80%`) + `B03` 12 pre-2026 official legal texts (`P33`/`P34` quarantined) | `S1.3b` | `<= 380` LoC | `BUILDING` |
+| `S1.4a` | `W1` | `@ds` | `Q2C` Compute & Legal Ledger per `research/pre_reg_s14_b01_b03.md`: `B01` external policy validation (`S35` IMF SRD + `S38`/`S37`/`S29`/`S28`, ex-`P16` leak, `>= 10` & `>= 80%`) + `B03` 12 pre-2026 official legal texts (`P33`/`P34` quarantined) | `S1.3b` | `<= 380` LoC | `PASS` |
 | `S1.4b` | `W1` | `@ds` | `Q2C` Notebook Append per `research/notebook_contract_s14b.md`: append `B01` + `B03` (6-part subchapters, figures, dynamic tables, Amendment `A4` disclosures) to `notebooks/id_macrofinancial_regimes.ipynb` | `S1.4a` | `<= 350` LoC | `TODO` |
 | `S1.5` | `W1` | `@orchestrator` | Close `A13` (5 priority studies full-text check) + fresh-context Tier 3 cross-vendor audit + Final Research Conclusion Lock | `S1.4b` | Audit | `TODO` |
 | `S2.1` | `W2` | `@swe` | Re-grill `Q3` deployment surface + lock `DESIGN.md` + ship max-potential production observatory from final `S1.5` conclusions | `S1.5` | `<= 350` LoC | `DEFERRED` |
