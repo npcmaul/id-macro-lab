@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "runner": "colab-cli",
+  "command": "colab run scripts/fetch_s13_inputs.py --fetch-quarantine",
+  "runtime": "colab-cpu",
+  "script_path": "scripts/fetch_s13_inputs.py",
+  "script_sha256": "4fb8664c1ba97541ef07ed1261367dc0f541fe75367eff5fa814155867bab53c",
+  "timestamp_utc": "20261229T091510Z",
+  "exit_code": 0,
+  "active_assignments_after": 0,
+  "log_tail": "2021Q4,1.745234,imf_cpi,,,\n2022Q1,2.265449,imf_cpi,,,\n2022Q2,3.721607,imf_cpi,,,\n2022Q3,5.063010,imf_cpi,,,\n2022Q4,5.396729,imf_cpi,,,\n2023Q1,5.106263,imf_cpi,,,\n2023Q2,3.872844,imf_cpi,,,\n2023Q3,2.832431,imf_cpi,,,\n2023Q4,2.644638,imf_cpi,,,\n2024Q1,2.538157,imf_cpi,,,\n2024Q2,2.608850,imf_cpi,,,\n2024Q3,1.921993,imf_cpi,,,\n2024Q4,1.568991,imf_cpi,,,\n2025Q1,0.563258,imf_cpi,,,\n2025Q2,1.789257,imf_cpi,,,\n2025Q3,2.413423,imf_cpi,,,\n2025Q4,2.793236,imf_cpi,,,\n===END_FILE:data/raw/s13_inflation_forecasts_1991_2025.csv===\n[colab] Stopping session 'run-e54165'...\n[colab] Session terminated."
+}

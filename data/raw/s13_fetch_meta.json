@@ -1,0 +1,124 @@
+{
+  "cpi_source": "imf_cpi",
+  "cutoff_exclusive": "2026-01-01",
+  "fx_rv_source": "monthly_fallback_fred",
+  "lv_crisis_years": {},
+  "lv_raw_rows": [],
+  "lv_raw_rows_count": 0,
+  "lv_source_key": "",
+  "schema_version": 1,
+  "sources": {
+    "bis_xru_d": {
+      "coverage_start": "1967Q1",
+      "fetched": false,
+      "fx_rv_source": "monthly_fallback_fred",
+      "http_status": 503,
+      "key": "bis_xru_d",
+      "n_obs": 0,
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.ID.IDR.A?startPeriod=1990-01-01&endPeriod=2025-12-31&format=csv"
+    },
+    "cpi_selected": {
+      "coverage_start": "1981Q1",
+      "source": "imf_cpi"
+    },
+    "fred_cpi_m": {
+      "coverage_start": "1968Q1",
+      "fetched": true,
+      "http_status": 200,
+      "key": "fred_cpi_m",
+      "raw_bytes": 21203,
+      "raw_sha256": "d3edec2006fb6c08276be16ec7aa0a22f8022bb406821b512fff96fc71862811",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IDNCPIALLMINMEI"
+    },
+    "fred_fx_m": {
+      "fetched": true,
+      "http_status": 200,
+      "key": "fred_fx_m",
+      "raw_bytes": 20146,
+      "raw_sha256": "7113c58ac40a4760472964dcdff2e246a73adf437cd48c563e98eb2ba6988305",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CCUSMA02IDM618N"
+    },
+    "fred_idn_10y": {
+      "coverage_start": "",
+      "fetched": false,
+      "http_status": 404,
+      "key": "fred_idn_10y",
+      "n_quarters": 0,
+      "status_flag": "BLOCKED",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01IDM156N"
+    },
+    "fred_us_10y": {
+      "coverage_start": "1953Q2",
+      "fetched": true,
+      "http_status": 200,
+      "key": "fred_us_10y",
+      "raw_bytes": 14238,
+      "raw_sha256": "8c689104d326b3d239b5cfd4af2c6e6843aee6f8cb50d9476447a0adeaf8157a",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GS10"
+    },
+    "imf_cpi_m": {
+      "coverage_start": "1980Q1",
+      "fetched": true,
+      "http_status": 200,
+      "key": "imf_cpi_m",
+      "raw_bytes": 57142,
+      "raw_sha256": "52c481cf82dffa93c67f11dd65b6eaa24d0fd7d6ade37dff664162b4f77986b9",
+      "url": "https://api.imf.org/external/sdmx/2.1/data/CPI/IDN.CPI._T.IX.M?startPeriod=1980-01&endPeriod=2025-12"
+    },
+    "imf_ifs_fx_m": {
+      "fetched": false,
+      "http_status": 404,
+      "key": "imf_ifs_fx_m",
+      "url": "https://api.imf.org/external/sdmx/2.1/data/IFS/M.ID.ENDE_XDC_USD_RATE?startPeriod=1990-01&endPeriod=2025-12"
+    },
+    "lv_2020_github": {
+      "fetched": false,
+      "http_status": 404,
+      "key": "lv_2020_github",
+      "url": "https://raw.githubusercontent.com/chickymonkeys/LaevenValenciaBankingCrises/master/LV2020_banking_crises.csv"
+    },
+    "lv_2020_imf": {
+      "fetched": false,
+      "http_status": 404,
+      "key": "lv_2020_imf",
+      "url": "https://raw.githubusercontent.com/Global-Macro-Database/Global-Macro-Database/main/data/processed/GMD.csv"
+    }
+  },
+  "user_agent": "macro-data-fetch/1.0",
+  "weo_quarters_covered": 0,
+  "weo_vintages": [
+    {
+      "fetched": false,
+      "http_status": 404,
+      "idn_pcpipch_fcst": null,
+      "key": "weo_2007_apr",
+      "target_year": 2008,
+      "url": "https://www.imf.org/-/media/Files/Publications/WEO/WEO-Database/2007/April/WEOApr2007all.ashx"
+    },
+    {
+      "fetched": false,
+      "http_status": 404,
+      "idn_pcpipch_fcst": null,
+      "key": "weo_2007_oct",
+      "target_year": 2008,
+      "url": "https://www.imf.org/-/media/Files/Publications/WEO/WEO-Database/2007/October/WEOOct2007all.ashx"
+    },
+    {
+      "fetched": false,
+      "http_status": 404,
+      "idn_pcpipch_fcst": null,
+      "key": "weo_2008_apr",
+      "target_year": 2009,
+      "url": "https://www.imf.org/-/media/Files/Publications/WEO/WEO-Database/2008/April/WEOApr2008all.ashx"
+    },
+    {
+      "fetched": false,
+      "http_status": 404,
+      "idn_pcpipch_fcst": null,
+      "key": "weo_2008_oct",
+      "target_year": 2009,
+      "url": "https://www.imf.org/-/media/Files/Publications/WEO/WEO-Database/2008/October/WEOOct2008all.ashx"
+    }
+  ],
+  "weo_vintages_with_data": 0
+}

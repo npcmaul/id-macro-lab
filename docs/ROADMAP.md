@@ -5,7 +5,7 @@ Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after `inte
 ## Active Milestone: `Wave 1 - Self-Contained CRISP-DM Research Engine & Full Q2ABC Extensions`
 
 - **Real-World Reference:** OWID deterministic ETL + Chicago Fed NFCI + `specr`/Boba specification-curve analysis
-- **Walking Skeleton Status:** `PASS` (`S1.1`, `S1.1g`, `S1.2a`, `S1.2b` verified -> `S1.3` queued)
+- **Walking Skeleton Status:** `PASS` (`S1.1`, `S1.1g`, `S1.2a`, `S1.2b` verified -> `S1.3a` building)
 - **Slice Cap & Concurrency:** `<= 400` net logic LoC per slice; sequential `1` L2 bot (`@ds`) per turn; all compute on Google Colab CPU (`colab stop --all`, `0` leaked sessions); `kode-inti/arsip/` and 2026 data strictly sealed (`B09`).
 
 | ID | Wave | Branch | Slice | Depends On | Est. Scope | Status |
@@ -14,7 +14,7 @@ Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after `inte
 | `S1.1g` | `W1` | `@ds` | Project Glossary (`docs/GLOSSARY.md`: 4 bounded contexts, bilingual crosswalk, ID disambiguator, negative definitions) + drift-guard `tests/test_glossary_sync.py` | `S1.1` | `<= 150` LoC | `PASS` |
 | `S1.2a` | `W1` | `@ds` | `Q2A` Compute Engine: Pre-registered `B11` (4-factor global vs. domestic variance share: OLS/HAC, Shapley/LMG, rolling 40Q, block-bootstrap 90% CI) + `B08` (Colab vintage `v1` `<= 2025Q4` SHA-256 diff & `K05`/`K07`/9-version invariance); Amendment `A1` (real China GDP, chance benchmark, 2 sensitivity specs); Amendment `A2`: `v1` is the same release as the frozen data, so `RQ4`/`B08` stays open | `S1.1g` | `<= 380` LoC | `PASS` |
 | `S1.2b` | `W1` | `@ds` | Global/Scopus-Standard Colab Notebook (`notebooks/id_macrofinancial_regimes.ipynb`): Chapters 0-9 per `research/notebook_contract_s12b.md` (question, decision point, method, evidence, reading, limit in every analytical subchapter; `F1-F9`, `T1-T5`; Amendment `A2` same-release framing; `RQ4` open) | `S1.2a` | `<= 350` LoC | `PASS` |
-| `S1.3` | `W1` | `@ds` | `Q2B`: Pre-registered `B06` (external stress benchmarks) + ex-ante inflation-expectations real-rate check (`A29` mitigation) | `S1.2b` | `<= 380` LoC | `TODO` |
+| `S1.3` | `W1` | `@ds` | `Q2B` per `research/pre_reg_s13_b06_a29.md` (locked 2026-12-29): `S1.3a` `B06` 3 free benchmarks (`fx_rv`, `bond_spread`, `crisis_dummy`; `r >= 0.30` full + ex-AFC, `>= 2` independent passes) + `A29` 3 causal variants (`exante_ar1`, `no_infl_4ind`, `weo_forecast`); `S1.3b` notebook append | `S1.2b` | `<= 380` LoC | `BUILDING` |
 | `S1.4` | `W1` | `@ds` | `Q2C`: Pre-registered `B01` (policy stance vs. IMF SRD `S35` & `S28/S29/S38`) + `B03` (13 primary legal texts verification) | `S1.3` | `<= 350` LoC | `TODO` |
 | `S1.5` | `W1` | `@orchestrator` | Close `A13` (5 priority studies full-text check) + fresh-context Tier 3 cross-vendor audit + Final Research Conclusion Lock | `S1.4` | Audit | `TODO` |
 | `S2.1` | `W2` | `@swe` | Re-grill `Q3` deployment surface + lock `DESIGN.md` + ship max-potential production observatory from final `S1.5` conclusions | `S1.5` | `<= 350` LoC | `DEFERRED` |

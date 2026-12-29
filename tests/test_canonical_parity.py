@@ -83,9 +83,15 @@ def test_manifest_lineage_and_archive_parity() -> None:
     manifest = json.loads((REPO_ROOT / "data" / "MANIFEST.json").read_text(encoding="utf-8"))
     assert manifest["schema_version"] == 1
     artifacts: list[dict[str, Any]] = manifest["artifacts"]
-    assert len(artifacts) == 8
+    assert len(artifacts) == 12
     archive_artifacts, fetched_artifacts = artifacts[:7], artifacts[7:]
-    assert len(fetched_artifacts) == 1
+    assert len(fetched_artifacts) == 5
+    for s13_entry in fetched_artifacts[1:]:
+        s13_fp = REPO_ROOT / str(s13_entry["path"])
+        assert s13_fp.is_file(), f"Missing fetched S1.3a artifact: {s13_entry['path']}"
+        assert _sha256(s13_fp) == str(s13_entry["sha256"])
+        assert len(s13_fp.read_bytes()) == int(s13_entry["bytes"])
+        assert s13_entry["contains_2026_metadata"] is False
 
     for entry in archive_artifacts:
         rel_path = str(entry["path"])

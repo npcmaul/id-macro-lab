@@ -89,6 +89,50 @@
       "used_in_s11_numeric_core": false,
       "numeric_series_ends_le_2025": true,
       "contains_2026_metadata": false
+    },
+    {
+      "path": "data/raw/s13_benchmarks_1991_2025.csv",
+      "sha256": "ead99b91ebe8e4cbf25a7e07438261ae177476e4afd9c4b363dbb921c17d95c6",
+      "bytes": 7640,
+      "rows": 140,
+      "period_coverage": "1991Q1-2025Q4",
+      "source_label": "Colab CPU fetch (2026-12-29, receipt 20261229T091510Z-fetch_s13_inputs_.json): fx_rv via FRED CCUSMA02IDM618N HTTP 200 monthly fallback (BIS WS_XRU_D HTTP 503, IMF IFS HTTP 404); us_10y via FRED GS10 HTTP 200; idn_10y BLOCKED (FRED IRLTLT01IDM156N HTTP 404); crisis_dummy BLOCKED (candidate CSV URLs HTTP 404); zero-2026 quarantine before emit",
+      "used_in_s11_numeric_core": false,
+      "numeric_series_ends_le_2025": true,
+      "contains_2026_metadata": false
+    },
+    {
+      "path": "data/raw/s13_inflation_forecasts_1991_2025.csv",
+      "sha256": "d4c35f9f6e434d76952a67f9f2ec956508d1d405bbfd5da3069b1a5809daa3cf",
+      "bytes": 3871,
+      "rows": 140,
+      "period_coverage": "1991Q1-2025Q4",
+      "source_label": "Colab CPU fetch (2026-12-29, receipt 20261229T091510Z-fetch_s13_inputs_.json): IMF CPI SDMX HTTP 200 YoY (140/140); IMF WEO historical .ashx vintages HTTP 404 (0/140 covered, BLOCKED per Amendment A3); zero-2026 quarantine before emit",
+      "used_in_s11_numeric_core": false,
+      "numeric_series_ends_le_2025": true,
+      "contains_2026_metadata": false
+    },
+    {
+      "path": "data/raw/s13_cpi_history_1980_2025.csv",
+      "sha256": "6d7c58fbdb1f83975f0e6db0316c4787e5f04b7f0e66e8b69e3f0c5dc612e6f8",
+      "bytes": 6613,
+      "rows": 184,
+      "period_coverage": "1980Q1-2025Q4 (YoY 1981Q1-2025Q4)",
+      "source_label": "Colab CPU fetch (2026-12-29, receipt 20261229T091510Z-fetch_s13_inputs_.json): IMF CPI SDMX API HTTP 200 (1980Q1-2025Q4 burn-in for recursive AR(1)); zero-2026 quarantine before emit",
+      "used_in_s11_numeric_core": false,
+      "numeric_series_ends_le_2025": true,
+      "contains_2026_metadata": false
+    },
+    {
+      "path": "data/raw/s13_fetch_meta.json",
+      "sha256": "52fe43c74efa28dd3d81f8ed4d1aa81dfea6b57056dc622dcb0a9b41d9dfbccf",
+      "bytes": 4129,
+      "rows": 1,
+      "period_coverage": "1980Q1-2025Q4 fetch provenance",
+      "source_label": "Colab CPU fetch provenance metadata (URLs, HTTP statuses, raw SHA-256 hashes, zero-2026 cutoff)",
+      "used_in_s11_numeric_core": false,
+      "numeric_series_ends_le_2025": true,
+      "contains_2026_metadata": false
     }
   ]
 }
