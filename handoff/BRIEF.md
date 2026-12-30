@@ -18,18 +18,18 @@
 
 ## 3. Branch Allocation & Execution Mode
 
-- **Active Layer 2 Branches:** `[x] @ds (Phase 1: S1.1 Data & Causal Features -> S1.2 Walk-Forward Backtest)` | `[ ] @swe (Phase 2: DEFERRED until S1.3 PASS)` | `[ ] @harness (none)`
-- **Current Stage:** `Phase 1 COMPLETE (S1.1-S1.3 PASS) - Awaiting User Go/No-Go Decision for Phase 2 Honest 20-Day Risk Monitor Wedge`
+- **Active Layer 2 Branches:** `[x] @ds (S2.0 Live 2026+ Risk Snapshot JSON on Colab CPU)` | `[ ] @swe (S2.1 Queued Next after S2.0 PASS)` | `[ ] @harness (none)`
+- **Current Stage:** `Phase 2 / S2.0 - Live 2026+ Risk Snapshot Builder (Option 1 Approved; Phase 1 Merged @ 59aec01; DESIGN.md Locked)`
 
 ## 4. Health Scorecard
 
-- **Gate A (Scope/Demand):** `GREEN` (`Q1: A` FX/IHSG Tail-Risk + BI `EMP`, `Q2: A` clean sibling repo + `Q2B-first` `<= 2025` proof, `Q3: A` beat-baseline kill gate locked)
-- **Gate B (Data/Governance):** `GREEN` (`S1.1` & `S1.2` Round 2 `PASS` @ `2c46f42`; `0` lookahead leakage, `0` post-2025 rows, bit-identical Colab CPU receipts, `id-macrofinancial-regimes` untouched)
-- **Gate C (QA/Evals):** `GREEN` (`21/21` pytest, `ruff`, `mypy --strict`, hygiene `6/6`, isolated Tier 2 `PASS`; `S1.3` locked: `2 PROVISIONAL_PASS`, `6 DEMOTE_TO_MONITOR`, `5+1 KILL`; `0` DM `p<0.05` macro beats)
+- **Gate A (Scope/Demand):** `GREEN` (`Option 1` approved: Honest 20-Day Rupiah & IHSG Risk Monitor + optional experimental overlays + historical BI `EMP` context; `5` killed targets excluded)
+- **Gate B (Data/Governance):** `GREEN` (Phase 1 `<= 2025-12-31` zone sealed on `main` @ `59aec01`; Phase 2 live `2026+` isolated under `data/live/`; `id-macrofinancial-regimes` untouched)
+- **Gate C (QA/Evals):** `GREEN` (Phase 1 `21/21` pytest + isolated Tier 2 `PASS`; `DESIGN.md` locked; `S2.0` live snapshot dispatched to `@ds`)
 
-## 5. Acceptance Checklist (Phase 1)
+## 5. Acceptance Checklist (Phase 1 & Phase 2)
 
-- [x] Validate-first critique, live endpoint probe (`HTTP 200` on FRED + Yahoo), and user approval (`Q1: A, Q2: A + Q2B-first, Q3: A`)
-- [x] `S1.1`: Deterministic `<= 2025-12-31` market + macro ingestion and causal feature matrix (`2x` bit-identical Colab CPU receipts, no-lookahead guard, Tier 2 `PASS`)
-- [x] `S1.2`: Strictly expanding walk-forward backtest (`Pinball Loss`, `Brier Score`, calibration vs. baselines) under Amendments A1-A2 (`2x` bit-identical Colab CPU receipts, Tier 2 `PASS`)
-- [x] `S1.3`: Isolated Tier 2 audit + Target Survival Lock (`research/forecast_verdict_lock.md`) completed; Phase 2 `@swe` & live `2026+` feed remain gated on user Go/No-Go
+- [x] Phase 1 (`S1.1`-`S1.3`): `<= 2025-12-31` causal data, embargoed walk-forward backtest, isolated Tier 2 `PASS`, Target Survival Lock, merged to local `main` (`59aec01`)
+- [x] Phase 2 Contract Lock: `DESIGN.md` (`<= 120` lines) + updated `docs/ROADMAP.md` (`Option 1` zero-jargon product law)
+- [ ] `S2.0`: Live `2026+` risk snapshot (`scripts/build_live_risk_snapshot.py` on Colab CPU -> `data/live/risk_snapshot.json`) + schema/determinism tests
+- [ ] `S2.1`-`S2.2`: Plain-English **Rupiah & IHSG Risk Pulse** web app (`web/`) + `browser-verify-cli` break-tests + Vercel Hobby (`$0`) deploy

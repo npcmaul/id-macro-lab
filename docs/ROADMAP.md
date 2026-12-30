@@ -2,25 +2,24 @@
 
 Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after user confirmation (`Q1: A` Rupiah & IHSG Tail-Risk + BI `EMP`, `Q2: A` sibling repo with `Q2B-first` `<= 2025-12-31` walk-forward proof, `Q3: A` beat-baseline kill gate before UI).
 
-## Active Milestone: `Phase 1 - Strictly Causal Walk-Forward Proof (<= 2025-12-31)`
+## Active Milestone: `Phase 2 - Live 2026+ Snapshot & Honest Plain-English Risk Monitor (Vercel Hobby $0)`
 
-- **Real-World Reference:** IMF Growth-at-Risk quantile framework + Bank Indonesia `EMP` / `FSSI` + HAR-RV / EWMA volatility forecasting
-- **Walking Skeleton Status:** `Phase 1 COMPLETE (S1.1-S1.3 PASS @ 2c46f42); Target Lock written (2 PROVISIONAL_PASS, 6 MONITOR, 5+1 KILL); Phase 2 awaiting user Go/No-Go`
-- **Slice Cap & Concurrency:** `<= 400` net logic LoC per slice; sequential `1` L2 bot per turn; all compute on Google Colab CPU (`active_assignments_after: 0`); strict `<= 2025-12-31` cutoff in Phase 1.
+- **Real-World Reference:** Editorial financial risk monitor grounded in Phase 1 verified `FHS-EWMA` / `HAR-RV` 20-day tail bands + `DESIGN.md`
+- **Walking Skeleton Status:** `Phase 1 MERGED to main (59aec01); DESIGN.md locked; S2.0 Live Snapshot BUILDING (@ds on Colab CPU)`
+- **Slice Cap & Concurrency:** `<= 400` net logic LoC per slice; sequential `1` L2 bot per turn; all compute on Google Colab CPU (`active_assignments_after: 0`); Phase 1 `<= 2025-12-31` files remain 100% sealed.
 
 | ID | Phase | Branch | Slice | Depends On | Est. Scope | Status |
 |---|---|---|---|---|---|---|
-| `S1.1` | `P1` | `@ds` | Pre-registered `<= 2025-12-31` data fetcher (`scripts/fetch_market_macro.py`: ECB `EXR/D.IDR+USD.EUR.SP00.A` per Amendment A1, Yahoo `^JKSE`, `EIDO` + FRED `DGS10`, `VIXCLS`, `INDIRLTLT01STM`, `TRESEGIDM052N`, `IDNCPIALLMINMEI`) + strictly causal daily/monthly feature matrix (`scripts/build_causal_features.py`) + `MANIFEST.json` + `+9e6`/`-9e6` no-lookahead & `2x` Colab CPU determinism tests | `-` | `<= 380` LoC | `PASS` |
-| `S1.2` | `P1` | `@ds` | Strictly expanding walk-forward backtest (`scripts/run_walkforward_eval.py`) for 3 targets under Amendments A1-A2: (1) 20d/60d Rupiah `FX-at-Risk`, (2) 20d/60d `IHSG` Drawdown-at-Risk, (3) Monthly BI `EMP` Stress; benchmarked against `B1` constant, `B2` EWMA/own-vol, `B3` HAR-RV via Pinball Loss, Brier Score, AUROC, and calibration; emits `PASS / DEMOTE / KILL` table | `S1.1` | `<= 380` LoC | `PASS` |
-| `S1.3` | `P1` | `@orchestrator` | Independent Tier 2 isolated audit of `S1.1`-`S1.2`, target survival lock (`research/forecast_verdict_lock.md`), and go/no-go decision on live `2026+` feed unlock + Phase 2 plain-English PRD | `S1.2` | Audit | `PASS` |
-| `S2.1` | `P2` | `@swe` | Zero-jargon prototype sign-off + `DESIGN.md` lock + thin live screen on Vercel Hobby (`$0`) serving ONLY verified passing forecast targets and honest descriptive monitors | `S1.3` | `<= 350` LoC | `DEFERRED` |
-| `S2.2` | `P2` | `@swe` | Remaining plain-English product screens, automated live `2026+` refresh pipeline (if unlocked at `S1.3`), browser break-tests, and production deploy | `S2.1` | `<= 350` LoC | `DEFERRED` |
+| `S1.1` | `P1` | `@ds` | Pre-registered `<= 2025-12-31` data fetcher (`scripts/fetch_market_macro.py`) + causal daily/monthly feature matrix (`scripts/build_causal_features.py`) + twin Colab CPU proofs | `-` | `<= 380` LoC | `PASS` |
+| `S1.2` | `P1` | `@ds` | Strictly expanding embargoed walk-forward backtest (`scripts/run_walkforward_eval.py`) under Amendments A1-A2 + twin Colab CPU proofs | `S1.1` | `<= 380` LoC | `PASS` |
+| `S1.3` | `P1` | `@orchestrator` | Isolated Tier 2 re-audit + Target Survival Lock (`research/forecast_verdict_lock.md`) + Phase 1 merge to local `main` (`59aec01`) | `S1.2` | Audit | `PASS` |
+| `S2.0` | `P2` | `@ds` | Isolated live `2026+` snapshot builder (`scripts/build_live_risk_snapshot.py` on Colab CPU -> `data/live/risk_snapshot.json`) computing current 20-day `EWMA`/`HAR-RV` bands, 20d event gauges, `2` optional experimental overlays, lagged BI `EMP` context, and verified `2005-2025` proof ledger (zero edits to Phase 1 `<= 2025` files) | `S1.3` | `<= 380` LoC | `BUILDING` |
+| `S2.1` | `P2` | `@swe` | Zero-jargon plain-English **Rupiah & IHSG Risk Pulse** web app in `web/` (Vite + React + TS + Tailwind per `DESIGN.md`, consuming `data/live/risk_snapshot.json`) with `impeccable-product` -> `motion-craft` -> `browser-verify-cli` break-tests (`375px`/`1440px`, offline/error/Undo) | `S2.0` | `<= 380` LoC | `TODO` |
+| `S2.2` | `P2` | `@swe` | Final UI polish, automated snapshot sync check, and Vercel Hobby (`$0`) deployment + live smoke verification | `S2.1` | `<= 300` LoC | `DEFERRED` |
 
 ## Operator Decisions & Guardrails
 
-- **Q1 (A):** Primary targets = Rupiah `FX-at-Risk` (`20d`/`60d`), `IHSG` Drawdown-at-Risk (`20d`/`60d`), and Monthly BI `EMP` Stress.
-- **Q2 (A + Q2B-First):** Clean sibling repo (`id-macro-risk-forecast`) keeping `id-macrofinancial-regimes` (`B09` sealed) 100% untouched; Phase 1 enforces strict `<= 2025-12-31` cutoff to prove out-of-sample skill before live `2026+` feeds.
-- **Q3 (A):** Anti-delusion kill gate - NO forecasting UI until `@ds` proves beat-the-baseline skill out-of-sample on Google Colab CPU.
+- **Q1-Q3 + Option 1 Approved (`2026-12-30`):** Phase 1 merged to local `main` (`59aec01`); live `2026+` feeds unlocked strictly under `data/live/` (Phase 1 `<= 2025-12-31` zone sealed); UI serves proven 20-day `EWMA`/`HAR-RV` risk bands + optional experimental overlays (`fx_q95_20d`, `ihsg_q10_60d`) + lagged historical BI `EMP` context, permanently excluding all `5` killed targets.
 
 ## Status Legend
 
