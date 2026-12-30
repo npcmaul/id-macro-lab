@@ -1,0 +1,166 @@
+{
+  "cutoff_inclusive": "2025-12-31",
+  "daily_non_null": {
+    "eido_close": 4030,
+    "eido_dd_60d": 3969,
+    "eido_ret_20d": 4009,
+    "eido_rv_20d": 4009,
+    "fx_dd_252d": 6696,
+    "fx_dd_60d": 6696,
+    "fx_ret_20d": 6696,
+    "fx_ret_5d": 6696,
+    "fx_ret_60d": 6696,
+    "fx_rv_20d": 6696,
+    "fx_rv_5d": 6696,
+    "fx_rv_60d": 6696,
+    "id10y_m_lag1": 3602,
+    "id_cpi_yoy_lag2": 6590,
+    "id_reserves_yoy_lag2": 6696,
+    "id_us_spread_10y": 3602,
+    "ihsg_close": 6696,
+    "ihsg_dd_252d": 6696,
+    "ihsg_dd_60d": 6696,
+    "ihsg_ret_20d": 6696,
+    "ihsg_ret_5d": 6696,
+    "ihsg_ret_60d": 6696,
+    "ihsg_rv_20d": 6696,
+    "ihsg_rv_5d": 6696,
+    "ihsg_rv_60d": 6696,
+    "us10y_chg_20d_bps": 6696,
+    "us10y_chg_60d_bps": 6696,
+    "us10y_level": 6696,
+    "usdidr_close": 6696,
+    "vix_chg_20d": 6696,
+    "vix_chg_5d": 6696,
+    "vix_level": 6696,
+    "vix_pct_60d": 6696,
+    "y_fx_20d": 6634,
+    "y_fx_20d_gt3": 6634,
+    "y_fx_60d": 6594,
+    "y_fx_60d_gt5": 6594,
+    "y_ihsg_dd_20d": 6290,
+    "y_ihsg_dd_20d_lt_m5": 6290,
+    "y_ihsg_dd_60d": 6250,
+    "y_ihsg_dd_60d_lt_m10": 6250
+  },
+  "daily_rows": 6696,
+  "daily_span": [
+    "2000-01-03",
+    "2025-12-31"
+  ],
+  "input_hashes": {
+    "data/MANIFEST.json": "f608e71e96c753dc3406282ee6ac8d53825b5b79b2ce98a3e298ac37579b830e",
+    "data/raw/eido_d.csv": "51e0c5a4469d420fac09c68c4301c7ef302e1912cf0225a58324803ab69435e2",
+    "data/raw/id10y_m.csv": "570586e056567b69dfa10c499e3d3faff4fd552aad7ed634c83d8ff788784e02",
+    "data/raw/id_cpi_m.csv": "ad06c838c064751eb92cbb28cdc6507403cbe2fd85636b8a849b8019cc41dccc",
+    "data/raw/id_reserves_m.csv": "055edf4c12c6c3824369156cea96f780db64dba8ebaec8e4e9a7f0e99cb6cca3",
+    "data/raw/ihsg_d.csv": "7292f424d732d6c5a20b9b67193730877eabe6d54ae96c3ea707070726fcb485",
+    "data/raw/us10y_d.csv": "6ba5e32d7ba7b99ef34367f0f7df65c1cf0afb7452d914c8ca25eaa2ad3f333c",
+    "data/raw/usdidr_d.csv": "52ad812731758cc84201f198ae5c03f7a9eae5d19aedc74047b41775f39952f8",
+    "data/raw/vix_d.csv": "0f1deb57da66b08f6ce7089ff3d9ab18fda516dbe93c7b9577e4044bb5731ab3"
+  },
+  "monthly_non_null": {
+    "d_id10y_m": 168,
+    "d_reserves_lag1": 312,
+    "d_reserves_m": 312,
+    "d_usdidr_lag1": 312,
+    "d_usdidr_m": 312,
+    "emp_lag1": 310,
+    "emp_lag2": 309,
+    "emp_m": 311,
+    "emp_q85_m": 288,
+    "emp_with_rate_m": 156,
+    "id10y_m": 169,
+    "id_cpi_yoy_lag1": 305,
+    "id_cpi_yoy_m": 304,
+    "id_reserves_m": 312,
+    "id_us_spread_m_end": 169,
+    "us10y_m_end": 312,
+    "usdidr_m": 312,
+    "vix_m_avg": 312,
+    "y_emp_next_gt_q85": 287,
+    "z_d_id10y_m": 156,
+    "z_d_reserves_m": 312,
+    "z_d_usdidr_m": 311
+  },
+  "monthly_rows": 312,
+  "monthly_span": [
+    "2000-01-01",
+    "2025-12-01"
+  ],
+  "output_hashes": {
+    "data/processed/daily_causal_features_2000_2025.csv": "d3631621bc7dd03241174e60118517f064a4f06061c544845894657c2a4530a9",
+    "data/processed/monthly_emp_features_2000_2025.csv": "57cce8920cb62516c07d8d67f231b2fe22207a8ce6f054e853664eff7d25a796"
+  },
+  "raw_spans": {
+    "eido_d": {
+      "max_date": "2025-12-31",
+      "min_date": "2010-05-07",
+      "rows": 3938
+    },
+    "id10y_m": {
+      "max_date": "2025-12-01",
+      "min_date": "2011-12-01",
+      "rows": 169
+    },
+    "id_cpi_m": {
+      "max_date": "2025-04-01",
+      "min_date": "1968-01-01",
+      "rows": 688
+    },
+    "id_reserves_m": {
+      "max_date": "2025-12-01",
+      "min_date": "1950-12-01",
+      "rows": 693
+    },
+    "ihsg_d": {
+      "max_date": "2025-12-30",
+      "min_date": "1990-04-06",
+      "rows": 8704
+    },
+    "us10y_d": {
+      "max_date": "2025-12-31",
+      "min_date": "1962-01-02",
+      "rows": 15984
+    },
+    "usdidr_d": {
+      "max_date": "2025-12-31",
+      "min_date": "1999-01-04",
+      "rows": 6913
+    },
+    "vix_d": {
+      "max_date": "2025-12-31",
+      "min_date": "1990-01-02",
+      "rows": 9092
+    }
+  },
+  "schema_version": 1,
+  "targets": {
+    "y_emp_next_gt_q85": {
+      "base_rate": 0.118467,
+      "events": 34,
+      "n_valid": 287
+    },
+    "y_fx_20d_gt3": {
+      "base_rate": 0.104311,
+      "events": 692,
+      "n_valid": 6634
+    },
+    "y_fx_60d_gt5": {
+      "base_rate": 0.118593,
+      "events": 782,
+      "n_valid": 6594
+    },
+    "y_ihsg_dd_20d_lt_m5": {
+      "base_rate": 0.222734,
+      "events": 1401,
+      "n_valid": 6290
+    },
+    "y_ihsg_dd_60d_lt_m10": {
+      "base_rate": 0.21104,
+      "events": 1319,
+      "n_valid": 6250
+    }
+  },
+  "zero_2026_rows": true
+}

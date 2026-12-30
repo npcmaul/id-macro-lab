@@ -1,8 +1,21 @@
-# id-macrofinancial-regimes
+# id-macro-lab
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/npcmaul/id-macrofinancial-regimes/blob/main/notebooks/id_macrofinancial_regimes.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/npcmaul/id-macro-lab/blob/main/notebooks/id_macrofinancial_regimes.ipynb)
 
-Indonesia Political Economy & Macrofinancial Regime Evolution workspace, managed with `agent-stack` v3.1 (`@orchestrator`, `@ds`, and optional `@swe` for product deployment) and a hard **Google Colab compute offload** protocol.
+Indonesia Political Economy, Macrofinancial Regimes, Causal Risk Forecasting & Live Deployment monorepo, managed with `agent-stack` v3.1 (`@orchestrator`, `@ds`, `@swe`) and a hard **Google Colab compute offload** protocol.
+
+## E2E Sequential Architecture
+
+```mermaid
+flowchart LR
+  W1["Wave 1: Academic Regimes\n(root/, <= 2025-12-31,\nB09 sealed holdout)"]
+  W2["Wave 2: Causal Walk-Forward Proof\n(forecast/scripts + data/processed,\n<= 2025-12-31)"]
+  W2B["Wave 2b: Live Risk Pulse App\n(forecast/web + data/live,\n2026+ snapshot, Vercel Hobby $0)"]
+  W3["Wave 3: Future Macro Research\n(ASEAN FX peers, DXY, BI/FOMC)"]
+  W1 --> W2 --> W2B --> W3
+```
+
+> **Holdout Isolation Invariant:** Wave 1 academic research (`data/`, `notebooks/`, `research/`) contains **zero `2026` rows**; the `B09` sealed holdout remains closed until the full `2026Q4` GDP release. Live `2026+` market observations live strictly inside `forecast/data/live/risk_snapshot.json` for transparent monitoring and deployment (`forecast/web/`).
 
 > **Private repo note:** When opening the notebook directly in Google Colab via the badge above, enable **Include private repos** in Colab's GitHub authorization prompt. To keep a copy in Google Drive, use **File -> Save a copy in Drive** inside Colab.
 
@@ -38,8 +51,14 @@ Indonesia Political Economy & Macrofinancial Regime Evolution workspace, managed
 ├── notebooks/
 │   └── id_macrofinancial_regimes.ipynb        # Executed Scopus-grade Colab notebook (Ch. 0-9, F1-F13, T1-T9)
 ├── research/                                  # Pre-registrations, notebook contracts, A13 & S1.5 conclusion lock
-├── scripts/                                   # Reproducible Python scripts run via scripts/run_on_colab.sh
-├── tests/                                     # 54 parity, leakage, Colab proof, glossary, and notebook tests
+├── forecast/                                  # Wave 2: Causal walk-forward proof + live Risk Pulse app
+│   ├── data/                                  # Sealed <= 2025-12-31 backtest + isolated 2026+ live snapshot
+│   ├── scripts/                               # Colab CPU ingestion, backtest & snapshot builders
+│   ├── tests/                                 # 28 causal, parity & Colab proof tests
+│   └── web/                                   # Open-canvas v2 dashboard (Vite + React + TS + Tailwind)
+├── scripts/                                   # Wave 1 reproducible Python scripts run via scripts/run_on_colab.sh
+├── tests/                                     # Wave 1: 54 parity, leakage, Colab proof & notebook tests
+├── vercel.json                                # Root Vercel Hobby ($0) config -> forecast/web/dist
 └── pyproject.toml                             # python-ds config
 ```
 
@@ -58,8 +77,13 @@ Indonesia Political Economy & Macrofinancial Regime Evolution workspace, managed
 colab usage
 colab stop --all
 
-# Verify Colab receipts, tests, static checks, and repository hygiene
+# Wave 1 (Academic Regimes, <= 2025-12-31, B09 sealed)
 python3 scripts/verify_colab_proof.py && pytest -q --tb=short
 ruff check scripts/ tests/ && mypy --strict scripts/ tests/
+
+# Wave 2 (Causal Forecast + Risk Pulse Web Deployment)
+(cd forecast && python3 scripts/verify_colab_proof.py && pytest -q --tb=short && ruff check scripts/ tests/ && mypy --strict scripts/ tests/)
+(cd forecast/web && npm ci && npm run typecheck && npm run lint && npm test && npm run build)
+
 bash ~/Projects/github/npcmaul/agent-stack/scripts/verify-hygiene.sh --base origin/main .
 ```

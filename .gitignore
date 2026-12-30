@@ -32,3 +32,10 @@ data/raw/*.zip
 data/raw/*.xlsx
 data/raw/*.xls
 data/raw/*.pdf
+
+# Live forecasting & web deployment (forecast/)
+node_modules/
+dist/
+.vercel/
+forecast/web/public/data/risk_snapshot.json
+forecast/web/src/data/bundled_snapshot.json
