@@ -135,3 +135,26 @@
   1. Label `risk_tier` as "20-day pullback risk vs history" beside the `-14.36%` IHSG band so `"Calm"` is not misread at IHSG `5,151.5`.
   2. Handle `null` values in early `ihsg.series` `exp_macro_band` rows (`2005-04..2005-05`) and label it explicitly as "Experimental 60-day macro floor (1-in-10)".
   3. Type `ihsg.spot` vs `ihsg.series` `"close"` and `worst_case_level_rp` vs `worst_case_level_pts` cleanly; lead Proof tab with `S1.3` adjudication (`0` at `p < 0.05`); do not alert on discontinued `id_cpi_m` (`2025-04-01`); label base-rate windows explicitly (`2000-2026` live vs `2005-2025` OOS).
+
+---
+
+## Slice `S2.1` - Plain-English Web App Review & Isolated Tier 2 Audit (`feat/s21-risk-pulse-ui` @ `1f1a7f6`)
+
+- **Reviewers:** `@orchestrator` (Layer 1) + Isolated Tier 2 `research` Subagent (`3dc711ec-5fc8-4839-b10e-3fd61086f893`, fresh read-only context)
+- **Date:** `2026-12-30`
+- **Verdict:** **`PASS` (Zero Blocking Defects; Merged to Local `main` @ `1f1a7f6`; Ready for User Review & `S2.2` Polish / Vercel Hobby `$0` Deploy)**
+- **Independent Gate Verification:**
+  - `python3 scripts/verify_colab_proof.py`: `PASS` (`7` receipts)
+  - `pytest -q --tb=short`: `PASS` (`26/26`, zero Phase 1 / `S2.0` regressions)
+  - `verify-hygiene.sh --base main --json .`: `PASS` (`6/6`, zero suppressions, zero em/en dashes, zero `/home/` leaks)
+  - `web/` static, test & build gates: `npm run typecheck` (`PASS`), `npm run lint` (`PASS`, `0` errors/warnings), `npm test` (`PASS`, `6/6` Vitest suites), `npm run build` (`PASS`, `1.10s`), `web/dist/data/risk_snapshot.json` bit-identical SHA-256 (`530259e39068...`) to `data/live/risk_snapshot.json`, local `vite preview` HTTP `200` verified on `/` (`1,549 B`) and `/data/risk_snapshot.json` (`272,451 B`).
+  - Visual inspection of `/tmp/risk_pulse_s21.png` (`1440x900`) and `@swe` `playwright-cli` desktop/mobile (`375x812`) break-test report: warm alabaster Editorial Financial Instrument tokens verified verbatim against `DESIGN.md`, `0` console errors, `0` clickable divs, `0` SVG `NaN` paths, working experimental overlay toggle + amber banner, `localStorage` exposure calculator + Reset + Undo, and offline/fetch-error bundled snapshot fallback + Retry.
+  - `colab usage`: `Active assignments: 0`, `199.91 CU` remaining; sibling `id-macrofinancial-regimes` untouched (`f089ca8`).
+- **Contract & Caveat Verification (`6/6` `S2.0` UX Caveats + Zero-Jargon Law `PASS`):**
+  - Zero internal IDs or econometric jargon visible across all `3` default tabs; technical audit ledger gated strictly inside collapsed `"Methodology & Audit Details"` accordion.
+  - All `5` killed targets excluded from Risk Pulse forecasts and disclosed exclusively in `"What Failed Our Backtest"`; BI `EMP` enforces `is_forecast === false` with historical-only banner; IHSG `Calm` badge contextualized beside `1Y drawdown -43.6%` and `-14.36%` (`4,411.6` pts) floor; early-2005 IHSG nulls segmented cleanly; IHSG overlay labeled explicitly as 60-day macro floor; `id_cpi_m` triggers zero false stale alert.
+- **Non-Blocking Polish Items Queued for `S2.2` (Before Public Vercel Deploy):**
+  1. Clarify Proof tab monitor card (`5` 20-day monitors + `1` downgraded 60-day `fx_q90_60d` monitor labeled `"Downgraded 60-day monitor (not plotted)"`) so the `+7.3% to +12.2%` claim aligns strictly with the four 20-day tail bands.
+  2. Make dynamic takeaway/sign copy future-snapshot-safe (`buildFxTakeaway`, `buildIhsgTakeaway`, `diff_vs_baseline_pp < 0`, negative `dm_nw_t` formatting in `TrackRecordView.tsx:430`).
+  3. Add keyboard (`ArrowLeft`/`ArrowRight`) and touch inspection parity to `BiPressureView.tsx`, bump secondary mobile tap targets (`Refresh`, range pills, exposure presets, `Undo`) to `min-h-[44px]`, and match `ExposureStressCheck.tsx` live `onChange` upper clamps to `loadPreferences`.
+  4. Switch `vercel.json` `installCommand` to `cd web && npm ci` (keeping Project Root Directory at `.`) and lazy-import `bundled_snapshot.json` inside the `catch` fallback of `useRiskSnapshot.ts` to trim initial JS payload by `~87 kB` gzip.

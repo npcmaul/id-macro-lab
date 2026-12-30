@@ -18,18 +18,19 @@
 
 ## 3. Branch Allocation & Execution Mode
 
-- **Active Layer 2 Branches:** `[x] @swe (S2.1 Plain-English Rupiah & IHSG Risk Pulse Web App)` | `[ ] @ds (S2.0 PASS & Merged)` | `[ ] @harness (none)`
-- **Current Stage:** `Phase 2 / S2.1 - Zero-Jargon Plain-English Web App (web/, Vite + React + TS + Tailwind per DESIGN.md)`
+- **Active Layer 2 Branches:** `[ ] @swe (S2.1 PASS & Merged; S2.2 Polish & Deploy Queued)` | `[ ] @ds (S2.0 PASS & Merged)` | `[ ] @harness (none)`
+- **Current Stage:** `Phase 2 / S2.1 PASS & Merged to local main (1f1a7f6) - awaiting user approval for S2.2 polish + Vercel Hobby ($0) deploy`
 
 ## 4. Health Scorecard
 
 - **Gate A (Scope/Demand):** `GREEN` (`Option 1` approved: Honest 20-Day Rupiah & IHSG Risk Monitor + optional experimental overlays + historical BI `EMP` context; `5` killed targets excluded)
 - **Gate B (Data/Governance):** `GREEN` (`S2.0` live `2026-12-30` snapshot merged to `main`; Phase 1 `<= 2025-12-31` zone sealed; `id-macrofinancial-regimes` untouched)
-- **Gate C (QA/Evals):** `GREEN` (`26/26` pytest, `7/7` Colab receipts, isolated Tier 2 `PASS`; `S2.1` dispatched to `@swe`)
+- **Gate C (QA/Evals):** `GREEN` (`26/26` pytest, `7/7` Colab receipts, `6/6` Vitest, `playwright-cli` desktop/mobile break-tests, isolated Tier 2 `PASS` on `S1.1`-`S2.1`)
 
 ## 5. Acceptance Checklist (Phase 1 & Phase 2)
 
 - [x] Phase 1 (`S1.1`-`S1.3`): `<= 2025-12-31` causal data, embargoed walk-forward backtest, isolated Tier 2 `PASS`, Target Survival Lock, merged to local `main` (`59aec01`)
 - [x] Phase 2 Contract Lock: `DESIGN.md` (`<= 120` lines) + updated `docs/ROADMAP.md` (`Option 1` zero-jargon product law)
 - [x] `S2.0`: Live `2026-12-30` risk snapshot (`scripts/build_live_risk_snapshot.py` on Colab CPU -> `data/live/risk_snapshot.json`) + `26/26` tests + Tier 2 `PASS`
-- [ ] `S2.1`-`S2.2`: Plain-English **Rupiah & IHSG Risk Pulse** web app (`web/`) + `browser-verify-cli` break-tests + Vercel Hobby (`$0`) deploy
+- [x] `S2.1`: Plain-English **Rupiah & IHSG Risk Pulse** web app (`web/`) + `6/6` Vitest + `playwright-cli` break-tests + isolated Tier 2 `PASS`, merged to local `main` (`1f1a7f6`)
+- [ ] `S2.2`: Non-blocking Tier 2 polish + GitHub remote push + Vercel Hobby (`$0`) live deploy & smoke verification
