@@ -1,63 +1,69 @@
-# Design Constitution (`DESIGN.md` - Rupiah & IHSG Risk Pulse)
+# Design Constitution (`DESIGN.md` - Rupiah & IHSG Risk Pulse Terminal)
 
 ```yaml
 product: "Rupiah & IHSG Risk Pulse"
-subtitle: "20-Day Indonesia Market Downside Monitor"
-genre: "Editorial Financial Instrument (Warm Alabaster Paper, Ink Typography, Tabular Numerals)"
+subtitle: "20-Day Indonesia Market Probability Fan & Risk Terminal"
+genre: "Modern Dark Financial Terminal (TradingView-Grade Readability) + Dark/Light Switch"
+default_theme: "dark"
 taste_dials:
-  design_variance: 4        # Structured editorial clarity with asymmetric hero emphasis
-  motion_intensity: 2       # Restrained 150-220ms ease-out state transitions; zero bounce
-  visual_density: 3         # Scannable risk numbers with generous paper whitespace
-colors_oklch:
-  --bg: "oklch(0.985 0.006 85)"        # Warm alabaster paper
-  --surface: "oklch(0.998 0.002 85)"   # Crisp elevated sheet
-  --surface-muted: "oklch(0.955 0.008 82)"
-  --ink: "oklch(0.20 0.015 255)"       # Deep editorial charcoal-navy
-  --ink-muted: "oklch(0.46 0.015 255)" # Secondary metadata ink
-  --border: "oklch(0.88 0.010 82)"     # Hairline rule
-  --accent: "oklch(0.44 0.11 235)"     # Sovereign slate-teal (interactive controls)
-  --ok: "oklch(0.52 0.12 155)"         # Calm / normal risk regime
-  --warn: "oklch(0.66 0.14 75)"        # Elevated risk / experimental caveat
-  --danger: "oklch(0.53 0.18 28)"      # High downside risk / breach alert
+  design_variance: 5        # Visual-first split terminal canvas; zero blog/SaaS card stacks
+  motion_intensity: 2       # Restrained 140-200ms ease-out transitions; zero bounce
+  visual_density: 4         # High-legibility terminal density; 70%+ viewport dedicated to charts
+colors_dark_oklch:          # Default: Modern Dark Terminal (high contrast, zero neon purple slop)
+  --bg: "oklch(0.145 0.014 255)"       # Deep obsidian terminal slate
+  --surface: "oklch(0.175 0.015 255)"  # Chart pane canvas
+  --surface-muted: "oklch(0.215 0.016 255)" # Toolbar / HUD / inset bar
+  --ink: "oklch(0.935 0.008 250)"      # Crisp terminal foreground
+  --ink-muted: "oklch(0.665 0.014 250)" # Axis labels & secondary metadata
+  --border: "oklch(0.265 0.016 255)"   # Hairline 1px pane & grid dividers
+  --accent: "oklch(0.69 0.14 235)"     # Clean cyan-blue active controls & spot markers
+  --ok: "oklch(0.71 0.15 162)"         # Emerald upside / calm regime
+  --warn: "oklch(0.77 0.15 78)"        # Amber 1-in-10 / experimental disclosure
+  --danger: "oklch(0.65 0.20 24)"      # Crimson 1-in-20 downside / high stress
+colors_light_oklch:         # 1-Click Light Mode Switch (persisted in localStorage)
+  --bg: "oklch(0.975 0.005 85)"
+  --surface: "oklch(0.996 0.002 85)"
+  --surface-muted: "oklch(0.945 0.008 82)"
+  --ink: "oklch(0.19 0.015 255)"
+  --ink-muted: "oklch(0.45 0.015 255)"
+  --border: "oklch(0.86 0.010 82)"
+  --accent: "oklch(0.46 0.13 235)"
+  --ok: "oklch(0.48 0.13 158)"
+  --warn: "oklch(0.64 0.15 75)"
+  --danger: "oklch(0.53 0.19 26)"
 typography:
-  display: "'Newsreader', 'Source Serif 4', Georgia, serif"
   ui: "'Plus Jakarta Sans', system-ui, sans-serif"
-  mono: "'JetBrains Mono', ui-monospace, monospace" # Mandatory tabular-nums for all figures
+  mono: "'JetBrains Mono', ui-monospace, monospace" # Mandatory tabular-nums on all figures/axes
 layout:
-  max_width: "1180px"
+  max_width: "1600px"       # Full-bleed terminal workspace; zero narrow blog column
   breakpoints: { mobile: "375px", tablet: "768px", desktop: "1440px" }
-  banned: ["purple/indigo defaults", "raw Inter", "neon dark-mode crypto aesthetics", "6-card uniform bento grids", "div-as-button hacks"]
+  banned: ["AI-slop rounded prose card stacks", "purple/indigo gradients", "fake non-working TradingView buttons", "div-as-button hacks", "raw Inter"]
 ```
 
-## 1. Zero-Jargon Product Law (Hard Guardrail)
+## 1. Visual-First Terminal Law, Single-Glance Readability & Fan Honesty
 
-- **One Plain-English Question Per View:** Every screen and chart answers a direct decision question for Indonesian treasurers, investors, and macro analysts.
-- **Strictly Forbidden on Main Views:** Internal workflow IDs (`S1.1`, `S1.2`, `S1.3`, `S2.0`, `S2.1`, `Q2B`, `P1/P2/P3`, `B1/B2/B3`, `M1/M2`), raw feature/task keys (`fx_q95_20d`, `ihsg_q10_60d`, `emp_prob_next_gt_q85`), or raw econometric jargon (`Pinball Loss`, `Brier Skill Score`, `Koenker Dual LP`, `Newey-West DM t-stat`). Technical details live ONLY inside a collapsed "Methodology & Audit Details" accordion on the Proof tab.
-- **Permanently Excluded Forecasts (Killed at `S1.3`):** Never show forecasts for 60-day extreme Rupiah selloffs (`>5%` or `95th` pct), 60-day extreme IHSG crashes (`<-10%` or `5th` pct), or next-month Bank Indonesia `EMP` crisis probabilities.
+- **Single-Glance Functional Clarity (HARD GATE):** Every component on screen MUST announce what it does in `< 1` second with zero guesswork:
+  - **Explicit Past vs. Forecast Split:** Every chart divides cleanly at a vertical **`TODAY`** line with subtle zone headers (`PAST PRICE` on the left vs. `NEXT 20 TRADING DAYS - FORECAST FAN` on a gently tinted forecast zone on the right).
+  - **Zero Cryptic Icons or Unlabeled Lines:** Every toolbar control carries an explicit plain-English label (`Dark / Light`, `Split / Focus`, `Macro Overlay`, `Refresh`); every fan layer and right-axis price pill explicitly names what it represents (`NOW`, `50% Likely`, `80% Range`, `90% Extreme`, `1-in-10`, `1-in-20`, `20d Outcome Density`).
+  - **High-Readability Visual Hierarchy:** WCAG AA+ contrast in BOTH Dark Terminal and Light themes, generous line-height/spacing around tabular numerals, zero overlapping axis labels, zero bloated paragraph cards.
+- **Chart Is The Hero (`>= 70%` Above-The-Fold):** Open directly onto a split 2-pane interactive market terminal (`USD/IDR Rupiah` + `IHSG ^JKSE` side-by-side on desktop, 1-tap switcher or single-pane expand on mobile/focus) with inline spot/risk HUD headers and **right-aligned price axes with color-coded live price callout badges**. Zero verbose prose walls on the main terminal screen.
+- **Real Forward `t+1 .. t+20` Probability Fan Chart (Strictly Causal `FHS-EWMA`):** Every asset pane plots historical price on the left, a crisp vertical **`TODAY`** divider at `as_of_date`, and a **layered low-opacity forward probability fan** extending `20` trading days into the future (`p25-p75` 50% core, `p10-p90` 80% band, `p05-p95` 90% outer cone, dashed `p50` median) plus a **right-edge horizontal 20-day probability density profile** docked to the price axis.
+- **Anti-Delusion Honesty Rule:** Never pitch `p50` as a directional buy/sell crystal ball. The fan visually communicates what Phase 1 actually proved: near-flat median drift paired with genuinely predictable asymmetric 20-day volatility width and downside tail bounds (`+7.3%` to `+12.2%` OOS skill). For IHSG, plot the verified 20-day intra-window drawdown floors (`1-in-10` / `1-in-20`) distinctly from the close-to-close price fan.
+- **Zero-Jargon Product Law:** Zero internal IDs (`S1.1`-`S2.2`, `Q2B`, `P1-P3`, `B1-B3`, `M1-M2`, task keys) or raw econometric terms (`Pinball Loss`, `Brier Skill Score`, `Koenker Dual LP`, `Newey-West`, `FHS-EWMA`, `HAR-RV`, `AUROC`) on any default view. Technical details live strictly inside a collapsed `"Methodology & Audit Details"` drawer/accordion on the `Track Record` view.
+- **Permanently Excluded Forecasts:** All `5` killed targets remain excluded from every terminal pane and appear only inside `"What Failed Our Backtest"` on the `Track Record` view.
 
-## 2. Information Architecture (3 Focused Views, Shared Header)
+## 2. Information Architecture (Compact Terminal Header + 3 Views)
 
-1. **`Risk Pulse` (Default Landing View - "How rough could the Rupiah and IHSG get in the next 20 trading days?"):**
-   - **Data Freshness Ribbon:** Exact `As of <date>` timestamp, source badges (`ECB`, `IDX/Yahoo`, `FRED`), and offline/error status (`aria-live="polite"`).
-   - **Asymmetric Hero Pair:**
-     - **Rupiah 20-Day Risk Card (`USD/IDR`):** Current spot rate, 1-in-10 and 1-in-20 worst-case 20-day Rupiah levels (`Rp` + `%`), 20-day sharp-drop (`>3%`) risk level (`Calm` / `Watch` / `High` vs historical base rate), and a 1-sentence plain-English takeaway.
-     - **IHSG 20-Day Risk Card (`^JKSE`):** Current index level, 1-in-10 and 1-in-20 worst-case 20-day drawdown floor (points + `%`), 20-day pullback (`>5%`) risk level, and a 1-sentence plain-English takeaway.
-   - **Interactive Downside Band Chart:** 1-tap switcher (`Rupiah` / `IHSG`) + range pills (`1Y` / `3Y` / `5Y` / `All`). Plots realized path vs causal volatility downside band. Includes an **OFF-by-default** toggle: `Show experimental macro overlay` (`fx_q95_20d` or `ihsg_q10_60d`), which MUST display a visible amber honesty banner (*"Experimental macro model - modest backtest edge, not statistically significant at p < 0.05"*).
-   - **Personal Exposure Stress-Check (`localStorage` + Undo):** User enters a USD invoice or IHSG portfolio amount in `USD` or `Rp` -> immediately shows estimated 1-in-10 and 1-in-20 20-day Rupiah impact with a 1-click **Undo / Reset** bar.
-2. **`BI Currency Pressure` (Historical Context Only):**
-   - Plots lagged monthly Bank Indonesia Exchange Market Pressure (`EMP`) with a prominent non-negotiable label: *"Historical Context Only - monthly reserve and currency pressure tracks past defense episodes and does not predict next-month crises."*
-3. **`20-Year Track Record` (Proof & Honesty Ledger):**
-   - Plain-English calibration summary (`2005-2025`: observed `5.2%` vs `5.0%` target on Rupiah 1-in-20 band; `4.6%` vs `5.0%` on IHSG), why simple volatility bands beat 30-feature macro ML, and a transparent **"What Failed Our Backtest"** table listing the `5` killed targets.
+1. **`Terminal` (Default Landing View - Visual Focus):**
+   - **Compact 48px Terminal Top Bar:** Brand mark, 3 view tabs (`Terminal`, `BI Pressure`, `Track Record`), range pills (`6M`, `1Y`, `3Y`, `5Y`, `All`), `Split / Focus` pane toggle, OFF-by-default `Macro Overlay` toggle, live freshness status + `Refresh`, and **1-click Dark / Light theme switch** (persisted in `localStorage`, defaulting to `dark`).
+   - **Main Split Chart Workspace (`USD/IDR` | `IHSG ^JKSE`):** Each pane shows inline ticker strip (`Spot`, `5d/20d/60d`, `1Y DD` on IHSG, contextualized `20d risk vs 2000-2026` badge), historical line + optional historical trailing band toggle, crisp `NOW` boundary, **translucent layered 20-day forward fan (`t+1..t+20`)**, **right-edge horizontal outcome probability profile**, and **right-aligned price axis with colored level tags**. Interactive crosshair inspects both past dates AND future `t+1..t+20` fan probabilities.
+   - **Compact Bottom Exposure Stress-Check Strip (`localStorage` + Undo):** Slim docked terminal strip (no giant form cards) computing instant `1-in-10` / `1-in-20` 20-day `Rp` cost/drawdown for USD invoices and IHSG portfolios, with presets, Reset, and **Undo** toast.
+2. **`BI Pressure` (Historical Context Only):**
+   - Terminal-styled lagged monthly Bank Indonesia `EMP` bar chart (`2000-2026`) with keyboard (`ArrowLeft`/`ArrowRight`) & touch inspection, right-aligned z-score axis, and non-negotiable amber banner (*"Historical Context Only - monthly reserve and currency pressure tracks past defense episodes and does not predict next-month crises."*).
+3. **`Track Record` (Proof & Honesty Ledger):**
+   - Terminal-styled `S1.3` adjudication strip (`0` macro models significant at `p < 0.05`, `2` experimental overlays, `5` active 20-day monitors + `1` downgraded 60-day FX monitor, `5` killed claims), `2005-2025` OOS calibration ledger, `"What Failed Our Backtest"` table, and collapsed `"Methodology & Audit Details"` accordion.
 
-## 3. System State Clarity, Reversibility & Edge States
+## 3. System State Clarity, Accessibility & Performance
 
-- **Loading:** Accessible warm-paper skeletons matching final card geometry (`aria-busy="true"`).
-- **Empty / Missing Series:** Plain-English explanation + fallback to verified `2005-2025` baseline snapshot (zero blank boxes).
-- **Fetch / Parse Error & Offline:** Clear top banner with one-click **Retry** button and graceful cached/bundled snapshot fallback so the screen never crashes or dead-ends.
-- **Reversibility (Undo):** Editing exposure calculator amounts, resetting preferences, or toggling overlays supports instant **Undo** toast (`aria-live="polite"`).
-
-## 4. Ethical Habit-Forming Mechanics & Accessibility
-
-- **Paved Path & Live-Value Onboarding:** Pre-populated default exposure (`$100,000` USD invoice / `Rp 500M` IHSG portfolio) renders real risk numbers immediately on load; mobile controls stay 1-tap and thumb-reachable (`>= 44px` tap targets).
-- **Piggy Bank:** Persists user exposure scenarios and preferred currency/horizon in `localStorage` cleanly across visits.
-- **Accessibility & Motion:** Native `<button type="button">` and semantic landmarks only, visible `:focus-visible` rings, WCAG AA contrast (`>= 4.5:1`), `prefers-reduced-motion: reduce` disables transitions, `60fps` budget with zero layout shift.
+- **States:** Accessible dark/light skeletons (`aria-busy="true"`), offline/fetch-error banner with 1-click **Retry** + lazy-loaded bundled snapshot fallback (`zero` dead-ends), **Undo** toast (`aria-live="polite"`), and zero false stale warning on discontinued `id_cpi_m`.
+- **Accessibility & Craft:** Native `<button type="button">` only, `>= 44px` interactive tap targets on mobile, `:focus-visible` outlines, WCAG AA contrast in BOTH Dark Terminal and Light themes, `prefers-reduced-motion: reduce`, `60fps` SVG rendering with zero `NaN` paths.

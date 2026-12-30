@@ -4,8 +4,8 @@ Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after user 
 
 ## Active Milestone: `Phase 2 - Live 2026+ Snapshot & Honest Plain-English Risk Monitor (Vercel Hobby $0)`
 
-- **Real-World Reference:** Editorial financial risk monitor grounded in Phase 1 verified `FHS-EWMA` / `HAR-RV` 20-day tail bands + `DESIGN.md`
-- **Walking Skeleton Status:** `S2.0 & S2.1 PASS & merged to local main (1f1a7f6); S2.2 Polish & Vercel Hobby ($0) Deploy READY FOR USER GO-AHEAD`
+- **Real-World Reference:** Dark-first financial risk terminal (TradingView readability + Dark/Light switch) grounded in causal `FHS-EWMA` `t+1..t+20` forward probability fans + `DESIGN.md`
+- **Walking Skeleton Status:** `S2.1 PASS (light editorial v1); Pivoting to Dark-First Terminal + Real 20d Forward Fan Chart: S2.0b Fan Data DISPATCHED (@ds) -> S2.2 Terminal UI Redesign (@swe)`
 - **Slice Cap & Concurrency:** `<= 400` net logic LoC per slice; sequential `1` L2 bot per turn; all compute on Google Colab CPU (`active_assignments_after: 0`); Phase 1 `<= 2025-12-31` files remain 100% sealed.
 
 | ID | Phase | Branch | Slice | Depends On | Est. Scope | Status |
@@ -13,9 +13,10 @@ Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after user 
 | `S1.1` | `P1` | `@ds` | Pre-registered `<= 2025-12-31` data fetcher (`scripts/fetch_market_macro.py`) + causal daily/monthly feature matrix (`scripts/build_causal_features.py`) + twin Colab CPU proofs | `-` | `<= 380` LoC | `PASS` |
 | `S1.2` | `P1` | `@ds` | Strictly expanding embargoed walk-forward backtest (`scripts/run_walkforward_eval.py`) under Amendments A1-A2 + twin Colab CPU proofs | `S1.1` | `<= 380` LoC | `PASS` |
 | `S1.3` | `P1` | `@orchestrator` | Isolated Tier 2 re-audit + Target Survival Lock (`research/forecast_verdict_lock.md`) + Phase 1 merge to local `main` (`59aec01`) | `S1.2` | Audit | `PASS` |
-| `S2.0` | `P2` | `@ds` | Isolated live `2026+` snapshot builder (`scripts/build_live_risk_snapshot.py` on Colab CPU -> `data/live/risk_snapshot.json`) computing current 20-day `EWMA`/`HAR-RV` bands, 20d event gauges, `2` optional experimental overlays, lagged BI `EMP` context, and verified `2005-2025` proof ledger (zero edits to Phase 1 `<= 2025` files) | `S1.3` | `<= 380` LoC | `PASS` |
-| `S2.1` | `P2` | `@swe` | Zero-jargon plain-English **Rupiah & IHSG Risk Pulse** web app in `web/` (Vite + React + TS + Tailwind per `DESIGN.md`, consuming `data/live/risk_snapshot.json`) with `impeccable-product` -> `motion-craft` -> `browser-verify-cli` break-tests (`375px`/`1440px`, offline/error/Undo) | `S2.0` | `<= 380` LoC | `PASS` |
-| `S2.2` | `P2` | `@swe` | Tier 2 polish items (Proof monitor wording, BI EMP keyboard/touch parity, `44px` secondary tap targets, lazy fallback chunk, `npm ci`), GitHub repo push, and Vercel Hobby (`$0`) deployment + live smoke verification | `S2.1` | `<= 250` LoC | `TODO` |
+| `S2.0` | `P2` | `@ds` | Isolated live `2026+` snapshot builder (`scripts/build_live_risk_snapshot.py` on Colab CPU -> `data/live/risk_snapshot.json`) with own-calendar `FHS-EWMA` bands, `2` experimental overlays, lagged BI `EMP`, and `2005-2025` proof ledger | `S1.3` | `<= 380` LoC | `PASS` |
+| `S2.1` | `P2` | `@swe` | Initial v1 plain-English web app (`web/`) verifying schema sync, zero-jargon law, calculator + Undo, offline fallback (`PASS`, superseded by user terminal redesign) | `S2.0` | `<= 380` LoC | `PASS` |
+| `S2.0b` | `P2` | `@ds` | Extend `scripts/build_live_risk_snapshot.py` on Colab CPU (twin bit-identical runs) with real causal `FHS-EWMA` `h=0..20` `forward_fan` quantiles (`p05,p10,p25,p50,p75,p90,p95`) and `terminal_distribution` density bins for `USD/IDR` & `IHSG` | `S2.0` | `<= 250` LoC | `BUILDING` |
+| `S2.2` | `P2` | `@swe` | Full Dark-First Financial Terminal redesign (TradingView-grade readability, Dark/Light switch, split chart-first workspace, translucent `t+1..t+20` forward fan + right-edge density profile + right price axis callouts, all `S2.1` Tier 2 polish items, `playwright-cli` dark+light verification) | `S2.0b` | `<= 400` LoC | `TODO` |
 
 ## Operator Decisions & Guardrails
 
