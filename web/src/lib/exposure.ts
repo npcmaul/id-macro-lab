@@ -19,7 +19,7 @@ export interface UserPreferences {
 export const DEFAULT_PREFERENCES: UserPreferences = {
   usdInvoiceAmount: 100_000,
   ihsgPortfolioRp: 500_000_000,
-  selectedAsset: 'usd_idr',
+  selectedAsset: 'ihsg',
   chartRange: '3Y',
   showExperimentalOverlay: false,
 };
