@@ -158,3 +158,21 @@
   2. Make dynamic takeaway/sign copy future-snapshot-safe (`buildFxTakeaway`, `buildIhsgTakeaway`, `diff_vs_baseline_pp < 0`, negative `dm_nw_t` formatting in `TrackRecordView.tsx:430`).
   3. Add keyboard (`ArrowLeft`/`ArrowRight`) and touch inspection parity to `BiPressureView.tsx`, bump secondary mobile tap targets (`Refresh`, range pills, exposure presets, `Undo`) to `min-h-[44px]`, and match `ExposureStressCheck.tsx` live `onChange` upper clamps to `loadPreferences`.
   4. Switch `vercel.json` `installCommand` to `cd web && npm ci` (keeping Project Root Directory at `.`) and lazy-import `bundled_snapshot.json` inside the `catch` fallback of `useRiskSnapshot.ts` to trim initial JS payload by `~87 kB` gzip.
+
+---
+
+## Slice `S2.0b` - Forward 20-Day Probability Fan & Terminal Density Data (`feat/s20b-forward-fan-data` @ `ee12a5d`)
+
+- **Reviewers:** `@orchestrator` (Layer 1) + Isolated Tier 2 `research` Subagent (`760a091d-0a64-4056-b2e9-8081e2a1975a`, fresh read-only context)
+- **Date:** `2026-12-30`
+- **Verdict:** **`PASS` (Zero Blocking Defects; Merged to Local `main` @ `ee12a5d`; `S2.2` Dark-First Terminal Redesign Unlocked for `@swe`)**
+- **Independent Gate Verification:**
+  - `python3 scripts/verify_colab_proof.py`: `PASS` (`7` passing receipts; twin `20261230T111141Z` & `20261230T111226Z` bit-identical across `OUT_SHA256_SNAPSHOT=610e72c1a293...` and `OUT_SHA256_BUNDLE=61150461369a...`, `40s`/`38s`, `active_assignments_after: 0`)
+  - `pytest -q --tb=short`: `PASS` (`27/27`), `ruff check scripts/ tests/`: `PASS`, `mypy --strict scripts/ tests/`: `PASS` (`10` files), `verify-hygiene.sh --base main --json .`: `PASS` (`6/6`)
+  - `colab usage`: `Active assignments: 0`, `199.91 CU` remaining; Phase 1 sealed files and `id-macrofinancial-regimes` (`f089ca8`) untouched.
+- **Verified Forward Fan Math:**
+  - Strict causality verified (`i + h <= last_t0` across `h = 1..20`, counterfactual mutation bit-identical), monotonic `p05..p95` across all `21` steps (`0..20`), exact `0.0` Rp parity on `usd_idr` (`p90 = 18705.2`, `p95 = 18802.4`), `16`-bin `terminal_distribution` summing to `99.99%` (`usd_idr`, `n=6866`) and `100.02%` (`ihsg`, `n=6482`), total snapshot `283,130` bytes (`< 400 KB`).
+- **Non-Blocking Schema/UI Caveats Routed to `@swe` (`S2.2`):**
+  1. Compute user-facing `%` change fan tooltips from simple `(level / spot - 1) * 100` (not raw log-return `p*_pct`) so IHSG percentages match exact arithmetic against `spot`.
+  2. Style/label outer bins (`0` and `15`) of `terminal_distribution` as open-ended tails (`<= low` / `>= high`) since `1%` extreme tails fold into the edge bins.
+  3. Label IHSG's `forward_fan` explicitly as **20-Day Terminal Close Fan (`p05` `4,575.8`)** vs horizontal **Worst Intra-20d Drawdown Floor (`1-in-20` `4,411.6`)**, and format forward x-axis steps cleanly as **`+5d`, `+10d`, `+15d`, `+20d` trading days** (weekday stepping does not skip local market holidays).
