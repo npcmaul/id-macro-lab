@@ -1,6 +1,6 @@
-# id-macrofinancial-regimes
+# id-macro-lab
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/npcmaul/id-macrofinancial-regimes/blob/main/notebooks/id_macrofinancial_regimes.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/npcmaul/id-macro-lab/blob/main/notebooks/id_macrofinancial_regimes.ipynb)
 
 Indonesia Political Economy, Macrofinancial Regimes, Causal Risk Forecasting & Live Deployment monorepo, managed with `agent-stack` v3.1 (`@orchestrator`, `@ds`, `@swe`) and a hard **Google Colab compute offload** protocol.
 
