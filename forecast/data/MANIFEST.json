@@ -1,0 +1,114 @@
+{
+  "cutoff_inclusive": "2025-12-31",
+  "files": {
+    "data/raw/eido_d.csv": {
+      "bytes": 90585,
+      "exchange_timezone": "America/New_York",
+      "key": "eido_d",
+      "max_date": "2025-12-31",
+      "max_date_le_2025": true,
+      "min_date": "2010-05-07",
+      "rows": 3938,
+      "rows_dropped_post_2025": 0,
+      "sha256": "51e0c5a4469d420fac09c68c4301c7ef302e1912cf0225a58324803ab69435e2",
+      "source": "yahoo",
+      "ticker": "EIDO"
+    },
+    "data/raw/id10y_m.csv": {
+      "bytes": 3729,
+      "key": "id10y_m",
+      "max_date": "2025-12-01",
+      "max_date_le_2025": true,
+      "min_date": "2011-12-01",
+      "rows": 169,
+      "rows_dropped_post_2025": 11,
+      "series_id": "INDIRLTLT01STM",
+      "sha256": "570586e056567b69dfa10c499e3d3faff4fd552aad7ed634c83d8ff788784e02",
+      "source": "fred"
+    },
+    "data/raw/id_cpi_m.csv": {
+      "bytes": 15677,
+      "key": "id_cpi_m",
+      "max_date": "2025-04-01",
+      "max_date_le_2025": true,
+      "min_date": "1968-01-01",
+      "rows": 688,
+      "rows_dropped_post_2025": 0,
+      "series_id": "IDNCPIALLMINMEI",
+      "sha256": "ad06c838c064751eb92cbb28cdc6507403cbe2fd85636b8a849b8019cc41dccc",
+      "source": "fred"
+    },
+    "data/raw/id_reserves_m.csv": {
+      "bytes": 17794,
+      "key": "id_reserves_m",
+      "max_date": "2025-12-01",
+      "max_date_le_2025": true,
+      "min_date": "1950-12-01",
+      "rows": 693,
+      "rows_dropped_post_2025": 10,
+      "series_id": "TRESEGIDM052N",
+      "sha256": "055edf4c12c6c3824369156cea96f780db64dba8ebaec8e4e9a7f0e99cb6cca3",
+      "source": "fred"
+    },
+    "data/raw/ihsg_d.csv": {
+      "bytes": 214001,
+      "exchange_timezone": "Asia/Jakarta",
+      "key": "ihsg_d",
+      "max_date": "2025-12-30",
+      "max_date_le_2025": true,
+      "min_date": "1990-04-06",
+      "rows": 8704,
+      "rows_dropped_post_2025": 0,
+      "sha256": "7292f424d732d6c5a20b9b67193730877eabe6d54ae96c3ea707070726fcb485",
+      "source": "yahoo",
+      "ticker": "^JKSE"
+    },
+    "data/raw/s11_fetch_meta.json": {
+      "bytes": 5173,
+      "key": "s11_fetch_meta",
+      "max_date_le_2025": true,
+      "sha256": "b42a7ba267fa61d811f7da0fe21bb448f49ba13374aad18c679fb012e8a7f78a",
+      "source": "metadata"
+    },
+    "data/raw/us10y_d.csv": {
+      "bytes": 353147,
+      "key": "us10y_d",
+      "max_date": "2025-12-31",
+      "max_date_le_2025": true,
+      "min_date": "1962-01-02",
+      "rows": 15984,
+      "rows_dropped_post_2025": 247,
+      "series_id": "DGS10",
+      "sha256": "6ba5e32d7ba7b99ef34367f0f7df65c1cf0afb7452d914c8ca25eaa2ad3f333c",
+      "source": "fred"
+    },
+    "data/raw/usdidr_d.csv": {
+      "bytes": 176498,
+      "formula": "(EUR/IDR) / (EUR/USD)",
+      "key": "usdidr_d",
+      "max_date": "2025-12-31",
+      "max_date_le_2025": true,
+      "min_date": "1999-01-04",
+      "rows": 6913,
+      "rows_dropped_post_2025": 0,
+      "series_id": "EXR/D.IDR+USD.EUR.SP00.A",
+      "sha256": "52ad812731758cc84201f198ae5c03f7a9eae5d19aedc74047b41775f39952f8",
+      "source": "ecb"
+    },
+    "data/raw/vix_d.csv": {
+      "bytes": 209059,
+      "key": "vix_d",
+      "max_date": "2025-12-31",
+      "max_date_le_2025": true,
+      "min_date": "1990-01-02",
+      "rows": 9092,
+      "rows_dropped_post_2025": 255,
+      "series_id": "VIXCLS",
+      "sha256": "0f1deb57da66b08f6ce7089ff3d9ab18fda516dbe93c7b9577e4044bb5731ab3",
+      "source": "fred"
+    }
+  },
+  "max_date_le_2025": true,
+  "schema_version": 1,
+  "zero_2026_rows": true
+}
