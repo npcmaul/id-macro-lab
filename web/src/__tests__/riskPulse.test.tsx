@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
+import { HeroFanChart } from '../components/HeroFanChart';
 import bundledSnapshotRaw from '../data/bundled_snapshot.json';
 import {
   buildSegmentedPath,
@@ -8,14 +9,23 @@ import {
   calculateIhsgImpact,
   PREFS_STORAGE_KEY,
 } from '../lib/exposure';
-import { extractSeriesPoints, parseRiskSnapshot } from '../types/snapshot';
+import { formatLevel, pctFromSpot } from '../lib/format';
+import {
+  extractReplayPoints,
+  extractSeriesPoints,
+  parseReplayRow,
+  parseRiskSnapshot,
+  type Live2026ReplayRow,
+} from '../types/snapshot';
 
 const FORBIDDEN_MAIN_VIEW_PATTERNS = [
   /\bS1\.1\b/,
   /\bS1\.2\b/,
   /\bS1\.3\b/,
-  /\bS2\.0\b/,
+  /\bS2\.0[bc]?\b/,
   /\bS2\.1\b/,
+  /\bS2\.2\b/,
+  /\bS2\.3[ab]?\b/,
   /\bQ2B\b/,
   /\bP1\b/,
   /\bP2\b/,
@@ -51,36 +61,99 @@ function mockLiveFetchSuccess() {
   );
 }
 
-describe('Rupiah & IHSG Risk Pulse - Schema, Calculator, Zero-Jargon & Edge States', () => {
+describe('Rupiah & IHSG Risk Pulse v2 - Schema, Fan, Replay, Analogs, Zero-Jargon & Edge States', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     window.localStorage.clear();
+    document.documentElement.dataset.theme = 'dark';
   });
 
-  it('parses the synced live snapshot schema and rejects malformed payloads', () => {
+  it('parses the full S2.0b/S2.0c snapshot schema and rejects malformed payloads', () => {
     const parsed = parseRiskSnapshot(bundledSnapshotRaw);
     expect(parsed.as_of_date).toBe('2026-12-30');
     expect(parsed.usd_idr.spot).toBe(18471.6);
     expect(parsed.ihsg.spot).toBe(5151.49);
-    expect(parsed.usd_idr.series.columns[1]).toBe('spot');
-    expect(parsed.ihsg.series.columns[1]).toBe('close');
-    expect(parsed.experimental_overlays.fx_20d_extreme_macro.worst_case_level_rp).toBe(19298.8);
-    expect(parsed.experimental_overlays.ihsg_60d_drawdown_macro.worst_case_level_pts).toBe(3735.5);
+    expect(parsed.ihsg.forward_fan).toHaveLength(21);
+    expect(parsed.usd_idr.forward_fan).toHaveLength(21);
+    expect(parsed.ihsg.terminal_distribution.bins).toHaveLength(16);
+    expect(parsed.usd_idr.terminal_distribution.bins).toHaveLength(16);
+    expect(parsed.ihsg.fan_basis).toBe('close_to_close_fhs_ewma');
+    expect(parsed.macro_vitals.eido_vs_ihsg.eido_close).toBe(10.08);
+    expect(parsed.macro_vitals.vix.level).toBe(15.43);
+    expect(parsed.macro_vitals.id_us_spread_10y.spread_pp).toBe(2.24);
+    expect(parsed.macro_vitals.bi_reserves.usd_bn).toBe(135.66);
+    expect(parsed.cross_market.n_overlap_days).toBe(5296);
+    expect(parsed.crisis_analogs.ihsg.gfc_2008.pct_move).toBe(-60.73);
+    expect(parsed.crisis_analogs.usd_idr.curr_2026.pct_move).toBe(10.51);
+    expect(parsed.live_2026_replay.ihsg.hit_1in20_pct).toBe(23.3);
+    expect(parsed.live_2026_replay.usd_idr.hit_1in20_pct).toBe(4.3);
     expect(parsed.emp_context.is_forecast).toBe(false);
     expect(parsed.killed_claims).toHaveLength(5);
+
+    // Reject wrong fan step count
+    const badFan = structuredClone(bundledSnapshotRaw) as Record<string, unknown>;
+    ((badFan.ihsg as Record<string, unknown>).forward_fan as unknown[]).pop();
+    expect(() => parseRiskSnapshot(badFan)).toThrow(/21 steps/);
+
+    // Reject wrong bin count
+    const badBins = structuredClone(bundledSnapshotRaw) as Record<string, unknown>;
+    (
+      ((badBins.usd_idr as Record<string, unknown>).terminal_distribution as Record<string, unknown>)
+        .bins as unknown[]
+    ).pop();
+    expect(() => parseRiskSnapshot(badBins)).toThrow(/16 bins/);
 
     // Reject if is_forecast is tampered to true
     const badEmp = structuredClone(bundledSnapshotRaw) as Record<string, unknown>;
     (badEmp.emp_context as Record<string, unknown>).is_forecast = true;
     expect(() => parseRiskSnapshot(badEmp)).toThrow(/is_forecast/);
 
-    // Reject if ihsg.series second column is wrong
-    const badIhsgCols = structuredClone(bundledSnapshotRaw) as Record<string, unknown>;
-    ((badIhsgCols.ihsg as Record<string, unknown>).series as Record<string, unknown>).columns = [
-      'date',
-      'spot',
+    // Reject invalid replay breach flag
+    const badReplay = structuredClone(bundledSnapshotRaw) as Record<string, unknown>;
+    const rows = (
+      (badReplay.live_2026_replay as Record<string, unknown>).ihsg as Record<string, unknown>
+    ).rows as unknown[][];
+    const firstRow = rows[0];
+    if (!firstRow) throw new Error('Expected at least one replay row');
+    firstRow[5] = 2;
+    expect(() => parseRiskSnapshot(badReplay)).toThrow(/live_2026_replay\.ihsg/);
+  });
+
+  it('maps reversed live_2026_replay columns explicitly without swapping breach flags', () => {
+    const sampleRow: Live2026ReplayRow = [
+      '2026-04-15',
+      17500.0,
+      17750.0, // idx 2: band_1in10
+      17900.0, // idx 3: band_1in20
+      18100.0, // idx 4: exp_macro_band
+      0, // idx 5: breach_1in20 (NOT breached)
+      1, // idx 6: breach_1in10 (breached)
     ];
-    expect(() => parseRiskSnapshot(badIhsgCols)).toThrow(/close/);
+    const mapped = parseReplayRow(sampleRow);
+    expect(mapped.band1in10).toBe(17750.0);
+    expect(mapped.band1in20).toBe(17900.0);
+    expect(mapped.breach1in20).toBe(0);
+    expect(mapped.breach1in10).toBe(1);
+
+    const parsed = parseRiskSnapshot(bundledSnapshotRaw);
+    const fxReplay = extractReplayPoints(parsed.live_2026_replay.usd_idr);
+    const evalRows = fxReplay.filter((r) => r.breach1in20 !== null);
+    expect(evalRows).toHaveLength(234);
+    const b20Count = evalRows.filter((r) => r.breach1in20 === 1).length;
+    const b10Count = evalRows.filter((r) => r.breach1in10 === 1).length;
+    expect((b20Count / evalRows.length) * 100).toBeCloseTo(4.3, 1);
+    expect((b10Count / evalRows.length) * 100).toBeCloseTo(12.8, 1);
+  });
+
+  it('computes simple arithmetic % changes vs spot (distinct from log-return p*_pct)', () => {
+    const parsed = parseRiskSnapshot(bundledSnapshotRaw);
+    const ihsgF20 = parsed.ihsg.forward_fan[20];
+    if (!ihsgF20) throw new Error('Expected step 20 in forward_fan');
+    const p05Simple = pctFromSpot(ihsgF20.p05, parsed.ihsg.spot);
+    expect(p05Simple).toBeCloseTo(((4575.8 / 5151.49) - 1) * 100, 4);
+    // Differs from raw log-return p05_pct (-11.85)
+    expect(Math.abs(p05Simple - ihsgF20.p05_pct)).toBeGreaterThan(0.5);
+    expect(p05Simple).toBeCloseTo(-11.175, 2);
   });
 
   it('handles early 2005 nulls in IHSG experimental macro band without NaN paths', () => {
@@ -112,27 +185,21 @@ describe('Rupiah & IHSG Risk Pulse - Schema, Calculator, Zero-Jargon & Edge Stat
     expect(Math.round(ihsgImpact.worst1in20LossRp)).toBe(71_800_000);
   });
 
-  it('enforces zero-jargon law and permanent exclusion of killed targets across all 3 main views', async () => {
+  it('renders all 3 hero chart modes, theme toggle, IHSG dip distinction, and enforces zero-jargon law', async () => {
     mockLiveFetchSuccess();
     render(<App />);
 
     await waitFor(() => {
-      expect(screen.getByText(/As of 2026-12-30/)).toBeInTheDocument();
+      expect(screen.getByText('2026-12-30')).toBeInTheDocument();
     });
 
-    // Caveat #1 & #5 checks on Risk Pulse
-    expect(
-      screen.getByText(/20-day sharp-drop risk vs 2000-2026 history/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/20-day pullback risk vs 2000-2026 history/i),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/1Y drawdown -43\.6%/i)).toBeInTheDocument();
+    // Zero false stale alert on discontinued id_cpi_m
     expect(screen.queryByText(/stale/i)).not.toBeInTheDocument();
 
-    // Verify zero killed claims on Risk Pulse
-    expect(screen.queryByText(/60-day crash probability/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Next-month Bank Indonesia currency defense alert/i)).not.toBeInTheDocument();
+    // Default IHSG fan clearly separates terminal close fan from worst 20d dip floor
+    expect(screen.getByText(/Two different risk floors:/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/4,575\.8/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/4,411\.6/).length).toBeGreaterThanOrEqual(1);
 
     const checkNoJargon = () => {
       const bodyText = document.body.textContent ?? '';
@@ -140,48 +207,51 @@ describe('Rupiah & IHSG Risk Pulse - Schema, Calculator, Zero-Jargon & Edge Stat
         expect(bodyText).not.toMatch(pattern);
       }
     };
-
-    // View 1: Risk Pulse
     checkNoJargon();
 
-    // Toggle experimental overlay ON and switch to IHSG (Caveat #2)
-    fireEvent.click(screen.getByRole('button', { name: /^IHSG$/ }));
+    // Toggle dark -> light and verify localStorage persistence
+    fireEvent.click(screen.getByRole('button', { name: /^Light$/i }));
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(window.localStorage.getItem('rp2-theme')).toBe('light');
+
+    // Toggle Macro test (unproven) ON -> disclaimer renders
+    fireEvent.click(screen.getByRole('switch', { name: /Macro test \(unproven\)/i }));
+    expect(
+      screen.getByText(/not statistically significant at p < 0\.05/i),
+    ).toBeInTheDocument();
+    checkNoJargon();
+
+    // Jump into 2026 Live Breach Replay from Right Hairline Rail
     fireEvent.click(
-      screen.getByRole('switch', { name: /Show experimental macro overlay/i }),
+      screen.getByRole('button', { name: /Inspect every 2026 breach/i }),
     );
-    expect(
-      screen.getByText(
-        /Experimental macro model - modest backtest edge, not statistically significant at p < 0\.05/i,
-      ),
-    ).toBeInTheDocument();
-    expect(
-      screen.getAllByText(/Experimental 60-day macro floor \(1-in-10\)/i).length,
-    ).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/35\.2%/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/23\.3%/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/worst 20-day dip/i).length).toBeGreaterThanOrEqual(1);
     checkNoJargon();
 
-    // View 2: BI Currency Pressure (Historical Context Only)
+    // Switch to USD/IDR and check close-to-close hit rates
+    fireEvent.click(screen.getByRole('button', { name: /USD\/IDR/i }));
+    expect(screen.getAllByText(/12\.8%/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/4\.3%/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/close-to-close/i).length).toBeGreaterThanOrEqual(1);
+    checkNoJargon();
+
+    // Switch to Crisis Analog Replay and verify hindsight anchor disclosure
+    fireEvent.click(
+      screen.getByRole('button', { name: /Crisis Analog Replay/i }),
+    );
+    expect(screen.getByText(/Hindsight anchor note:/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /2008 GFC/i }));
+    checkNoJargon();
+
+    // Check lower views keep zero-jargon law
     fireEvent.click(screen.getByRole('button', { name: /BI Currency Pressure/i }));
-    expect(
-      screen.getByText(
-        /Historical Context Only - monthly reserve and currency pressure tracks past defense episodes and does not predict next-month crises\./i,
-      ),
-    ).toBeInTheDocument();
     checkNoJargon();
-
-    // View 3: 20-Year Track Record (Methodology collapsed by default)
     fireEvent.click(screen.getByRole('button', { name: /20-Year Track Record/i }));
-    expect(
-      screen.getByText(/Macro models significant at p < 0\.05/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/What Failed Our Backtest \(5 Permanently Excluded\)/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Next-month Bank Indonesia currency defense alert/i),
-    ).toBeInTheDocument();
     checkNoJargon();
 
-    // Technical audit details appear ONLY after expanding the Methodology accordion
+    // Accordion opens technical details on demand
     const accordionBtn = screen.getByRole('button', {
       name: /Methodology & Audit Details/i,
     });
@@ -189,7 +259,6 @@ describe('Rupiah & IHSG Risk Pulse - Schema, Calculator, Zero-Jargon & Edge Stat
     fireEvent.click(accordionBtn);
     expect(accordionBtn).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByText(/Pinball Loss/i)).toBeInTheDocument();
-    expect(screen.getByText(/fx_q95_20d/)).toBeInTheDocument();
   });
 
   it('persists exposure edits to localStorage and restores state via Undo', async () => {
@@ -197,7 +266,9 @@ describe('Rupiah & IHSG Risk Pulse - Schema, Calculator, Zero-Jargon & Edge Stat
     render(<App />);
 
     await waitFor(() => {
-      expect(screen.getByLabelText(/USD invoice or foreign payable/i)).toBeInTheDocument();
+      expect(
+        screen.getByLabelText(/USD invoice or foreign payable/i),
+      ).toBeInTheDocument();
     });
 
     const usdInput = screen.getByLabelText(
@@ -205,21 +276,21 @@ describe('Rupiah & IHSG Risk Pulse - Schema, Calculator, Zero-Jargon & Edge Stat
     ) as HTMLInputElement;
     expect(usdInput.value).toBe('100000');
 
-    // Click $500,000 preset
     fireEvent.click(screen.getByRole('button', { name: '$500,000' }));
     expect(usdInput.value).toBe('500000');
-    expect(JSON.parse(window.localStorage.getItem(PREFS_STORAGE_KEY) ?? '{}').usdInvoiceAmount).toBe(500000);
+    expect(
+      JSON.parse(window.localStorage.getItem(PREFS_STORAGE_KEY) ?? '{}')
+        .usdInvoiceAmount,
+    ).toBe(500000);
 
-    // Click Reset defaults
     fireEvent.click(screen.getByRole('button', { name: /Reset defaults/i }));
     expect(usdInput.value).toBe('100000');
 
-    // Click Undo -> restores $500,000
     fireEvent.click(screen.getByRole('button', { name: /^Undo$/i }));
     expect(usdInput.value).toBe('500000');
   });
 
-  it('recovers gracefully with bundled snapshot on fetch failure and clears error on Retry', async () => {
+  it('recovers gracefully with lazy bundled snapshot on fetch failure and clears error on Retry', async () => {
     const fetchMock = vi
       .fn()
       .mockRejectedValueOnce(new Error('Simulated offline network failure'))
@@ -238,15 +309,81 @@ describe('Rupiah & IHSG Risk Pulse - Schema, Calculator, Zero-Jargon & Edge Stat
       ).toBeInTheDocument();
     });
 
-    // Bundled data still renders real risk numbers with zero dead-end
-    expect(screen.getByText('Rp 18,471.60')).toBeInTheDocument();
+    expect(screen.getByText('Rp 18,471.6')).toBeInTheDocument();
 
-    // Retry live load succeeds
     fireEvent.click(screen.getByRole('button', { name: /Retry live load/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Verified snapshot loaded/i)).toBeInTheDocument();
+      expect(
+        screen.queryByText(/Live refresh failed - showing cached snapshot/i),
+      ).not.toBeInTheDocument();
     });
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('labels open-ended histogram edge bins with <= firstBin.high and >= lastBin.low in axis and tooltip', () => {
+    const parsed = parseRiskSnapshot(bundledSnapshotRaw);
+    const asset = parsed.ihsg;
+    const bins = asset.terminal_distribution.bins;
+    const firstBin = bins[0];
+    const lastBin = bins[bins.length - 1];
+    if (!firstBin || !lastBin) {
+      throw new Error('Expected 16 terminal distribution bins');
+    }
+
+    const expectedLowLabel = `<= ${formatLevel('ihsg', firstBin.high, true)}`;
+    const expectedHighLabel = `>= ${formatLevel('ihsg', lastBin.low, true)}`;
+    const wrongLowLabel = `<= ${formatLevel('ihsg', firstBin.low, true)}`;
+    const wrongHighLabel = `>= ${formatLevel('ihsg', lastBin.high, true)}`;
+
+    render(
+      <HeroFanChart
+        assetKey="ihsg"
+        asset={asset}
+        range="6M"
+        showStructural={true}
+        showMacro={false}
+        width={860}
+        height={410}
+      />,
+    );
+
+    expect(screen.getByText(expectedLowLabel)).toBeInTheDocument();
+    expect(screen.getByText(expectedHighLabel)).toBeInTheDocument();
+    expect(screen.queryByText(wrongLowLabel)).not.toBeInTheDocument();
+    expect(screen.queryByText(wrongHighLabel)).not.toBeInTheDocument();
+
+    const svg = screen.getByRole('img', {
+      name: /IHSG 6M history and 20-day forward close probability fan/i,
+    });
+    vi.spyOn(svg, 'getBoundingClientRect').mockReturnValue({
+      x: 0,
+      y: 0,
+      left: 0,
+      top: 0,
+      right: 860,
+      bottom: 410,
+      width: 860,
+      height: 410,
+      toJSON: () => ({}),
+    });
+
+    // Hover bin 0 (bottom of histogram column: distX0 = 682, padT + plotH = 380)
+    fireEvent(
+      svg,
+      new MouseEvent('pointermove', { bubbles: true, clientX: 692, clientY: 378 }),
+    );
+    expect(
+      screen.getByText(`${expectedLowLabel} (open tail)`),
+    ).toBeInTheDocument();
+
+    // Hover bin 15 (top of histogram column: distX0 = 682, padT = 28)
+    fireEvent(
+      svg,
+      new MouseEvent('pointermove', { bubbles: true, clientX: 692, clientY: 30 }),
+    );
+    expect(
+      screen.getByText(`${expectedHighLabel} (open tail)`),
+    ).toBeInTheDocument();
   });
 });

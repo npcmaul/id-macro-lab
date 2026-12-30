@@ -1,4 +1,9 @@
-import type { KilledClaim, ProofModelRecord, RiskTier } from '../types/snapshot';
+import type {
+  AssetKey,
+  KilledClaim,
+  ProofModelRecord,
+  RiskTier,
+} from '../types/snapshot';
 
 const idrIntegerFmt = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 0,
@@ -27,6 +32,39 @@ const indexTwoDecFmt = new Intl.NumberFormat('en-US', {
 const usdIntegerFmt = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 0,
 });
+
+const SHORT_MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+/**
+ * Simple arithmetic percentage change vs spot: ((level / spot) - 1) * 100.
+ * Never substitute raw log-return percentages from p*_pct fields on UI labels.
+ */
+export function pctFromSpot(level: number, spot: number): number {
+  if (!Number.isFinite(level) || !Number.isFinite(spot) || spot === 0) {
+    return 0;
+  }
+  return (level / spot - 1) * 100;
+}
+
+export function signClass(value: number): 'delta-up' | 'delta-down' | '' {
+  if (!Number.isFinite(value)) return '';
+  if (value > 0.0001) return 'delta-up';
+  if (value < -0.0001) return 'delta-down';
+  return '';
+}
 
 export function formatRp(value: number, decimals: 0 | 1 | 2 = 0): string {
   const abs = Math.abs(value);
@@ -59,12 +97,45 @@ export function formatUsd(value: number): string {
 }
 
 export function formatIndex(value: number, decimals: 1 | 2 = 2): string {
-  return decimals === 2 ? indexTwoDecFmt.format(value) : indexOneDecFmt.format(value);
+  return decimals === 2
+    ? indexTwoDecFmt.format(value)
+    : indexOneDecFmt.format(value);
 }
 
-export function formatSignedPct(value: number, decimals = 2): string {
-  const sign = value > 0 ? '+' : '';
-  return `${sign}${value.toFixed(decimals)}%`;
+export function formatLevel(
+  asset: AssetKey,
+  value: number,
+  noPrefix = false,
+): string {
+  if (!Number.isFinite(value)) return '-';
+  const rounded = idrIntegerFmt.format(Math.round(value));
+  return asset === 'usd_idr' && !noPrefix ? `Rp ${rounded}` : rounded;
+}
+
+export function formatLevelPrecise(
+  asset: AssetKey,
+  value: number,
+  noPrefix = false,
+): string {
+  if (!Number.isFinite(value)) return '-';
+  const formatted = indexOneDecFmt.format(value);
+  return asset === 'usd_idr' && !noPrefix ? `Rp ${formatted}` : formatted;
+}
+
+export function formatSpot(asset: AssetKey, value: number): string {
+  if (!Number.isFinite(value)) return '-';
+  return asset === 'usd_idr'
+    ? `Rp ${idrOneDecFmt.format(value)}`
+    : indexTwoDecFmt.format(value);
+}
+
+export function formatSignedPct(value: number, decimals = 1): string {
+  if (!Number.isFinite(value)) return '-';
+  const halfStep = Math.pow(10, -decimals) / 2;
+  if (Math.abs(value) < halfStep) {
+    return `0.${'0'.repeat(Math.max(0, decimals))}%`;
+  }
+  return `${value > 0 ? '+' : '-'}${Math.abs(value).toFixed(decimals)}%`;
 }
 
 export function formatPct(value: number, decimals = 1): string {
@@ -79,25 +150,27 @@ export function formatShortDate(isoDate: string): string {
   if (!Number.isFinite(year) || !Number.isFinite(month)) {
     return isoDate;
   }
-  const months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-  const monthLabel = months[month - 1] ?? parts[1];
+  const monthLabel = SHORT_MONTHS[month - 1] ?? parts[1];
   if (parts.length === 2) {
     return `${monthLabel} ${year}`;
   }
   return `${day} ${monthLabel} ${year}`;
+}
+
+export function formatDayMonth(isoDate: string): string {
+  const parts = isoDate.split('-');
+  if (parts.length !== 3) return isoDate;
+  const monthIdx = Number(parts[1]) - 1;
+  const day = Number(parts[2]);
+  return `${day} ${SHORT_MONTHS[monthIdx] ?? parts[1]}`;
+}
+
+export function formatMonthYear(isoDate: string): string {
+  const parts = isoDate.split('-');
+  if (parts.length < 2) return isoDate;
+  const monthIdx = Number(parts[1]) - 1;
+  const yr = (parts[0] ?? '').slice(2);
+  return `${SHORT_MONTHS[monthIdx] ?? parts[1]} '${yr}`;
 }
 
 export function tierStyle(tier: RiskTier): {
@@ -108,25 +181,25 @@ export function tierStyle(tier: RiskTier): {
 } {
   if (tier === 'High') {
     return {
-      bg: 'var(--danger-soft)',
-      text: 'var(--danger)',
-      border: 'oklch(0.53 0.18 28 / 0.30)',
-      dot: 'var(--danger)',
+      bg: 'var(--down-bg)',
+      text: 'var(--down)',
+      border: 'var(--down)',
+      dot: 'var(--down)',
     };
   }
   if (tier === 'Watch') {
     return {
-      bg: 'var(--warn-soft)',
-      text: 'var(--warn-ink)',
-      border: 'oklch(0.66 0.14 75 / 0.40)',
+      bg: 'var(--warn-bg)',
+      text: 'var(--warn)',
+      border: 'var(--warn)',
       dot: 'var(--warn)',
     };
   }
   return {
-    bg: 'var(--ok-soft)',
-    text: 'var(--ok)',
-    border: 'oklch(0.52 0.12 155 / 0.30)',
-    dot: 'var(--ok)',
+    bg: 'var(--up-bg)',
+    text: 'var(--up)',
+    border: 'var(--up)',
+    dot: 'var(--up)',
   };
 }
 

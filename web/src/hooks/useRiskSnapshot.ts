@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import bundledSnapshotRaw from '../data/bundled_snapshot.json';
 import { parseRiskSnapshot, type RiskSnapshot } from '../types/snapshot';
 
 export type SnapshotSource = 'loading' | 'live' | 'bundled-fallback';
@@ -15,8 +14,9 @@ export interface SnapshotState {
 
 const SNAPSHOT_URL = '/data/risk_snapshot.json';
 
-function getBundledSnapshot(): RiskSnapshot {
-  return parseRiskSnapshot(bundledSnapshotRaw);
+async function loadBundledSnapshotLazy(): Promise<RiskSnapshot> {
+  const mod = await import('../data/bundled_snapshot.json');
+  return parseRiskSnapshot(mod.default);
 }
 
 export function useRiskSnapshot(): SnapshotState {
@@ -52,7 +52,9 @@ export function useRiskSnapshot(): SnapshotState {
           signal: controller.signal,
         });
         if (!res.ok) {
-          throw new Error(`HTTP ${res.status} while loading market risk snapshot`);
+          throw new Error(
+            `HTTP ${res.status} while loading market risk snapshot`,
+          );
         }
         const json: unknown = await res.json();
         const parsed = parseRiskSnapshot(json);
@@ -63,18 +65,32 @@ export function useRiskSnapshot(): SnapshotState {
           setIsRefreshing(false);
         }
       } catch (err) {
-        if (cancelled || (err instanceof DOMException && err.name === 'AbortError')) {
+        if (
+          cancelled ||
+          (err instanceof DOMException && err.name === 'AbortError')
+        ) {
           return;
         }
-        const fallback = getBundledSnapshot();
         const detail =
           err instanceof Error
             ? err.message
             : 'Network request failed while fetching latest snapshot';
-        setSnapshot(fallback);
-        setSource('bundled-fallback');
-        setErrorMessage(detail);
-        setIsRefreshing(false);
+        try {
+          const fallback = await loadBundledSnapshotLazy();
+          if (!cancelled) {
+            setSnapshot(fallback);
+            setSource('bundled-fallback');
+            setErrorMessage(detail);
+            setIsRefreshing(false);
+          }
+        } catch (fallbackErr) {
+          if (!cancelled) {
+            setErrorMessage(
+              fallbackErr instanceof Error ? fallbackErr.message : detail,
+            );
+            setIsRefreshing(false);
+          }
+        }
       }
     }
 
