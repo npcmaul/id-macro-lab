@@ -122,7 +122,7 @@ export function HeroStage({
                       type="button"
                       aria-pressed={range === r}
                       onClick={() => onSelectRange(r)}
-                      className="min-h-[36px] min-w-[40px] cursor-pointer px-2 text-[12px] font-medium transition-colors"
+                      className="min-h-[40px] min-w-[40px] cursor-pointer px-2 text-[12px] font-medium transition-colors"
                       style={{
                         borderRadius: '4px',
                         backgroundColor:

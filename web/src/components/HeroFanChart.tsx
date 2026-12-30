@@ -668,7 +668,7 @@ export function HeroFanChart({
                 fontSize={9}
                 fontFamily="var(--font-mono)"
               >
-                &lt;= {formatLevel(assetKey, firstBin.low, true)}
+                &lt;= {formatLevel(assetKey, firstBin.high, true)}
               </text>
               <text
                 x={distX0 + 2}
@@ -677,7 +677,7 @@ export function HeroFanChart({
                 fontSize={9}
                 fontFamily="var(--font-mono)"
               >
-                &gt;= {formatLevel(assetKey, lastBin.high, true)}
+                &gt;= {formatLevel(assetKey, lastBin.low, true)}
               </text>
             </>
           ) : null}
@@ -911,9 +911,9 @@ export function HeroFanChart({
                   style={{ color: 'var(--ink)' }}
                 >
                   {inspect.index === 0
-                    ? `<= ${formatLevel(assetKey, inspectedBin.low, true)} (open tail)`
+                    ? `<= ${formatLevel(assetKey, inspectedBin.high, true)} (open tail)`
                     : inspect.index === bins.length - 1
-                      ? `>= ${formatLevel(assetKey, inspectedBin.high, true)} (open tail)`
+                      ? `>= ${formatLevel(assetKey, inspectedBin.low, true)} (open tail)`
                       : `${formatLevel(assetKey, inspectedBin.low, true)} - ${formatLevel(assetKey, inspectedBin.high, true)}`}
                 </div>
                 <div className="flex justify-between gap-3">

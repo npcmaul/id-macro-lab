@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
+import { HeroFanChart } from '../components/HeroFanChart';
 import bundledSnapshotRaw from '../data/bundled_snapshot.json';
 import {
   buildSegmentedPath,
@@ -8,7 +9,7 @@ import {
   calculateIhsgImpact,
   PREFS_STORAGE_KEY,
 } from '../lib/exposure';
-import { pctFromSpot } from '../lib/format';
+import { formatLevel, pctFromSpot } from '../lib/format';
 import {
   extractReplayPoints,
   extractSeriesPoints,
@@ -318,5 +319,71 @@ describe('Rupiah & IHSG Risk Pulse v2 - Schema, Fan, Replay, Analogs, Zero-Jargo
       ).not.toBeInTheDocument();
     });
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('labels open-ended histogram edge bins with <= firstBin.high and >= lastBin.low in axis and tooltip', () => {
+    const parsed = parseRiskSnapshot(bundledSnapshotRaw);
+    const asset = parsed.ihsg;
+    const bins = asset.terminal_distribution.bins;
+    const firstBin = bins[0];
+    const lastBin = bins[bins.length - 1];
+    if (!firstBin || !lastBin) {
+      throw new Error('Expected 16 terminal distribution bins');
+    }
+
+    const expectedLowLabel = `<= ${formatLevel('ihsg', firstBin.high, true)}`;
+    const expectedHighLabel = `>= ${formatLevel('ihsg', lastBin.low, true)}`;
+    const wrongLowLabel = `<= ${formatLevel('ihsg', firstBin.low, true)}`;
+    const wrongHighLabel = `>= ${formatLevel('ihsg', lastBin.high, true)}`;
+
+    render(
+      <HeroFanChart
+        assetKey="ihsg"
+        asset={asset}
+        range="6M"
+        showStructural={true}
+        showMacro={false}
+        width={860}
+        height={410}
+      />,
+    );
+
+    expect(screen.getByText(expectedLowLabel)).toBeInTheDocument();
+    expect(screen.getByText(expectedHighLabel)).toBeInTheDocument();
+    expect(screen.queryByText(wrongLowLabel)).not.toBeInTheDocument();
+    expect(screen.queryByText(wrongHighLabel)).not.toBeInTheDocument();
+
+    const svg = screen.getByRole('img', {
+      name: /IHSG 6M history and 20-day forward close probability fan/i,
+    });
+    vi.spyOn(svg, 'getBoundingClientRect').mockReturnValue({
+      x: 0,
+      y: 0,
+      left: 0,
+      top: 0,
+      right: 860,
+      bottom: 410,
+      width: 860,
+      height: 410,
+      toJSON: () => ({}),
+    });
+
+    // Hover bin 0 (bottom of histogram column: distX0 = 682, padT + plotH = 380)
+    fireEvent(
+      svg,
+      new MouseEvent('pointermove', { bubbles: true, clientX: 692, clientY: 378 }),
+    );
+    expect(
+      screen.getByText(`${expectedLowLabel} (open tail)`),
+    ).toBeInTheDocument();
+
+    // Hover bin 15 (top of histogram column: distX0 = 682, padT = 28)
+    fireEvent(
+      svg,
+      new MouseEvent('pointermove', { bubbles: true, clientX: 692, clientY: 30 }),
+    );
+    expect(
+      screen.getByText(`${expectedHighLabel} (open tail)`),
+    ).toBeInTheDocument();
   });
 });

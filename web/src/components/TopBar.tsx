@@ -118,7 +118,7 @@ export function TopBar({
               type="button"
               aria-pressed={theme === 'dark'}
               onClick={() => onSetTheme('dark')}
-              className="inline-flex min-h-[34px] min-w-[40px] cursor-pointer items-center justify-center gap-1 px-2 text-[12px] font-medium sm:px-2.5"
+              className="inline-flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center gap-1 px-2 text-[12px] font-medium sm:px-2.5"
               style={{
                 borderRadius: '3px',
                 backgroundColor:
@@ -133,7 +133,7 @@ export function TopBar({
               type="button"
               aria-pressed={theme === 'light'}
               onClick={() => onSetTheme('light')}
-              className="inline-flex min-h-[34px] min-w-[40px] cursor-pointer items-center justify-center gap-1 px-2 text-[12px] font-medium sm:px-2.5"
+              className="inline-flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center gap-1 px-2 text-[12px] font-medium sm:px-2.5"
               style={{
                 borderRadius: '3px',
                 backgroundColor:
@@ -174,7 +174,7 @@ export function TopBar({
             <button
               type="button"
               onClick={onRetry}
-              className="min-h-[36px] cursor-pointer border px-3 text-[12px] font-semibold"
+              className="min-h-[40px] cursor-pointer border px-3 text-[12px] font-semibold"
               style={{
                 borderColor: 'var(--warn)',
                 color: 'var(--warn)',
