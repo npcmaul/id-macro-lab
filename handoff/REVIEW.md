@@ -248,3 +248,30 @@
 - **Colab Proof, Static & Hygiene Gates:** `pytest -q --tb=short` -> `54 passed` (`100%`, 0 skipped); `ruff check scripts/ tests/` -> `PASS`; `mypy --strict scripts/ tests/` -> `PASS` (`17` source files); `python3 scripts/verify_colab_proof.py` -> `PASS`; `verify-hygiene.sh --base origin/main --json .` -> `PASS` (`6/6`, `AUDIT_TIER: TIER_2_REQUIRED`); `colab usage` -> `Active assignments: 0`, `399.99 CU` (`0.00/hr`); zero edits to immutable `S1.4a` scripts, `data/raw/*`, `data/processed/*`, or `research/paket-riset-archive/*`.
 - **Open Unverified Disclosures Carried Forward to `S1.5`:** `RQ4` (`B08`) stays open under Amendment `A2`; manual `B03` primary legal verification stays open due to portal WAF/SPA/PDF blocks; `A13` (5 priority studies full-text check) and fresh-context Tier 3 cross-vendor audit are queued in `S1.5`; interactive GitHub OAuth "Open In Colab" against the private repo remains unverified in headless CLI mode.
 - **Final Verdict:** **`PASS`** (Ready for operator 1-Click Push/Squash-Merge approval on PR #9 to `main`, committing this review log + `docs/ROADMAP.md` `PASS` update, and starting `S1.5`).
+
+---
+
+## Wave 1 Slice `S1.5` - `A13` Full-Text Audit, Tier 3 Cross-Vendor Audit & Conclusion Lock (2026-12-30)
+
+- **Audit Mode & Models:**
+  - **Tier 3 Cross-Vendor CLI (Disposable Detached Worktree `/tmp/tier3-wt-s15`):** `cross-vendor-cli` (`opencode/deepseek-v4.1-flash-free`, DeepSeek V4.1 via OpenCode `v2.6.6`, strictly read-only, output written outside repo to `/tmp/tier3-review-s15.md`; Anthropic Claude CLI hit weekly limit resetting Dec 31 and OpenAI Codex CLI hit usage limit resetting Jan 11).
+  - **Parallel Fresh-Context Adversarial Auditor:** Read-only `pro` subagent (`python3 -B`, zero repo writes).
+- **Reviewed Commit SHA:** `c2b341a3e9aba5f1a7c32c1f3d012ef233bf0585` (`main` after PR #9 `S1.4b` merge).
+- **Mandatory Gates Executed by Tier 3 Auditor (`exit 0` on all 5):**
+  - `bash ~/Projects/github/npcmaul/agent-stack/scripts/verify-hygiene.sh --base origin/main .` -> `exit 0` (`PASS`, `6/6`)
+  - `ruff check scripts/ tests/` -> `exit 0` (`All checks passed!`)
+  - `mypy --strict --cache-dir=/tmp/mypy-tier3 scripts/ tests/` -> `exit 0` (`17 source files`)
+  - `pytest -q --tb=short -p no:cacheprovider -o cache_dir=/tmp/pytest-tier3` -> `exit 0` (`54 passed`, `0` skipped)
+  - `python3 -B scripts/verify_colab_proof.py` -> `exit 0` (`COLAB PROOF GATE: PASS`)
+  - Added Tier 3 adversarial probes: `16/16` `MANIFEST.json` parity, `12/12` Colab CPU receipts + twin bundle SHA-256 parity across `S1.1`/`S1.2a`/`S1.3a`/`S1.4a`, notebook SHA-256 `bfb68c28...` (`2,196,944` B `< 3 MB`, `36/36` code cells, `0` errors), `50`-CSV strict zero-2026 date scan + `P33` `0` HTTP / `EXCLUDED_2026`, cross-slice scientific consistency (`B14`/`B05`/`B07`/`B11`/`B08`/`B06`/`A29`/`B01`/`B03`), and static anti-cheating / no-lookahead audit.
+- **`graphify` Queries Executed (Tier 3):** `none`.
+- **Isolation Check:** Main checkout `git status --porcelain` verified clean (`0` lines) before `git worktree remove --force /tmp/tier3-wt-s15`; `second-brain`: `none`; sealed `B09` `arsip/`: `none`; `0` violations.
+- **Tier 3 Cross-Vendor Findings (`0 CRITICAL`, `0 MAJOR`, `3 MINOR` -> `PASS`):**
+  - `T3-MINOR-1` & `T3-MINOR-3` (`docs/GLOSSARY.md` stale `queued` / `A29` / `8`-file manifest counts): **CLOSED** in `S1.5`.
+  - `T3-MINOR-2` (`notebooks/id_macrofinancial_regimes.ipynb` cell `3` Ch. `2` wording `"queued in S1.4/B01 and B03"`): **DOCUMENTED NON-BLOCKING** (avoids unnecessary Colab CPU notebook re-run solely for a 1-line Ch. 2 tense nit while `0.3` Scorecard, Ch. `7.6`/`7.7`, and Ch. `8`-`9` report live `S1.4` results; fixable if the notebook is ever re-executed post-`2026Q4`).
+- **Parallel Fresh-Context Wave 1 Audit Findings (`0 CRITICAL`, `3 MAJOR` docs-only SSoT, `7 MINOR`):**
+  - `MAJOR-1` (`docs/GLOSSARY.md`), `MAJOR-2` (`docs/COLAB_MCP_PROTOCOL.md`), `MAJOR-3` (`handoff/BRIEF.md`), plus `MINOR-2` (`A15` `+0.004458` vs `0.0044` precision), `MINOR-3` (`docs/FEATURE_MAP.md`), `MINOR-4` (`docs/ROADMAP.md`), and `MINOR-5` (`README.md`): **ALL CLOSED** in `S1.5` (`0` Colab CU).
+  - Non-blocking notebook wording nits (`cell-088-md` `9.1` `input_hashes` checked for `S14` while `output_hashes` checked across all 4 JSONs; `cell-084-code` `T5` `"6/9 input series"` label): **DOCUMENTED NON-BLOCKING** alongside `T3-MINOR-2`.
+- **`A13` Five-Study Full-Text Audit (`research/a13_fulltext_audit.md`):** Opened `2/5` OA PDFs verbatim (`B073` Vitriyah et al. `2020`, `2015M01-2019M12` post-AFC, no removal test; `B074` Fatmawati et al. `2020`, `1996M01-2018M01` AFC in sample, single full-sample FSI + VAR(`3`), zero crisis-removal re-estimation), raising opened full texts from `7` to `9` (`6` AFC-in-sample, `3` post-AFC, `0/9` crisis-removal re-estimations). Remaining `3/5` (`B070` MIT Press paywall after verifying 2013 ADB WP `333` omits Indonesia; `B147` DLSU Animo Repository `HTTP 403` WAF; `B156` AIP paywall) stay `UNVERIFIED` (`not_seen`, zero bypasses). `A13` locked as `PARTIALLY_CLOSED_RESIDUAL_ACCESS_BLOCKED`.
+- **Conclusion Lock Deliverable:** `research/final_research_conclusion_lock.md` locks surviving Wave 1 findings, the permanent hard kill list, qualified caveats, open items (`RQ4`/`B08`, `A13` residual `3/5`, manual `B03`, blocked free sources, sealed `B09`, interactive Colab OAuth), and Wave 2 (`S2.1`) handoff boundary.
+- **Final Verdict:** **`PASS`** (Wave 1 `S1.1`-`S1.5` complete; ready for operator approval to squash-merge PR #10 to `main` and re-grill `Q3` / Wave 2 `S2.1`).
