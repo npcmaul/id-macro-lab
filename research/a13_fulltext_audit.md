@@ -1,0 +1,33 @@
+# Audit `A13`: Five-Priority-Study Full-Text Verification (`K16` / `N2`)
+
+Date: `2026-12-30` (Wave 1 Slice `S1.5`, anchored to `main` commit `c2b341a` and mirrored `B02` baseline in `research/paket-riset-archive/5-UNTUK-AGENT-AI/rancangan-riset/eksplorasi/B02/hasil.md`).
+Owner: `@orchestrator` (read-only full-text literature verification; zero paywall or WAF bypasses).
+
+---
+
+## 1. Objective & Falsification Rule (`K16` / `A13`)
+
+- **Claim tested (`K16`, `N2` crisis-removal gap):** Among opened Indonesia macrofinancial regime and composite index studies, none reports re-estimating its index or regime model after excluding the `1997-1999` Asian Financial Crisis (AFC).
+- **Falsification rule (`agen/temuan-audit.csv`, `A13`):** One opened full text reporting a re-estimation of an Indonesia regime or financial-conditions/stress index excluding `1997-1999` falsifies `K16`.
+- **Pre-`S1.5` baseline (`B02`, `2026-12-25`):** `7` full texts opened (`5` containing `1997-1999` in sample without crisis-removal re-estimation: Heriqbaldi et al. `2014`, Juhro and Iyke `2019`, Kohsaka and Shinkai `2014`, Sugiyanto et al. `2018`, Cerra and Saxena `2005`; `2` post-AFC without `1997-1999` in sample: Safuan et al. `2022`, Harun et al. `2021`). `54` screened studies remained abstract/metadata-only (`not_seen`), with `A13` naming `5` priority studies to inspect next: `B073`, `B074`, `B070`, `B147`, and `B156`.
+
+---
+
+## 2. Verification Ledger (All 5 `A13` Priority Studies)
+
+| ID | Citation & Identifier | Access Status | Sample Window & Method | `1997-1999` AFC in Sample? | Crisis-Removal Re-Estimation? | Effect on `K16` |
+| --- | --- | --- | --- | --- | --- | --- |
+| `B073` | Vitriyah, Adenan, & Yunitasari (`2020`), *Financial Stress Index in Indonesia*, *IJCIRAS* `3(3)`: `16-21`, OpenAlex `W3110173668` | **`FULL_TEXT_OPENED`** (OA PDF `http://www.ijciras.com/PublishedPaper/IJCIRAS1645.pdf`, `6` pp., `272,472` B, `HTTP 200`) | Monthly `2015M01-2019M12` (Sec. `3`, p. `17`); exploratory factor analysis on `9` banking/money-market variables forming `3` FSI composites compared with inflation | **No** (`1997-1998` cited only as intro background in Sec. `1`) | **None** (post-AFC sample; no removal/sensitivity run) | Does NOT falsify `K16` (joins post-AFC opened group) |
+| `B074` | Fatmawati, Sugema, & Pasaribu (`2020`), *Financial Stress and Economic Activity Analysis in Indonesia*, *IJSRSET* `7(2)`: `637-643`, DOI `10.32628/IJSRSET2072123` | **`FULL_TEXT_OPENED`** (OA PDF `https://ijsrset.com/paper/6407.pdf`, `7` pp., `286,622` B, `HTTP 200`) | Monthly `1996M01-2018M01` (Abstract & Sec. `II`, pp. `637-638`); Indonesia FSI (following Park & Mercado `2014`) + single 3-variable VAR(`3`) (`FSI`, `LNCPI`, `IR`) with `20`-month Cholesky IRFs | **Yes** (explicitly highlights `1997-1998` AFC, `16` bank liquidations, July `1998` peak rate, `77.63%` `1998` inflation) | **None** (single full-sample FSI + VAR(`3`); zero ex-`1997-1999` re-estimation, zero crisis dummies, zero subsample splits) | Does NOT falsify `K16` (joins AFC-in-sample opened group with zero removal tests) |
+| `B070` | Debuque-Gonzales & Gochoco-Bautista (`2017`), *Financial Conditions Indexes and Monetary Policy in Asia*, *Asian Economic Papers* `16(2)`: `83-117`, DOI `10.1162/asep_a_00522` | **`PAYWALLED_NO_OA_PDF`** (OpenAlex `W2619816577` `is_oa: false`, subscription-gated at MIT Press) | Metadata/abstract: PCA-based quarterly FCIs for `8` Asian economies including Indonesia. Precursor ADB Economics WP No. `333` (`2013`, opened via EconStor `hdl:10419/109457`, `62` pp.) covers only `5` economies (Hong Kong, Japan, Korea, Malaysia, Singapore) and **excludes Indonesia** | Unverified in `2017` published full text | Unverified (`not_seen`; `2013` WP `333` cannot substitute because it omits Indonesia) | Remains `UNVERIFIED` (`not_seen`, not `absent`) |
+| `B147` | Sethapramote & Thepmongkol (`2018`), *Regime-Switching Business Cycle Synchronization in the ASEAN*, *DLSU Business & Economics Review* `27(2)`: `75-87`, DOI `10.59588/2243-786x.1244` | **`BLOCKED_OA_WAF`** (OpenAlex `W2787247240` `is_oa: true`; DLSU Animo Repository PDF `animorepository.dlsu.edu.ph/cgi/viewcontent.cgi?article=1244&context=ber` returned `HTTP 403` anti-bot challenge; zero WAF bypass attempted) | Metadata/abstract: quarterly real GDP (`1994-2014`) Markov-switching regime probabilities + PCA for `6` ASEAN economies including Indonesia; secondary search summary mentions `1994-2004` vs `2005-2014` sub-periods | Likely yes per metadata (`1994-2014`), full text unopened | Unverified (`not_seen`; manual browser/library read recommended given possible `2005-2014` split) | Remains `UNVERIFIED` (`not_seen`, not `absent`) |
+| `B156` | Fajar, Darwis, & Darmawan (`2017`), *Spectral analysis and markov switching model of Indonesia business cycle*, *AIP Conference Proceedings* `1827(1)`: `020031`, DOI `10.1063/1.4979447` | **`PAYWALLED_NO_OA_PDF`** (OpenAlex `W2604074136` `is_oa: false`, subscription-gated at AIP Publishing) | Abstract: quarterly real GDP `1983Q1-2016Q2`, HP filter (`lambda=988.474`), spectral analysis, and `MSIV-AR(2)` regime-switching model | Likely yes per abstract (`1983Q1-2016Q2`), full text unopened | Unverified (`not_seen`; abstract mentions no crisis-removal test) | Remains `UNVERIFIED` (`not_seen`, not `absent`) |
+
+---
+
+## 3. Updated `A13` / `K16` Verdict & Claim Boundary
+
+- **Opened full texts updated (`B02` + `S1.5`):** Expanded from **`7` -> `9`** opened full texts (`6` containing `1997-1999` AFC in sample: Heriqbaldi et al. `2014`, Juhro and Iyke `2019`, Kohsaka and Shinkai `2014`, Sugiyanto et al. `2018`, Cerra and Saxena `2005`, and Fatmawati, Sugema, & Pasaribu `2020` [`B074`]; `3` post-AFC without `1997-1999` in sample: Safuan et al. `2022`, Harun et al. `2021`, and Vitriyah, Adenan, & Yunitasari `2020` [`B073`]).
+- **Crisis-removal re-estimations found across opened full texts:** **`0/9`**.
+- **`A13` Audit Status:** **`PARTIALLY_CLOSED_RESIDUAL_ACCESS_BLOCKED`** (`2/5` priority OA PDFs directly verified verbatim; `3/5` (`B070`, `B147`, `B156`) blocked by publisher paywalls or repository WAF without bypass).
+- **Mandatory `K16` Discipline:** Do NOT claim universal absence across the full Indonesian literature. State strictly: *"Among the `9` opened Indonesia regime and composite-index full texts (`6` spanning `1997-1999`, `3` post-AFC), none reports re-estimating the index or regime model excluding `1997-1999`; `52` remaining screened studies (including paywalled/WAF-blocked priority items `B070`, `B147`, `B156`) remain unverified beyond abstracts/metadata and are not claimed absent."*

@@ -9,11 +9,11 @@ This document keeps the repository self-contained without modifying `agent-stack
 
 | Surface | Status | Details |
 | :--- | :--- | :--- |
-| **Google Colab CLI (`google-colab-cli`)** | `VERIFIED` | Installed (`0.8.1`), authenticated via Linux Secret Service keyring, `200.00 CU` balance, `0.00/hr` active rate. |
+| **Google Colab CLI (`google-colab-cli`)** | `VERIFIED` | Installed (`0.8.1`), authenticated via Linux Secret Service keyring (`200.00 CU/month` base Pro allowance; `399.99 CU` live balance as of `2026-12-29`, `0.00/hr` active rate). |
 | **Colab MCP Server (`colab-mcp`)** | `VERIFIED` | Installed (`1.0.1`), registered in host `~/.gemini/config/mcp_config.json` and OpenBot sandbox `~/Work/openbot-sandbox/home/.gemini/config/mcp_config.json`. |
 | **OpenBot Sandbox Auth** | `VERIFIED` | Running `colab usage` under OpenBot sandbox `HOME` reads the same keyring token over D-Bus without copying credentials. |
 | **GitHub Repository** | `VERIFIED` | Private repository `npcmaul/id-macrofinancial-regimes` on `main`, managed `pre-commit` and `pre-push` hygiene hooks active. |
-| **Colab Progress Notebook** | `VERIFIED` | `notebooks/id_macrofinancial_regimes.ipynb` (6 cells, nbformat 4.5) linked via **Open In Colab** badge. |
+| **Colab Replication Notebook** | `VERIFIED` | `notebooks/id_macrofinancial_regimes.ipynb` (`104` cells: `36` code, `68` markdown, Chapters `0-9`, `F1-F13`, `T1-T9`, nbformat `4.5`, `< 3 MB`) linked via **Open In Colab** badge. |
 | **Google Cloud Platform (`gcloud`, GCE, GCS, Vertex AI)** | `NOT PROVISIONED` | `gcloud` CLI is not installed and no Cloud Billing account/card is linked in this workspace. |
 
 > **Critical distinction:** Google Colab is NOT a Google Cloud Platform (GCP) virtual machine.
@@ -113,12 +113,10 @@ flowchart LR
     D -.-> E["Optional manual Drive copy/mount"]
 ```
 
-- **Automated path (zero blocking):** `@ds` updates `scripts/`, `notebooks/id_macrofinancial_regimes.ipynb` (including its Progress Log table), and `data/MANIFEST.json`, then pushes a feature branch to GitHub.
+- **Automated path (zero blocking):** `@ds` updates `scripts/`, `notebooks/id_macrofinancial_regimes.ipynb` (executed top-to-bottom on Colab CPU via `scripts/run_s12b_notebook.py`), and `data/MANIFEST.json`, then pushes a feature branch to GitHub.
 - **Viewing in Google Colab:** Open the **Open In Colab** badge from `README.md` or GitHub. Because `npcmaul/id-macrofinancial-regimes` is private, enable **Include private repos** in Colab's GitHub OAuth prompt.
-- **Google Drive limitation:** Calling `drive.mount('/content/drive')` inside headless `colab run` or unattended MCP execution blocks on interactive browser OAuth and fails.
-- **Supported Drive options:**
-  1. In the Colab browser tab, choose **File -> Save a copy in Drive** after opening the notebook from GitHub.
-  2. When working interactively in the browser tab, uncomment Cell 2 of `notebooks/id_macrofinancial_regimes.ipynb` to mount `/content/drive/MyDrive/id-macrofinancial-regimes`.
+- **Google Drive limitation:** Calling `drive.mount('/content/drive')` inside headless `colab run` or unattended MCP execution blocks on interactive browser OAuth and fails; the repository notebook contains zero `drive.mount()` calls.
+- **Supported Drive option:** In the Colab browser tab, choose **File -> Save a copy in Drive** after opening the notebook from GitHub (or run an interactive Drive mount manually in a personal browser copy, never committed to the repo).
 
 Do NOT embed blocking `drive.mount()` calls in scripts executed via `colab run`.
 
@@ -184,8 +182,11 @@ colab usage
 # Stop all active CLI Colab runtimes (run after every CLI session)
 colab stop --all
 
-# Run a Python script on an ephemeral Colab CPU VM
-colab run scripts/<script_name>.py
+# Run a Python script on an ephemeral Colab CPU VM with SHA-256 proof receipt
+bash scripts/run_on_colab.sh scripts/<script_name>.py
+
+# Verify Colab proof gate and full test suite
+python3 scripts/verify_colab_proof.py && pytest -q --tb=short
 
 # Check local workstation RAM/swap envelope before parallel OpenBot work
 bash ~/Projects/github/npcmaul/agent-stack/scripts/resource-guard.sh --json
