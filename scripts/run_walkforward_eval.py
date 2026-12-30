@@ -40,7 +40,9 @@ OUT_KEY_MAP = {OUT_PRED: "PREDICTIONS", OUT_SUMMARY: "SUMMARY"}
 SHA256_RE = re.compile(r"OUT_SHA256_([A-Z0-9_]+)=([0-9a-f]{64})")
 SEED = 42
 EWMA_LAMBDA = 0.94
-ALPHAS = (1e-3, 1e-2, 1e-1)
+ALPHA_MULTS = (0.005, 0.02, 0.06, 0.15)
+MIN_OBS_DAILY = 504
+MIN_OBS_MONTHLY = 24
 CS = (0.01, 0.1, 1.0)
 SUBPERIODS = (
     ("P1", "0000-01-01", "2015-12-31"),
@@ -230,15 +232,18 @@ def classify_quantile_verdict(
     cov_err: float,
     best_cand_skill_vs_b1: float,
     best_bl_skill_vs_b1: float,
+    best_bl_cov_err: float,
 ) -> str:
-    """Pre-registered anti-delusion verdict for quantile targets."""
+    """Pre-registered anti-delusion verdict for quantile targets (Amendment A2.3)."""
     if (
         best_skill_vs_bl >= 0.02
         and sum(1 for s in sub_skills_vs_bl if s >= 0.0) >= 2
         and cov_err <= 0.03
     ):
         return "PASS"
-    if best_cand_skill_vs_b1 > 0.0 or best_bl_skill_vs_b1 > 0.0:
+    if best_cand_skill_vs_b1 > 0.0 or (
+        best_bl_skill_vs_b1 >= 0.02 and best_bl_cov_err <= 0.03
+    ):
         return "DEMOTE_TO_MONITOR"
     return "KILL"
 
@@ -252,8 +257,9 @@ def classify_event_verdict(
     best_bl_bss_vs_b1: float,
     b2_auroc: float | None,
 ) -> str:
-    """Pre-registered anti-delusion verdict for event probability targets."""
+    """Pre-registered anti-delusion verdict for event probability targets (Amendment A2.3)."""
     au = cand_auroc or 0.0
+    b2_au = b2_auroc or 0.0
     if (
         best_bss_vs_bl >= 0.02
         and sum(1 for s in sub_bss_vs_bl if s >= 0.0) >= 2
@@ -262,10 +268,10 @@ def classify_event_verdict(
     ):
         return "PASS"
     if (
-        best_cand_bss_vs_b1 > 0.0
-        or best_bl_bss_vs_b1 > 0.0
+        (best_cand_bss_vs_b1 > 0.0 and au >= 0.55)
         or au >= 0.65
-        or (b2_auroc or 0.0) >= 0.65
+        or (best_bl_bss_vs_b1 >= 0.02 and b2_au >= 0.55)
+        or b2_au >= 0.65
     ):
         return "DEMOTE_TO_MONITOR"
     return "KILL"
@@ -366,33 +372,71 @@ def _build_matrix(rows: list[dict[str, Any]], cols: Sequence[str], np: Any) -> A
     )
 
 
-def _fit_transform_causal(x_tr: Any, x_te: Any, np: Any) -> tuple[Any, Any]:
-    finite = np.isfinite(x_tr)
-    has_val = finite.any(axis=0)
-    keep_idx = np.where(has_val)[0]
+def _eligible_col_mask(x_ref: Any, min_obs: int, np: Any) -> Any:
+    """Boolean mask of columns with >= min_obs finite rows and observed std > 1e-12."""
+    n_cols = int(x_ref.shape[1])
+    mask = np.zeros(n_cols, dtype=bool)
+    for j in range(n_cols):
+        col = x_ref[:, j]
+        fin = np.isfinite(col)
+        if int(fin.sum()) < min_obs:
+            continue
+        if float(np.nanstd(col[fin])) > 1e-12:
+            mask[j] = True
+    return mask
+
+
+def _fit_transform_causal(
+    x_tr: Any,
+    x_te: Any,
+    np: Any,
+    min_obs: int = 1,
+    keep_mask: Any = None,
+) -> tuple[Any, Any]:
+    """Standardize using finite observed training rows only, then fill non-finite with 0.0."""
+    if int(x_tr.shape[1]) == 0:
+        return np.zeros((x_tr.shape[0], 0), dtype=np.float64), np.zeros(
+            (x_te.shape[0], 0), dtype=np.float64
+        )
+    mask = _eligible_col_mask(x_tr, min_obs, np) if keep_mask is None else np.asarray(
+        keep_mask, dtype=bool
+    )
+    keep_idx = np.where(mask)[0]
     if keep_idx.size == 0:
-        return np.zeros((x_tr.shape[0], 0)), np.zeros((x_te.shape[0], 0))
-    xt = x_tr[:, keep_idx].copy()
-    xe = x_te[:, keep_idx].copy()
-    meds = np.nanmedian(xt, axis=0)
-    for j in range(xt.shape[1]):
-        xt[~np.isfinite(xt[:, j]), j] = meds[j]
-        xe[~np.isfinite(xe[:, j]), j] = meds[j]
-    stds = xt.std(axis=0)
-    nz = stds > 1e-12
-    if not nz.any():
-        return np.zeros((x_tr.shape[0], 0)), np.zeros((x_te.shape[0], 0))
-    xt = xt[:, nz]
-    xe = xe[:, nz]
-    mus = xt.mean(axis=0)
-    sds = xt.std(axis=0)
-    return (xt - mus) / sds, (xe - mus) / sds
+        return np.zeros((x_tr.shape[0], 0), dtype=np.float64), np.zeros(
+            (x_te.shape[0], 0), dtype=np.float64
+        )
+    cols_tr: list[Any] = []
+    cols_te: list[Any] = []
+    for j in keep_idx:
+        col_tr = x_tr[:, j]
+        fin_tr = np.isfinite(col_tr)
+        if int(fin_tr.sum()) < min_obs:
+            continue
+        obs = col_tr[fin_tr]
+        mu = float(np.nanmean(obs))
+        sd = float(np.nanstd(obs))
+        if not math.isfinite(sd) or sd <= 1e-12:
+            continue
+        z_tr = np.zeros(x_tr.shape[0], dtype=np.float64)
+        z_tr[fin_tr] = (obs - mu) / sd
+        col_te = x_te[:, j]
+        fin_te = np.isfinite(col_te)
+        z_te = np.zeros(x_te.shape[0], dtype=np.float64)
+        z_te[fin_te] = (col_te[fin_te] - mu) / sd
+        cols_tr.append(z_tr)
+        cols_te.append(z_te)
+    if not cols_tr:
+        return np.zeros((x_tr.shape[0], 0), dtype=np.float64), np.zeros(
+            (x_te.shape[0], 0), dtype=np.float64
+        )
+    return np.column_stack(cols_tr), np.column_stack(cols_te)
 
 
-def _fit_predict_qr_dual(
+def _fit_predict_qr_dual_coef(
     x_tr: Any, y_tr: Any, x_te: Any, q: float, alpha: float, np: Any, linprog_fn: Any
-) -> list[float]:
-    """Exact L1-regularized quantile regression via Koenker dual LP (61 rows vs 5k+ primal)."""
+) -> tuple[list[float], Any]:
+    """Exact L1-regularized quantile regression via Koenker dual LP returning (preds, w)."""
     n, p = x_tr.shape
     a_eq = np.ones((1, n), dtype=np.float64)
     a_ub = np.vstack((x_tr.T, -x_tr.T))
@@ -411,13 +455,23 @@ def _fit_predict_qr_dual(
     b = float(-res.eqlin.marginals[0])
     m = res.ineqlin.marginals
     w = m[p:] - m[:p]
-    return [float(v) for v in (x_te @ w + b)]
+    return [float(v) for v in (x_te @ w + b)], w
+
+
+def _fit_predict_qr_dual(
+    x_tr: Any, y_tr: Any, x_te: Any, q: float, alpha: float, np: Any, linprog_fn: Any
+) -> list[float]:
+    """Exact L1-regularized quantile regression via Koenker dual LP (61 rows vs 5k+ primal)."""
+    preds, _ = _fit_predict_qr_dual_coef(x_tr, y_tr, x_te, q, alpha, np, linprog_fn)
+    return preds
 
 
 def _fit_predict_quantile_fold(
     x_full_tr: Any, x_full_te: Any, x_har_tr: Any, x_har_te: Any,
     y_tr: Any, scales_tr: Any, scales_te: Any, q: float, embargo: int,
     np: Any, linprog_fn: Any, hgb_cls: Any,
+    min_obs: int = MIN_OBS_DAILY,
+    fold_meta: dict[str, Any] | None = None,
 ) -> dict[str, list[float]]:
     n_tr, n_te = len(y_tr), x_full_te.shape[0]
     b1_val = _quantile([float(v) for v in y_tr], q)
@@ -428,28 +482,39 @@ def _fit_predict_quantile_fold(
     c_q = _quantile(z_tr, q) if z_tr else b1_val
     b2_p = [c_q * float(s) if s > 1e-12 else b1_val for s in scales_te]
 
-    xh_tr, xh_te = _fit_transform_causal(x_har_tr, x_har_te, np)
+    xh_tr, xh_te = _fit_transform_causal(x_har_tr, x_har_te, np, min_obs=1)
     if xh_tr.shape[1] > 0:
         b3_p = _fit_predict_qr_dual(xh_tr, y_tr, xh_te, q, 1e-4, np, linprog_fn)
     else:
         b3_p = list(b1_p)
 
-    xf_tr, xf_te = _fit_transform_causal(x_full_tr, x_full_te, np)
+    val_start = int(0.8 * n_tr)
+    in_end = max(10, val_start - embargo)
+    use_inner = val_start < n_tr and in_end >= 20
+    keep_mask = _eligible_col_mask(x_full_tr[:in_end], min_obs, np) if use_inner else None
+    xf_tr, xf_te = _fit_transform_causal(
+        x_full_tr, x_full_te, np, min_obs=min_obs, keep_mask=keep_mask
+    )
+    m1_constant = True
+    s_q = math.sqrt(q * (1.0 - q))
+    alphas = tuple(mult * s_q for mult in ALPHA_MULTS)
+    best_a = alphas[1]
     if xf_tr.shape[1] > 0:
-        val_start = int(0.8 * n_tr)
-        in_end = max(10, val_start - embargo)
-        best_a = ALPHAS[1]
-        if val_start < n_tr and in_end >= 20:
-            xi_tr, xi_va = _fit_transform_causal(x_full_tr[:in_end], x_full_tr[val_start:], np)
+        if use_inner:
+            xi_tr, xi_va = _fit_transform_causal(
+                x_full_tr[:in_end], x_full_tr[val_start:], np,
+                min_obs=min_obs, keep_mask=keep_mask,
+            )
             if xi_tr.shape[1] > 0:
                 best_l = math.inf
                 yv = [float(v) for v in y_tr[val_start:]]
-                for a in ALPHAS:
+                for a in alphas:
                     pv = _fit_predict_qr_dual(xi_tr, y_tr[:in_end], xi_va, q, a, np, linprog_fn)
                     lv = pinball_loss(yv, pv, q)
                     if lv < best_l:
                         best_l, best_a = lv, a
-        m1_p = _fit_predict_qr_dual(xf_tr, y_tr, xf_te, q, best_a, np, linprog_fn)
+        m1_p, m1_w = _fit_predict_qr_dual_coef(xf_tr, y_tr, xf_te, q, best_a, np, linprog_fn)
+        m1_constant = bool(float(np.max(np.abs(m1_w))) <= 1e-10)
         m2_m = hgb_cls(
             loss="quantile", quantile=q, max_depth=3, min_samples_leaf=50,
             learning_rate=0.05, max_iter=100, l2_regularization=1.0,
@@ -458,12 +523,17 @@ def _fit_predict_quantile_fold(
         m2_p = [float(v) for v in m2_m.predict(xf_te)]
     else:
         m1_p, m2_p = list(b1_p), list(b1_p)
+    if fold_meta is not None:
+        fold_meta["m1_constant"] = m1_constant
+        fold_meta["best_alpha"] = best_a
+        fold_meta["n_features"] = int(xf_tr.shape[1])
     return {"b1": b1_p, "b2": b2_p, "b3": b3_p, "m1": m1_p, "m2": m2_p}
 
 
 def _fit_predict_event_fold(
     x_full_tr: Any, x_full_te: Any, x_own_tr: Any, x_own_te: Any,
     y_tr: Any, embargo: int, is_monthly: bool, np: Any, lr_cls: Any, hgb_cls: Any,
+    min_obs: int | None = None,
 ) -> dict[str, list[float]]:
     n_tr, n_te = len(y_tr), x_full_te.shape[0]
     base_rate = float(y_tr.mean())
@@ -471,20 +541,28 @@ def _fit_predict_event_fold(
     if len(set(int(v) for v in y_tr)) < 2:
         return {"b1": b1_p, "b2": list(b1_p), "m1": list(b1_p), "m2": list(b1_p)}
 
-    xo_tr, xo_te = _fit_transform_causal(x_own_tr, x_own_te, np)
+    xo_tr, xo_te = _fit_transform_causal(x_own_tr, x_own_te, np, min_obs=1)
     if xo_tr.shape[1] > 0:
         b2_m = lr_cls(C=1.0, solver="lbfgs", max_iter=500, random_state=SEED).fit(xo_tr, y_tr)
         b2_p = [float(v) for v in b2_m.predict_proba(xo_te)[:, 1]]
     else:
         b2_p = list(b1_p)
 
-    xf_tr, xf_te = _fit_transform_causal(x_full_tr, x_full_te, np)
+    eff_min_obs = (MIN_OBS_MONTHLY if is_monthly else MIN_OBS_DAILY) if min_obs is None else min_obs
+    val_start = int(0.8 * n_tr)
+    in_end = max(10, val_start - embargo)
+    use_inner = val_start < n_tr and in_end >= 20 and len(set(int(v) for v in y_tr[:in_end])) == 2
+    keep_mask = _eligible_col_mask(x_full_tr[:in_end], eff_min_obs, np) if use_inner else None
+    xf_tr, xf_te = _fit_transform_causal(
+        x_full_tr, x_full_te, np, min_obs=eff_min_obs, keep_mask=keep_mask
+    )
     if xf_tr.shape[1] > 0:
-        val_start = int(0.8 * n_tr)
-        in_end = max(10, val_start - embargo)
         best_c = CS[1]
-        if val_start < n_tr and in_end >= 20 and len(set(int(v) for v in y_tr[:in_end])) == 2:
-            xi_tr, xi_va = _fit_transform_causal(x_full_tr[:in_end], x_full_tr[val_start:], np)
+        if use_inner:
+            xi_tr, xi_va = _fit_transform_causal(
+                x_full_tr[:in_end], x_full_tr[val_start:], np,
+                min_obs=eff_min_obs, keep_mask=keep_mask,
+            )
             if xi_tr.shape[1] > 0:
                 best_b = math.inf
                 yv = [float(v) for v in y_tr[val_start:]]
@@ -519,6 +597,7 @@ def _evaluate_task(
     y_col = str(spec["y"])
     valid = [r for r in rows if r.get(y_col) is not None]
     min_tr, embargo, refit = (60, 2, 1) if is_m else (1260, int(spec["h"]), 63)
+    min_obs = MIN_OBS_MONTHLY if is_m else MIN_OBS_DAILY
     folds = walkforward_folds(len(valid), min_tr, embargo, refit)
     fcols = EMP_FEATURES if is_m else DAILY_FEATURES
     if asset == "fx":
@@ -547,13 +626,17 @@ def _evaluate_task(
 
     recs: list[dict[str, Any]] = []
     step = 25 if is_m else 1
+    m1_const_folds = 0
     for fi, (tr_idx, te_idx) in enumerate(folds):
         if spec["kind"] == "q":
+            meta: dict[str, Any] = {}
             p = _fit_predict_quantile_fold(
                 x_full[tr_idx], x_full[te_idx], x_har[tr_idx], x_har[te_idx],
                 y_all[tr_idx], scales[tr_idx], scales[te_idx], float(spec["q"]), embargo,
-                np, linprog_fn, hgb_r_cls,
+                np, linprog_fn, hgb_r_cls, min_obs=min_obs, fold_meta=meta,
             )
+            if meta.get("m1_constant", False):
+                m1_const_folds += 1
             for k, i in enumerate(te_idx):
                 recs.append({"task": spec["id"], "date": valid[i][date_col], "y_true": y_all[i],
                              "b1": p["b1"][k], "b2": p["b2"][k], "b3": p["b3"][k],
@@ -562,6 +645,7 @@ def _evaluate_task(
             p = _fit_predict_event_fold(
                 x_full[tr_idx], x_full[te_idx], x_own[tr_idx], x_own[te_idx],
                 y_all[tr_idx].astype(int), embargo, is_m, np, lr_cls, hgb_c_cls,
+                min_obs=min_obs,
             )
             for k, i in enumerate(te_idx):
                 recs.append({"task": spec["id"], "date": valid[i][date_col], "y_true": y_all[i],
@@ -570,16 +654,22 @@ def _evaluate_task(
         if fi == 0 or (fi + 1) % step == 0 or fi + 1 == len(folds):
             print(f"FOLD {spec['id']} {fi + 1}/{len(folds)}", flush=True)
     pred_log.extend(recs)
-    return _summarize_task(spec, recs)
+    return _summarize_task(spec, recs, n_folds=len(folds), m1_constant_folds=m1_const_folds)
 
 
-def _summarize_task(spec: dict[str, Any], recs: list[dict[str, Any]]) -> dict[str, Any]:
+def _summarize_task(
+    spec: dict[str, Any],
+    recs: list[dict[str, Any]],
+    n_folds: int = 0,
+    m1_constant_folds: int = 0,
+) -> dict[str, Any]:
     y_t = [float(r["y_true"]) for r in recs]
     dates = [str(r["date"]) for r in recs]
     base_info: dict[str, Any] = {
         "horizon": int(spec["h"]),
         "is_sensitivity": bool(spec.get("is_sensitivity", False)),
         "kind": str(spec["kind"]),
+        "n_folds": n_folds,
         "n_oos": len(recs),
         "oos_span": [dates[0], dates[-1]],
     }
@@ -605,13 +695,15 @@ def _summarize_task(spec: dict[str, Any], recs: list[dict[str, Any]]) -> dict[st
         sk_best = _skill(losses[best_cand], losses[best_bl])
         sk_cand_b1 = _skill(losses[best_cand], losses["b1"])
         sk_bl_b1 = _skill(losses[best_bl], losses["b1"])
-        verdict = classify_quantile_verdict(sk_best, sub_skills, covs[best_cand][1],
-                                            sk_cand_b1, sk_bl_b1)
+        verdict = classify_quantile_verdict(
+            sk_best, sub_skills, covs[best_cand][1], sk_cand_b1, sk_bl_b1, covs[best_bl][1]
+        )
         return {
             **base_info, "best_baseline": best_bl, "best_baseline_skill_vs_b1": round(sk_bl_b1, 6),
             "best_candidate": best_cand, "best_candidate_skill_vs_b1": round(sk_cand_b1, 6),
             "best_candidate_skill_vs_best_bl": round(sk_best, 6),
             "coverage_error": {m: round(covs[m][1], 6) for m in mnames},
+            "m1_constant_folds": m1_constant_folds,
             "observed_tail_rate": {m: round(covs[m][0], 6) for m in mnames},
             "pinball": {m: round(losses[m], 6) for m in mnames}, "quantile": q,
             "subperiods": subs, "verdict": verdict,
@@ -691,16 +783,10 @@ def _emit_b64(rel: str, data: bytes) -> None:
     print(f"===END_FILE:{rel}===", flush=True)
 
 
-def _run_from_payload(payload: str) -> int:
-    for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
-        os.environ.setdefault(var, "1")
-    np = importlib.import_module("numpy")
-    sp_opt = importlib.import_module("scipy.optimize")
-    lm = importlib.import_module("sklearn.linear_model")
-    ens = importlib.import_module("sklearn.ensemble")
-    linprog_fn, qr_cls, lr_cls = sp_opt.linprog, lm.QuantileRegressor, lm.LogisticRegression
-    hgb_r_cls, hgb_c_cls = ens.HistGradientBoostingRegressor, ens.HistGradientBoostingClassifier
-    # Runtime self-check: exact parity between Koenker dual LP and sklearn QuantileRegressor
+def _run_a2_self_checks(
+    np: Any, linprog_fn: Any, qr_cls: Any, lr_cls: Any, hgb_r_cls: Any, hgb_c_cls: Any
+) -> dict[str, bool]:
+    """Verify dual LP parity, Amendment A2 causal scaling, active M1 path, and no-lookahead."""
     rng = np.random.default_rng(SEED)
     cx = rng.standard_normal((80, 4))
     cy = 1.5 + cx @ np.array([2.0, -1.0, 0.5, 0.0]) + rng.standard_normal(80) * 0.3
@@ -710,6 +796,92 @@ def _run_from_payload(payload: str) -> int:
         max_d = float(np.max(np.abs(ref_p - dual_p)))
         assert max_d < 1e-6, f"Dual QR parity mismatch q={cq}: max_diff={max_d}"
     print("CHECK dual_qr_parity=PASS", flush=True)
+
+    # A2.1: observed-only mu/sd, min_obs drop, and inner-CV mask parity
+    x_sp = np.full((600, 3), math.nan, dtype=np.float64)
+    x_sp[:, 0] = rng.normal(10.0, 2.0, size=600)
+    x_sp[-500:, 1] = rng.normal(5.0, 1.0, size=500)
+    x_sp[-520:, 2] = rng.normal(100.0, 10.0, size=520)
+    x_sp_te = np.array([[10.0, -50.0, 110.0], [10.0, -50.0, math.nan]], dtype=np.float64)
+    z_tr, z_te = _fit_transform_causal(x_sp, x_sp_te, np, min_obs=MIN_OBS_DAILY)
+    assert z_tr.shape == (600, 2) and z_te.shape == (2, 2)
+    assert bool(np.all(z_tr[:80, 1] == 0.0)) and float(z_te[1, 1]) == 0.0
+    obs2 = x_sp[-520:, 2]
+    exp_z = (110.0 - float(np.nanmean(obs2))) / float(np.nanstd(obs2))
+    assert abs(float(z_te[0, 1]) - exp_z) < 1e-12
+    xm = np.full((30, 2), math.nan, dtype=np.float64)
+    xm[-23:, 0] = np.linspace(1.0, 23.0, 23)
+    xm[-24:, 1] = np.linspace(1.0, 24.0, 24)
+    zm_tr, zm_te = _fit_transform_causal(xm, np.array([[5.0, 12.5]]), np, min_obs=MIN_OBS_MONTHLY)
+    assert zm_tr.shape == (30, 1) and abs(float(zm_te[0, 0])) < 1e-12
+    x_late = np.full((600, 2), math.nan, dtype=np.float64)
+    x_late[:, 0] = rng.normal(0.0, 1.0, size=600)
+    x_late[500:, 1] = rng.normal(0.0, 1.0, size=100)
+    lmask = _eligible_col_mask(x_late[:450], MIN_OBS_MONTHLY, np)
+    assert list(lmask) == [True, False]
+    zl_tr, _ = _fit_transform_causal(
+        x_late, np.array([[0.5, 99.0]]), np, min_obs=MIN_OBS_MONTHLY, keep_mask=lmask
+    )
+    assert zl_tr.shape == (600, 1)
+    print("CHECK a2_causal_std=PASS", flush=True)
+
+    # A2.2 + counterfactual t > t0 mutation invariance through full folds
+    n_tr, n_te, p = 700, 30, 5
+    x_tr = rng.standard_normal((n_tr, p))
+    x_te = rng.standard_normal((n_te, p))
+    beta = np.array([1.8, -1.2, 0.7, 0.0, 0.4])
+    y_tr = x_tr @ beta + rng.standard_normal(n_tr) * 0.4
+    scales_tr = np.full(n_tr, 1.5)
+    scales_te = np.full(n_te, 1.5)
+    for q in (0.05, 0.95):
+        meta: dict[str, Any] = {}
+        out = _fit_predict_quantile_fold(
+            x_tr, x_te, x_tr[:, :2], x_te[:, :2], y_tr, scales_tr, scales_te,
+            q, 20, np, linprog_fn, hgb_r_cls, min_obs=MIN_OBS_DAILY, fold_meta=meta,
+        )
+        assert not meta["m1_constant"], f"M1 collapsed to constant at q={q}"
+        assert max(out["m1"]) - min(out["m1"]) > 1e-4
+        x_te_mut = x_te.copy()
+        x_te_mut[1:, :] = 9e6
+        out_mut = _fit_predict_quantile_fold(
+            x_tr, x_te_mut, x_tr[:, :2], x_te_mut[:, :2], y_tr, scales_tr, scales_te,
+            q, 20, np, linprog_fn, hgb_r_cls, min_obs=MIN_OBS_DAILY,
+        )
+        for k in ("b1", "b2", "b3", "m1", "m2"):
+            assert out[k][0] == out_mut[k][0]
+    y_bin = (x_tr @ beta + rng.standard_normal(n_tr) * 0.5 > 0.0).astype(int)
+    ev = _fit_predict_event_fold(
+        x_tr, x_te, x_tr[:, :1], x_te[:, :1], y_bin, 20, False,
+        np, lr_cls, hgb_c_cls, min_obs=MIN_OBS_DAILY,
+    )
+    x_te_mut_e = x_te.copy()
+    x_te_mut_e[1:, :] = -9e6
+    ev_mut = _fit_predict_event_fold(
+        x_tr, x_te_mut_e, x_tr[:, :1], x_te_mut_e[:, :1], y_bin, 20, False,
+        np, lr_cls, hgb_c_cls, min_obs=MIN_OBS_DAILY,
+    )
+    for k in ("b1", "b2", "m1", "m2"):
+        assert ev[k][0] == ev_mut[k][0]
+    print("CHECK a2_m1_active_path=PASS", flush=True)
+    print("CHECK a2_future_mutation_invariance=PASS", flush=True)
+    return {
+        "a2_causal_std": True,
+        "a2_future_mutation_invariance": True,
+        "a2_m1_active_path": True,
+        "dual_qr_parity": True,
+    }
+
+
+def _run_from_payload(payload: str) -> int:
+    for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+        os.environ.setdefault(var, "1")
+    np = importlib.import_module("numpy")
+    sp_opt = importlib.import_module("scipy.optimize")
+    lm = importlib.import_module("sklearn.linear_model")
+    ens = importlib.import_module("sklearn.ensemble")
+    linprog_fn, qr_cls, lr_cls = sp_opt.linprog, lm.QuantileRegressor, lm.LogisticRegression
+    hgb_r_cls, hgb_c_cls = ens.HistGradientBoostingRegressor, ens.HistGradientBoostingClassifier
+    self_checks = _run_a2_self_checks(np, linprog_fn, qr_cls, lr_cls, hgb_r_cls, hgb_c_cls)
 
     bundle = _decode_payload(payload)
     with tempfile.TemporaryDirectory() as tmp:
@@ -754,9 +926,12 @@ def _run_from_payload(payload: str) -> int:
     counts = {v: sum(1 for x in primary if x == v) for v in ("PASS", "DEMOTE_TO_MONITOR", "KILL")}
     out_hashes = {OUT_PRED: _sha256(pred_b)}
     summary = {
+        "alpha_mults": list(ALPHA_MULTS),
         "counts_primary_13": counts, "cutoff_inclusive": CUTOFF_DATE,
         "input_hashes": dict(sorted(input_hashes.items())), "max_oos_date": max_date,
+        "min_obs_daily": MIN_OBS_DAILY, "min_obs_monthly": MIN_OBS_MONTHLY,
         "output_hashes": out_hashes, "schema_version": 1, "seed": SEED,
+        "self_checks": self_checks,
         "tasks": dict(sorted(task_results.items())), "zero_2026_rows": max_date <= CUTOFF_DATE,
     }
     assert summary["zero_2026_rows"] is True

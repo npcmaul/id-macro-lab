@@ -19,13 +19,13 @@
 ## 3. Branch Allocation & Execution Mode
 
 - **Active Layer 2 Branches:** `[x] @ds (Phase 1: S1.1 Data & Causal Features -> S1.2 Walk-Forward Backtest)` | `[ ] @swe (Phase 2: DEFERRED until S1.3 PASS)` | `[ ] @harness (none)`
-- **Current Stage:** `Phase 1 / S1.2 - Strictly Expanding Embargoed Walk-Forward Backtest & Anti-Delusion Kill Gate (<= 2025-12-31)`
+- **Current Stage:** `Phase 1 / S1.2 Round 2 Remediation - Amendment A2 Fixes (Observed-Only Standardization, Quantile-Scaled L1 Grid, Strict Kill Gate)`
 
 ## 4. Health Scorecard
 
 - **Gate A (Scope/Demand):** `GREEN` (`Q1: A` FX/IHSG Tail-Risk + BI `EMP`, `Q2: A` clean sibling repo + `Q2B-first` `<= 2025` proof, `Q3: A` beat-baseline kill gate locked)
-- **Gate B (Data/Governance):** `GREEN` (`S1.1` Round 2 + Tier 2 audit `PASS` on `feat/s11-causal-data-features` @ `7c1e7c8`; ECB `USD/IDR` + strict `< d` US-close causality + `0` post-2025 rows + twin Colab CPU receipts)
-- **Gate C (QA/Evals):** `YELLOW` (`S1.1` `13/13` pytest + Tier 2 `PASS`; `S1.2` walk-forward backtest dispatched to `@ds`)
+- **Gate B (Data/Governance):** `GREEN` (`S1.1` Round 2 + Tier 2 audit `PASS` @ `7c1e7c8`; `S1.2` Round 1 verified `0` lookahead leakage, `0` post-2025 rows, bit-identical Colab CPU runs)
+- **Gate C (QA/Evals):** `YELLOW` (`S1.2` Round 1 Tier 2 audit `FAIL` on 3 `M1`/verdict defects -> Round 2 Remediation dispatched to `@ds` under Amendment A2)
 
 ## 5. Acceptance Checklist (Phase 1)
 

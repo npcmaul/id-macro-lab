@@ -105,3 +105,18 @@ Triggered before any `S1.2` modeling or backtest execution by `@orchestrator` Ro
    - Because Bank Indonesia FX reserves (`id_reserves_m`) and BPS CPI (`id_cpi_yoy_m`) for month `m` are published in early month `m+1`, `S1.2` models predicting `y_emp_next_gt_q85` at month-end `m` MUST restrict reserve/CPI/EMP predictors strictly to `*_lag1` / `*_lag2` (`d_reserves_lag1`, `emp_lag1`, `emp_lag2`, `id_cpi_yoy_lag1`) alongside month-end market features (`d_usdidr_m`, `d_usdidr_lag1`, `vix_m_avg`, `us10y_m_end`, `id_us_spread_m_end`).
 4. **Colab Receipt Digest Auditability:**
    - Compute scripts (`build_causal_features.py`, `run_walkforward_eval.py`) MUST print all `OUT_SHA256_*` summary lines together at the very end of stdout so every file digest and `OUT_SHA256_BUNDLE` appear inside `run_on_colab.sh`'s `20`-line `log_tail`.
+
+### Amendment A2 (`2026-12-30` - Post-`S1.2` Round 1 Isolated Tier 2 Audit Remediation)
+
+Triggered by `@orchestrator` + isolated Tier 2 audit (`3649040e-d565-49d7-b364-09feb0acb051`) findings on `feat/s12-walkforward-eval` (`caef60a`), which confirmed zero lookahead leakage and exact Koenker dual LP math but identified 3 blocking defects affecting `M1` scaling, extreme-quantile penalty calibration, and `DEMOTE_TO_MONITOR` vs `KILL` discrimination:
+
+1. **Observed-Only Causal Standardization & Minimum Training Coverage Guard:**
+   - Computing `std` after median-imputing `96.5%-99.25%` missing rows of late-start optional features (`eido_*`, `id10y_m_lag1`, `id_us_spread_10y`) collapses `sd` by `sqrt(f)` and injects `-36` to `-61` sigma test blowups (`M1` predicting `+25.8%` as a 10th-percentile IHSG crash).
+   - **Rule:** Inside every fold, a feature column is eligible ONLY if it has at least `504` finite observations (`2` trading years) for daily tasks or `24` finite observations (`2` years) for monthly `EMP`, evaluated strictly on the inner-CV training slice (`x_tr[:in_end]`) when inner CV is active so inner-CV and full-fold feature masks are identical. Compute `mu` and `sd` strictly over **finite observed training rows only** (`sd > 1e-12`), standardize observed rows `(x - mu) / sd`, and fill missing train/test entries with `0.0`.
+2. **Quantile-Scaled Active-Path `L1` Grid for `M1` Quantile Regression:**
+   - Because dual multipliers satisfy `std(lambda) <= sqrt(q * (1 - q))`, fixed `alpha = 0.1` sits above `alpha_max` at `q in {0.05, 0.10, 0.90, 0.95}` and collapsed `M1` to constant `B1` (`w == 0`) in `25.6%-71.3%` of folds.
+   - **Rule:** Scale the inner-CV `L1` penalty grid by `s_q = sqrt(q * (1 - q))` using `ALPHA_MULTS = (0.005, 0.02, 0.06, 0.15)` so all candidate penalties lie inside the active regularization path while keeping `4` deterministic inner-CV points.
+3. **Strict `PASS` / `DEMOTE_TO_MONITOR` / `KILL` Discrimination Guard:**
+   - **`PASS` (Forecast UI Cleared):** Candidate (`M1` or `M2`) beats the strongest baseline (`B1`/`B2`/`B3`) by `>= +2.0%` full-sample AND achieves `>= 0%` in `>= 2/3` sub-periods (`P1`/`P2`/`P3`), with `coverage_error <= 0.03` (quantiles) or `ECE <= 0.05` and `AUROC >= 0.60` (events).
+   - **`DEMOTE_TO_MONITOR` (Descriptive Volatility/Risk Monitor Only):** Fails `PASS`, AND either (a) Quantiles: `best_cand_skill_vs_b1 > 0.0` OR `(best_bl_skill_vs_b1 >= 0.02 and best_bl_cov_err <= 0.03)`; or (b) Events: `(best_cand_bss_vs_b1 > 0.0 and cand_auroc >= 0.55)` OR `cand_auroc >= 0.65` OR `(best_bl_bss_vs_b1 >= 0.02 and b2_auroc >= 0.55)` OR `b2_auroc >= 0.65`. Never rescue coin-flip event models (`AUROC < 0.55`) or weak `< +2%` uncalibrated baselines into `DEMOTE_TO_MONITOR`.
+   - **`KILL`:** All remaining targets failing both `PASS` and `DEMOTE_TO_MONITOR`.

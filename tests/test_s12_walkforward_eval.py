@@ -7,6 +7,7 @@ import csv
 import hashlib
 import importlib.util
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -147,12 +148,29 @@ def test_synthetic_metrics_and_verdict_classifier() -> None:
     assert WF_MOD.auroc_score([1.0, 1.0], [0.2, 0.8]) is None
     assert abs(WF_MOD.ece_score([0.0, 1.0], [0.25, 0.25], n_bins=10) - 0.25) < 1e-12
 
-    assert WF_MOD.classify_quantile_verdict(0.03, [0.01, -0.01, 0.04], 0.02, 0.05, 0.02) == "PASS"
     assert (
-        WF_MOD.classify_quantile_verdict(0.01, [0.01, 0.02, 0.01], 0.02, 0.03, 0.02)
+        WF_MOD.classify_quantile_verdict(0.03, [0.01, -0.01, 0.04], 0.02, 0.05, 0.02, 0.02)
+        == "PASS"
+    )
+    assert (
+        WF_MOD.classify_quantile_verdict(0.01, [0.01, 0.02, 0.01], 0.02, 0.03, 0.02, 0.02)
         == "DEMOTE_TO_MONITOR"
     )
-    assert WF_MOD.classify_quantile_verdict(-0.02, [-0.01, -0.02, 0.0], 0.02, -0.01, 0.0) == "KILL"
+    # Weak BL (< 2%) and candidate losing to B1 -> KILL
+    assert (
+        WF_MOD.classify_quantile_verdict(-0.02, [-0.01, -0.02, 0.0], 0.02, -0.01, 0.015, 0.01)
+        == "KILL"
+    )
+    # Strong BL (>= 2%) but uncalibrated (cov_err > 0.03) and candidate <= B1 -> KILL
+    assert (
+        WF_MOD.classify_quantile_verdict(-0.05, [-0.01, -0.02, 0.0], 0.05, -0.02, 0.03, 0.04)
+        == "KILL"
+    )
+    # Strong calibrated BL (>= 2%, cov_err <= 0.03) -> DEMOTE_TO_MONITOR
+    assert (
+        WF_MOD.classify_quantile_verdict(-0.05, [-0.01, -0.02, 0.0], 0.05, -0.02, 0.03, 0.02)
+        == "DEMOTE_TO_MONITOR"
+    )
 
     assert (
         WF_MOD.classify_event_verdict(0.03, [0.01, 0.02, -0.01], 0.03, 0.70, 0.05, 0.02, 0.60)
@@ -162,10 +180,327 @@ def test_synthetic_metrics_and_verdict_classifier() -> None:
         WF_MOD.classify_event_verdict(-0.01, [-0.01, 0.0, -0.02], 0.02, 0.68, -0.01, 0.0, 0.55)
         == "DEMOTE_TO_MONITOR"
     )
+    # Coin-flip AUROC = 0.48 with +1.9% Brier must be KILL (Amendment A2.3)
+    assert (
+        WF_MOD.classify_event_verdict(-0.04, [-0.01, -0.02, -0.03], 0.04, 0.43, -0.02, 0.019, 0.48)
+        == "KILL"
+    )
+    # Positive BL BSS >= 2% with weak AUROC < 0.55 -> KILL
+    assert (
+        WF_MOD.classify_event_verdict(-0.05, [-0.01, -0.02, -0.03], 0.05, 0.48, -0.05, 0.03, 0.48)
+        == "KILL"
+    )
+    # Positive BL BSS >= 2% with AUROC >= 0.55 -> DEMOTE_TO_MONITOR
+    assert (
+        WF_MOD.classify_event_verdict(-0.05, [-0.01, -0.02, -0.03], 0.05, 0.50, -0.05, 0.025, 0.58)
+        == "DEMOTE_TO_MONITOR"
+    )
     assert (
         WF_MOD.classify_event_verdict(-0.05, [-0.01, -0.02, -0.03], 0.08, 0.52, -0.05, 0.0, 0.54)
         == "KILL"
     )
+
+
+class _FakeArr:
+    """Minimal pure-Python 1D/2D array shim for thin-host unit tests (no numpy locally)."""
+
+    def __init__(self, data: Any) -> None:
+        if isinstance(data, _FakeArr):
+            self._data: list[Any] = [list(r) if isinstance(r, list) else r for r in data._data]
+        else:
+            self._data = list(data)
+        self.is_2d = bool(self._data) and isinstance(self._data[0], list)
+
+    @property
+    def shape(self) -> tuple[int, ...]:
+        if not self._data:
+            return (0,)
+        if self.is_2d:
+            return (len(self._data), len(self._data[0]))
+        return (len(self._data),)
+
+    @property
+    def size(self) -> int:
+        return len(self._data)
+
+    @property
+    def T(self) -> _FakeArr:
+        if not self.is_2d:
+            return self
+        return _FakeArr([[r[j] for r in self._data] for j in range(len(self._data[0]))])
+
+    def _vals(self) -> list[float]:
+        return [float(x) for x in self._data]
+
+    def sum(self) -> float:
+        return float(
+            sum(1.0 if x is True else (0.0 if x is False else float(x)) for x in self._data)
+        )
+
+    def mean(self) -> float:
+        vs = self._vals()
+        return sum(vs) / len(vs)
+
+    def __len__(self) -> int:
+        return len(self._data)
+
+    def __iter__(self) -> Any:
+        return iter(self._data)
+
+    def __getitem__(self, key: Any) -> Any:
+        if isinstance(key, tuple):
+            r_k, c_k = key
+            rows = self._data[r_k] if isinstance(r_k, slice) else [self._data[r_k]]
+            if isinstance(c_k, slice):
+                sub = [r[c_k] for r in rows]
+                return _FakeArr(sub) if isinstance(r_k, slice) else _FakeArr(sub[0])
+            col = [r[c_k] for r in rows]
+            return _FakeArr(col) if isinstance(r_k, slice) else col[0]
+        if isinstance(key, _FakeArr):
+            return _FakeArr([v for v, m in zip(self._data, key._data, strict=True) if m])
+        if isinstance(key, slice):
+            return _FakeArr(self._data[key])
+        return self._data[key]
+
+    def __setitem__(self, key: Any, val: Any) -> None:
+        if isinstance(key, _FakeArr):
+            it = iter(val._data if isinstance(val, _FakeArr) else val)
+            for i, m in enumerate(key._data):
+                if m:
+                    self._data[i] = next(it)
+            return
+        self._data[key] = val
+
+    def __neg__(self) -> _FakeArr:
+        if self.is_2d:
+            return _FakeArr([[-float(x) for x in r] for r in self._data])
+        return _FakeArr([-float(x) for x in self._data])
+
+    def __add__(self, other: float) -> _FakeArr:
+        return _FakeArr([float(x) + other for x in self._data])
+
+    def __sub__(self, other: float | _FakeArr) -> _FakeArr:
+        if isinstance(other, _FakeArr):
+            pairs = zip(self._data, other._data, strict=True)
+            return _FakeArr([float(a) - float(b) for a, b in pairs])
+        return _FakeArr([float(x) - other for x in self._data])
+
+    def __truediv__(self, other: float) -> _FakeArr:
+        return _FakeArr([float(x) / other for x in self._data])
+
+    def __gt__(self, other: float) -> _FakeArr:
+        return _FakeArr([float(x) > other for x in self._data])
+
+    def __matmul__(self, other: _FakeArr) -> _FakeArr:
+        return _FakeArr([sum(float(a) * float(b) for a, b in zip(r, other._data, strict=True))
+                         for r in self._data])
+
+    def copy(self) -> _FakeArr:
+        return _FakeArr(self)
+
+
+class _FakeNP:
+    float64 = float
+
+    @staticmethod
+    def zeros(shape: int | tuple[int, int], dtype: Any = float) -> _FakeArr:
+        fill: Any = False if dtype is bool else 0.0
+        if isinstance(shape, int):
+            return _FakeArr([fill] * shape)
+        return _FakeArr([[fill] * shape[1] for _ in range(shape[0])])
+
+    @staticmethod
+    def full(shape: int, fill_value: float, dtype: Any = float) -> _FakeArr:
+        del dtype
+        return _FakeArr([fill_value] * shape)
+
+    @staticmethod
+    def ones(shape: tuple[int, int], dtype: Any = float) -> _FakeArr:
+        del dtype
+        return _FakeArr([[1.0] * shape[1] for _ in range(shape[0])])
+
+    @staticmethod
+    def asarray(x: Any, dtype: Any = bool) -> _FakeArr:
+        return _FakeArr([bool(v) if dtype is bool else float(v) for v in x])
+
+    @staticmethod
+    def isfinite(arr: _FakeArr) -> _FakeArr:
+        return _FakeArr([isinstance(v, (int, float)) and math.isfinite(float(v)) for v in arr])
+
+    @staticmethod
+    def where(mask: _FakeArr) -> tuple[_FakeArr]:
+        return (_FakeArr([i for i, v in enumerate(mask) if v]),)
+
+    @staticmethod
+    def nanmean(arr: _FakeArr) -> float:
+        vals = [float(v) for v in arr if math.isfinite(float(v))]
+        return sum(vals) / len(vals)
+
+    @staticmethod
+    def nanstd(arr: _FakeArr) -> float:
+        vals = [float(v) for v in arr if math.isfinite(float(v))]
+        mu = sum(vals) / len(vals)
+        return math.sqrt(sum((v - mu) ** 2 for v in vals) / len(vals))
+
+    @staticmethod
+    def column_stack(cols: list[_FakeArr]) -> _FakeArr:
+        n_rows = len(cols[0])
+        return _FakeArr([[cols[j][i] for j in range(len(cols))] for i in range(n_rows)])
+
+    @staticmethod
+    def max(x: Any) -> float:
+        return max(float(v) for v in x)
+
+    @staticmethod
+    def abs(x: Any) -> list[float]:
+        return [abs(float(v)) for v in x]
+
+    @staticmethod
+    def vstack(pair: tuple[_FakeArr, _FakeArr]) -> _FakeArr:
+        return _FakeArr(pair[0]._data + pair[1]._data)
+
+
+def test_fit_transform_causal_min_obs_and_observed_only_std() -> None:
+    """Sparse columns (<504 daily / <24 monthly) drop; observed-only mu/sd avoids blowup."""
+    np = _FakeNP()
+    # col 0: dense; col 1: 500 finite rows (< 504 daily); col 2: 520 finite rows (>= 504)
+    x_tr = _FakeArr([
+        [
+            10.0 + (i % 7) - 3.0,
+            5.0 + (i % 5) if i >= 100 else math.nan,
+            100.0 + ((i - 80) % 11) * 2.0 if i >= 80 else math.nan,
+        ]
+        for i in range(600)
+    ])
+    x_te = _FakeArr([[10.0, -50.0, 110.0], [10.0, -50.0, math.nan]])
+
+    z_tr, z_te = WF_MOD._fit_transform_causal(x_tr, x_te, np, min_obs=504)
+    assert z_tr.shape == (600, 2) and z_te.shape == (2, 2)
+    assert all(z_tr[i, 1] == 0.0 for i in range(80))
+    obs2 = _FakeArr([x_tr[i, 2] for i in range(80, 600)])
+    exp_mu2, exp_sd2 = np.nanmean(obs2), np.nanstd(obs2)
+    assert abs(float(z_te[0, 1]) - (110.0 - exp_mu2) / exp_sd2) < 1e-12
+    assert float(z_te[1, 1]) == 0.0
+
+    # Monthly threshold drops < 24 finite rows
+    xm_tr = _FakeArr([
+        [float(i) if i >= 7 else math.nan, float(i) if i >= 6 else math.nan]
+        for i in range(30)
+    ])
+    xm_te = _FakeArr([[5.0, 17.5]])
+    zm_tr, zm_te = WF_MOD._fit_transform_causal(xm_tr, xm_te, np, min_obs=24)
+    assert zm_tr.shape == (30, 1) and zm_te.shape == (1, 1)
+    assert abs(float(zm_te[0, 0])) < 1e-12
+
+    # Inner-CV mask parity: keep_mask computed on earlier slice excludes late-start column
+    x_early_nan = _FakeArr([
+        [float(i % 9), float(i) if i >= 500 else math.nan] for i in range(600)
+    ])
+    mask = WF_MOD._eligible_col_mask(x_early_nan[:450], min_obs=24, np=np)
+    assert list(mask) == [True, False]
+    zf_tr, zf_te = WF_MOD._fit_transform_causal(
+        x_early_nan, _FakeArr([[0.5, 99.0]]), np, min_obs=24, keep_mask=mask
+    )
+    assert zf_tr.shape == (600, 1) and zf_te.shape == (1, 1)
+
+
+def test_end_to_end_fold_future_mutation_and_m1_non_constant() -> None:
+    """Mutating future rows leaves t0 predictions bit-identical; alpha scales by sqrt(q(1-q))."""
+    np = _FakeNP()
+    seen_alphas: list[tuple[float, float]] = []
+
+    class _FakeRes:
+        def __init__(self, p: int, b: float, w: list[float]) -> None:
+            self.success = True
+            self.message = "ok"
+            self.eqlin = type("E", (), {"marginals": [-b]})()
+            self.ineqlin = type("I", (), {"marginals": _FakeArr([0.0] * p + w)})()
+
+    def _fake_linprog(
+        c: Any, A_ub: Any, b_ub: Any, A_eq: Any, b_eq: Any, bounds: tuple[float, float], method: str
+    ) -> _FakeRes:
+        del c, A_ub, A_eq, b_eq, method
+        q = float(bounds[1])
+        p = len(b_ub) // 2
+        alpha_seen = float(b_ub[0])
+        seen_alphas.append((q, alpha_seen))
+        w = [max(0.0, 0.5 - 0.001 * alpha_seen)] * p
+        return _FakeRes(p, 1.0 + q, w)
+
+    class _FakeHGB:
+        def __init__(self, **_: Any) -> None:
+            pass
+
+        def fit(self, x: _FakeArr, y: Any) -> _FakeHGB:
+            del x, y
+            return self
+
+        def predict(self, x: _FakeArr) -> list[float]:
+            return [0.2 * float(row[0]) for row in x]
+
+        def predict_proba(self, x: _FakeArr) -> _FakeArr:
+            return _FakeArr([
+                [0.5, 1.0 / (1.0 + math.exp(max(-50.0, min(50.0, -0.2 * float(row[0])))))]
+                for row in x
+            ])
+
+    class _FakeLR:
+        def __init__(self, **_: Any) -> None:
+            pass
+
+        def fit(self, x: _FakeArr, y: Any) -> _FakeLR:
+            del x, y
+            return self
+
+        def predict_proba(self, x: _FakeArr) -> _FakeArr:
+            return _FakeArr([
+                [0.5, 1.0 / (1.0 + math.exp(max(-50.0, min(50.0, -0.3 * float(row[0])))))]
+                for row in x
+            ])
+
+    x_tr = _FakeArr([[float((i + j) % 13) for j in range(3)] for i in range(700)])
+    x_te = _FakeArr([[float((i + j) % 7) for j in range(3)] for i in range(20)])
+    y_tr = _FakeArr([0.1 * float(i % 13) for i in range(700)])
+    s_tr = _FakeArr([1.5] * 700)
+    s_te = _FakeArr([1.5] * 20)
+
+    for q in (0.05, 0.95):
+        seen_alphas.clear()
+        meta: dict[str, Any] = {}
+        out = WF_MOD._fit_predict_quantile_fold(
+            x_tr, x_te, x_tr[:, :2], x_te[:, :2], y_tr, s_tr, s_te,
+            q, 20, np, _fake_linprog, _FakeHGB, min_obs=504, fold_meta=meta,
+        )
+        assert not meta["m1_constant"]
+        assert max(out["m1"]) - min(out["m1"]) > 1e-4
+        s_q = math.sqrt(q * (1.0 - q))
+        exp_a = [m * s_q for m in WF_MOD.ALPHA_MULTS]
+        assert abs(float(meta["best_alpha"]) - exp_a[0]) < 1e-12 or meta["best_alpha"] in exp_a
+
+        x_te_mut = _FakeArr([x_te[0]] + [[9e6] * 3 for _ in range(19)])
+        out_mut = WF_MOD._fit_predict_quantile_fold(
+            x_tr, x_te_mut, x_tr[:, :2], x_te_mut[:, :2], y_tr, s_tr, s_te,
+            q, 20, np, _fake_linprog, _FakeHGB, min_obs=504,
+        )
+        for k in ("b1", "b2", "b3", "m1", "m2"):
+            assert out[k][0] == out_mut[k][0]
+
+    y_bin = _FakeArr([1 if i % 3 == 0 else 0 for i in range(700)])
+    ev = WF_MOD._fit_predict_event_fold(
+        x_tr, x_te, x_tr[:, :1], x_te[:, :1], y_bin, 20, False,
+        np, _FakeLR, _FakeHGB, min_obs=504,
+    )
+    x_te_mut_e = _FakeArr([x_te[0]] + [[-9e6] * 3 for _ in range(19)])
+    ev_mut = WF_MOD._fit_predict_event_fold(
+        x_tr, x_te_mut_e, x_tr[:, :1], x_te_mut_e[:, :1], y_bin, 20, False,
+        np, _FakeLR, _FakeHGB, min_obs=504,
+    )
+    for k in ("b1", "b2", "m1", "m2"):
+        assert ev[k][0] == ev_mut[k][0]
+    z_tr1, z_te1 = WF_MOD._fit_transform_causal(x_tr, x_te, np, min_obs=504)
+    z_tr2, z_te2 = WF_MOD._fit_transform_causal(x_tr, x_te_mut_e, np, min_obs=504)
+    assert z_tr1._data == z_tr2._data
+    assert z_te1[0] == z_te2[0]
 
 
 def test_unpack_rejects_path_traversal(tmp_path: Path) -> None:

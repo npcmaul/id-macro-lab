@@ -5,7 +5,7 @@ Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after user 
 ## Active Milestone: `Phase 1 - Strictly Causal Walk-Forward Proof (<= 2025-12-31)`
 
 - **Real-World Reference:** IMF Growth-at-Risk quantile framework + Bank Indonesia `EMP` / `FSSI` + HAR-RV / EWMA volatility forecasting
-- **Walking Skeleton Status:** `S1.1 PASS (Tier 2 verified @ 7c1e7c8); S1.2 BUILDING (@ds on Google Colab CPU)`
+- **Walking Skeleton Status:** `S1.1 PASS (Tier 2 @ 7c1e7c8); S1.2 Round 1 FAIL (Tier 2 caught 3 M1/verdict bugs) -> Round 2 BUILDING (@ds under Amendment A2)`
 - **Slice Cap & Concurrency:** `<= 400` net logic LoC per slice; sequential `1` L2 bot per turn; all compute on Google Colab CPU (`active_assignments_after: 0`); strict `<= 2025-12-31` cutoff in Phase 1.
 
 | ID | Phase | Branch | Slice | Depends On | Est. Scope | Status |

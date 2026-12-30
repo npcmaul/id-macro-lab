@@ -58,3 +58,35 @@
   1. `EMP` pre-float reserve vol (`1971-1987`) deflates `std(z_d_reserves_m) = 0.291` vs `std(z_d_usdidr_m) = 0.618` across `2000-2025`; `S1.2` will evaluate primary locked `y_emp_next_gt_q85` PLUS a causal common-start (`1999-01`) `EMP` sensitivity side-by-side.
   2. Enforce Amendment A1 `S1.2` rules: lag `fx_*` by `1` row (`< d`) for `IHSG` targets, restrict monthly `EMP` reserve/CPI/EMP predictors to `*_lag1`/`*_lag2`, and impute missing `eido_*`/`id_us_spread_10y`/late-2025 `id_cpi_yoy_lag2` causally inside training folds without dropping OOS rows.
   3. Clean up two minor `tests/test_s11_causal_features.py` nits in `S1.2`: double-negative `v - mag` on line 104, and 3-block path-traversal fixture for `FEAT_MOD`.
+
+---
+
+## Slice `S1.2` - Round 1 Review & Isolated Tier 2 Audit (`feat/s12-walkforward-eval` @ `caef60a`)
+
+- **Reviewers:** `@orchestrator` (Layer 1) + Isolated Tier 2 `research` Subagent (`3649040e-d565-49d7-b364-09feb0acb051`, fresh read-only context)
+- **Date:** `2026-12-30`
+- **Verdict:** **`FAIL` (Changes Requested - Return to `@ds` for Round 2 on `feat/s12-walkforward-eval` under Amendment A2)**
+- **Independent Gate Verification (All Local & Determinism Gates Clean):**
+  - `python3 scripts/verify_colab_proof.py`: `PASS` (`5` receipts, twin `run-3580ab` & `run-40d5be` bit-identical across all 3 digests, `active_assignments_after: 0`)
+  - `pytest -q --tb=short`: `PASS` (`19/19`)
+  - `ruff check scripts/ tests/` & `mypy --strict scripts/ tests/`: `PASS` (`8` files)
+  - `verify-hygiene.sh --base main --json .`: `PASS` (`6/6`), `audit_tier = TIER_2_REQUIRED`
+  - `colab usage`: `Active assignments: 0`, `199.95 CU` remaining
+  - Causality & math verified clean: `0` calendar embargo violations across all `5` calendars (`85/84/80/79/226` folds), `0` post-2025 dates (`max_oos_date = 2025-12-01`), `0` NaN/inf in `62,168` prediction rows, `0` summary recomputation mismatches, exact Koenker dual LP parity `< 1e-6`, sibling `id-macrofinancial-regimes` untouched.
+
+### Blocking Findings (Must Fix in `S1.2` Round 2 Under Amendment A2)
+
+1. **`BLOCKING-1` - Sparse-Feature Median-Imputation Variance Collapse + Inner-CV Mask Mismatch (`scripts/run_walkforward_eval.py:249-268`, `302-313`, `343-358`):**
+   - Retaining columns with `>= 1` finite training value and computing `std` AFTER median-imputing `96.5%-99.25%` missing rows collapsed `sd` by `sqrt(f)`, injecting `-36.56` sigma (`eido_dd_60d` on `2011-01-24`, causing `M1` to predict `+25.76%` as the 10th-percentile IHSG crash) and `-61.29` sigma (`id10y_m_lag1` on `2012-03-01`) blowups. Compounded by inner CV dropping those columns when `x_tr[:in_end]` was `100%` NaN and selecting weak regularization before the full-fold fit included them.
+   - **Required Fix (Amendment A2.1):** Enforce minimum observed training coverage (`>= 504` daily / `>= 24` monthly finite rows) evaluated strictly on `x_tr[:in_end]` when inner CV runs (matching inner-CV and full-fold feature masks), compute `mu`/`sd` strictly over observed finite rows only, and fill missing train/test values with `0.0` AFTER z-scoring.
+2. **`BLOCKING-2` - Extreme-Quantile `ALPHAS` Grid Collapses `M1` to Constant `B1` (`w == 0`) in `25.6%-71.3%` of Folds (`scripts/run_walkforward_eval.py:44`):**
+   - Fixed `ALPHAS = (1e-3, 1e-2, 1e-1)` places `0.1` above `alpha_max` for `q in {0.05, 0.10, 0.90, 0.95}`, forcing `w == 0` in `60/84` (`71.3%`) folds on `fx_q90_60d`, `48.5%` on `ihsg_q10_60d`, and `41.2%` on `fx_q95_20d`.
+   - **Required Fix (Amendment A2.2):** Scale inner-CV `L1` grid by `sqrt(q * (1 - q))` using `ALPHA_MULTS = (0.005, 0.02, 0.06, 0.15)` so all candidates stay inside the active regularization path.
+3. **`BLOCKING-3` - Kill Gate Rescues Coin-Flip Event Targets (`AUROC < 0.50`) Into `DEMOTE_TO_MONITOR` (`scripts/run_walkforward_eval.py:199-243`):**
+   - `emp_prob_next_gt_q85` (`b2` AUROC `0.4852`, `m1/m2` both lose to `b1`, common-1999 sensitivity `KILL`) and `fx_prob_60d_gt5` (`b2` AUROC `0.4681`, `m1/m2` lose by `-19%` to `-33%`) were labeled `DEMOTE_TO_MONITOR` solely because `b2` had positive Brier vs `b1`.
+   - **Required Fix (Amendment A2.3):** Enforce strict discrimination & calibration guards in `classify_quantile_verdict` and `classify_event_verdict` per Amendment A2.3 (`best_bl_skill_vs_b1 >= 0.02` + `best_bl_cov_err <= 0.03` for quantiles; `AUROC >= 0.55` with positive skill or `AUROC >= 0.65` for events).
+
+### Non-Blocking Test Strengthening Bundled into Round 2
+
+- Add unit tests in `tests/test_s12_walkforward_eval.py` covering: (1) `_fit_transform_causal` dropping sparse columns `< 504`/`< 24` and computing observed-only `mu`/`sd` without `1/sqrt(f)` explosion, (2) end-to-end counterfactual future-mutation invariance through `_fit_transform_causal` and `_fit_predict_*_fold`, and (3) non-degenerate (`std > 1e-4`) `M1` predictions under the `sqrt(q*(1-q))` grid at `q=0.05`/`0.95`.
+- Remove stale Round 1 `run_walkforward_eval` Colab receipts (`20261230T084820Z`, `20261230T090328Z`) once fresh bit-identical Round 2 twin Colab CPU receipts pass.
