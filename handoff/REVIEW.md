@@ -241,3 +241,27 @@
   5. `TrackRecordView` KPI tile wording (`6` monitors vs `4` plotted 20d bands), hardcoded `"five"` / `(+1.96%)` / `maxCalX` only checking `replay.ihsg`.
   6. `BiPressureView` `onPointerLeave` should guard `pointerType === 'mouse'` for touch stickiness.
   7. Light-mode `--up` (`#008a3e` on `#ffffff`) is `4.46:1` (0.04 below AA `4.5:1`); stale `OKLCH` reference in `docs/FEATURE_MAP.md:21`.
+
+---
+
+## Slice `S2.3c` - Approved Pre-Push Polish (`1A` + `2A` + Mobile Readability + AA Contrast) (`main` @ `7e63ee8`)
+
+- **Reviewer:** `@orchestrator` (Layer 1 diff & visual verification of light desktop + dark mobile screenshots)
+- **Date:** `2026-12-30`
+- **Verdict:** **`PASS` (Zero Blocking Defects; Merged to Local `main` @ `7e63ee8`; Ready for Unified Monorepo Integration into `id-macrofinancial-regimes`)**
+- **Independent Gate Verification (`2bf95b4`):**
+  - `python3 scripts/verify_colab_proof.py`: `PASS`
+  - `cd web && npm run typecheck`: `PASS` (`0` errors)
+  - `cd web && npm run lint`: `PASS` (`0` errors, `0` warnings)
+  - `cd web && npm test`: `PASS` (`14/14` Vitest tests)
+  - `cd web && npm run build`: `PASS` (`1.50s`, lazy `snapshot-*.js` chunk `99.85 kB` gzip kept out of initial bundle)
+  - `verify-hygiene.sh --base main --json .`: `PASS` (`6/6`, `net_logic_loc=278`, `risk_paths=[]`)
+- **All 7 Polish Items Verified Fixed:**
+  1. Mobile `375px` `TrackRecordView` renders stacked hairline rows (`md:hidden`) for both Surviving Monitors (`8`) and Killed Claims (`5`), zero horizontal swipe required.
+  2. `ExposureStressCheck` FX invoice delta displays `Rp 33,080,000 higher bill` in red (`--down`) without leading `+` clash under green `+1.8%`.
+  3. `formatRp` rounds scaled absolute value before checking zero (never `-Rp 0` / `+Rp 0`).
+  4. `MacroVitalsBand` `eido_vs_ihsg` displays both EIDO (`29 Dec 2026`) and IHSG (`30 Dec 2026`) close dates.
+  5. `TrackRecordView` KPI line, `fx_q90_60d` skill, `killedClaims.length`, and `maxCalX` derived dynamically from `proof.models` / all plotted dots.
+  6. `BiPressureView` `onPointerLeave` guarded with `e.pointerType === 'mouse'` for mobile touch stickiness.
+  7. Light-mode `--up` updated from `#008a3e` to `#00823a` (`4.94:1` AA on `#ffffff`) in both `web/src/index.css` and `DESIGN.md`.
+- **Cleanup:** Rejected unmerged branch `feat/s22-dark-terminal-fan` deleted (`ede73f5`).
