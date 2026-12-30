@@ -197,3 +197,23 @@
   5. `live_2026_replay` evaluates IHSG intra-20d drawdown floor (`hit_1in10: 35.2%`, `hit_1in20: 23.3%` during `-41.11%` YTD selloff) vs USD/IDR close-to-close (`12.8%` / `4.3%`). Contrast explicitly against `ihsg.forward_fan` (`close_to_close_fhs_ewma`).
   6. `cross_market` (`-0.34 / -0.37 / -0.38`, `n=5,296`) compares ECB fixing (~`19:15-20:15 WIB`) vs IDX `16:00 WIB` close - label as descriptive same-date link, not predictive lead.
   7. `crisis_analogs` X-axis is asset-own trading days from episode peak/trough (`gfc_2008`, `taper_2013`, `covid_2020`, `curr_2026`); note `curr_2026` anchor is hindsight Q1 extreme.
+
+---
+
+## Slice `S2.3a` - Open-Canvas v2 Shell, Typed Schema & 3-Mode Hero Stage (`main` @ `e8b8f7b`)
+
+- **Reviewers:** `@orchestrator` (Layer 1) + Isolated Tier 2 Audit (Round 1 flagged 2 blocking defects on `c4c3bd4`, both fixed in Round 2 commit `a0fce81`)
+- **Date:** `2026-12-30`
+- **Verdict:** **`PASS` (Zero Blocking Defects; Merged to Local `main` @ `e8b8f7b`; `S2.3b` Unlocked for `@swe`)**
+- **Independent Gate Verification (`a0fce81`):**
+  - `python3 scripts/verify_colab_proof.py`: `PASS`
+  - `cd web && npm run typecheck`: `PASS` (`0` errors, synced `sha256=67a28be4f5e8`)
+  - `cd web && npm run lint`: `PASS` (`0` errors, `0` warnings)
+  - `cd web && npm test`: `PASS` (`9/9` Vitest tests, including open-ended tail bin regression test)
+  - `cd web && npm run build`: `PASS` (`1.57s`, lazy `snapshot-*.js` chunk `99.85 kB` gzip kept out of initial bundle)
+  - `verify-hygiene.sh --base main --json .`: `PASS` (`6/6`, `net_logic_loc=4294`, `risk_paths=[]`)
+- **Round 2 Blocking Fixes Verified:**
+  1. Open-ended `terminal_distribution` bin labels/tooltips in `HeroFanChart.tsx` fixed to `<= firstBin.high` (bin 0) and `>= lastBin.low` (bin 15), matching `scripts/build_live_risk_snapshot.py` clamping.
+  2. Mobile tap targets in `TopBar.tsx` (theme toggles, Retry) and `HeroStage.tsx` (`1M/3M/6M/1Y`) bumped to `min-h-[40px]`.
+- **Remaining Work Routed to `@swe` (`S2.3b`):**
+  - Replace temporary lower tabbed bridge in `App.tsx` with the 4 inline card-free open-canvas bands (`Macro Vitals`, `Stress Simulator`, `BI Currency Pressure`, `Accountability & BS-Detector`), delete 3 zero-importer legacy components (`HeaderNav.tsx`, `HeroRiskCards.tsx`, `DownsideBandChart.tsx`), update `vercel.json` to `cd web && npm ci`, and run full desktop/mobile dark+light Playwright visual break-testing.
