@@ -188,6 +188,8 @@ export function ExposureStressCheck({
 
   const activeFx = resolveFxScenario();
   const activeIhsg = resolveIhsgScenario();
+  const fxDeltaRounded = Math.round(activeFx.deltaRp);
+  const ihsgDeltaRounded = Math.round(activeIhsg.deltaRp);
 
   return (
     <section aria-labelledby="stress-check-heading" className="rp-band">
@@ -316,20 +318,25 @@ export function ExposureStressCheck({
               className="font-mono-num mt-1 text-[24px] leading-tight font-bold tracking-[-0.025em]"
               style={{
                 color:
-                  activeFx.deltaRp > 0
+                  fxDeltaRounded > 0
                     ? 'var(--down)'
-                    : activeFx.deltaRp < 0
+                    : fxDeltaRounded < 0
                       ? 'var(--up)'
-                      : 'var(--ink)',
+                      : 'var(--muted)',
               }}
             >
-              {activeFx.deltaRp >= 0 ? '+' : ''}
-              {formatRp(activeFx.deltaRp, 0)}
+              {fxDeltaRounded > 0
+                ? `${formatRp(fxDeltaRounded, 0)} higher bill`
+                : fxDeltaRounded < 0
+                  ? `${formatRp(Math.abs(fxDeltaRounded), 0)} lower bill`
+                  : 'No change vs spot'}
             </p>
             <span className="text-[11.5px]" style={{ color: 'var(--muted)' }}>
-              {activeFx.deltaRp >= 0
+              {fxDeltaRounded > 0
                 ? 'extra Rupiah bill vs spot (+ = weaker Rp)'
-                : 'lower Rupiah bill vs spot (- = stronger Rp)'}
+                : fxDeltaRounded < 0
+                  ? 'lower Rupiah bill vs spot (- = stronger Rp)'
+                  : 'unchanged Rupiah bill vs spot'}
             </span>
 
             <div
@@ -452,11 +459,10 @@ export function ExposureStressCheck({
               )
             </span>
             <p
-              className={`font-mono-num mt-1 text-[24px] leading-tight font-bold tracking-[-0.025em] ${signClass(activeIhsg.deltaRp)}`}
-              style={activeIhsg.deltaRp === 0 ? { color: 'var(--ink)' } : undefined}
+              className={`font-mono-num mt-1 text-[24px] leading-tight font-bold tracking-[-0.025em] ${signClass(ihsgDeltaRounded)}`}
+              style={ihsgDeltaRounded === 0 ? { color: 'var(--muted)' } : undefined}
             >
-              {activeIhsg.deltaRp > 0 ? '+' : ''}
-              {formatRp(activeIhsg.deltaRp, 0)}
+              {formatRp(ihsgDeltaRounded, { signed: true })}
             </p>
             <span className="text-[11.5px]" style={{ color: 'var(--muted)' }}>
               {activeIhsg.deltaRp < 0

@@ -10,6 +10,7 @@ import type { CrossMarketStats, MacroVitals } from '../types/snapshot';
 interface MacroVitalsBandProps {
   vitals: MacroVitals;
   crossMarket: CrossMarketStats;
+  ihsgDate?: string;
 }
 
 function clampPct(value: number): number {
@@ -48,6 +49,7 @@ function corrPosPct(corr: number): number {
 export function MacroVitalsBand({
   vitals,
   crossMarket,
+  ihsgDate,
 }: MacroVitalsBandProps) {
   const eido = vitals.eido_vs_ihsg;
   const vix = vitals.vix;
@@ -162,7 +164,8 @@ export function MacroVitalsBand({
 
           <p className="mt-2.5 text-[11px]" style={{ color: 'var(--muted)' }}>
             EIDO US close {formatShortDate(eido.latest_date)} (America/New_York)
-            vs IHSG (Asia/Jakarta), 5d comparison.
+            vs IHSG{ihsgDate ? ` ${formatShortDate(ihsgDate)}` : ''} (Asia/Jakarta),
+            5d comparison.
           </p>
           <p
             className="mt-1.5 text-[12.5px] leading-snug"

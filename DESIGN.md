@@ -27,7 +27,7 @@ colors_light:               # Near-pure white 1-click switch (persisted in local
   --ink-2: "#24272f"
   --muted: "#5c626e"
   --line: "rgba(8, 9, 12, 0.12)"
-  --up: "#008a3e"
+  --up: "#00823a"
   --down: "#d92121"
   --warn: "#b45309"
   --accent-grad: "linear-gradient(90deg, #1d4ed8 0%, #0ea5e9 100%)"
