@@ -27,10 +27,10 @@ export function UndoToast({ entry, onUndo, onDismiss }: UndoToastProps) {
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             role="status"
-            className="pointer-events-auto flex w-full max-w-md items-center justify-between gap-3 rounded-lg px-4 py-3 text-xs shadow-lg"
+            className="pointer-events-auto flex w-full max-w-md items-center justify-between gap-3 rounded-md px-4 py-2.5 text-[12.5px] shadow-lg"
             style={{
-              backgroundColor: 'var(--ink)',
-              color: 'var(--surface)',
+              backgroundColor: 'var(--toast-bg)',
+              color: 'var(--toast-ink)',
             }}
           >
             <span className="leading-snug">{entry.message}</span>
@@ -38,9 +38,9 @@ export function UndoToast({ entry, onUndo, onDismiss }: UndoToastProps) {
               <button
                 type="button"
                 onClick={onUndo}
-                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded px-3 py-1.5 font-semibold transition-opacity hover:opacity-90"
+                className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded px-3 py-1.5 font-semibold transition-opacity hover:opacity-90"
                 style={{
-                  backgroundColor: 'var(--surface)',
+                  backgroundColor: 'var(--bg)',
                   color: 'var(--ink)',
                 }}
               >
@@ -51,7 +51,7 @@ export function UndoToast({ entry, onUndo, onDismiss }: UndoToastProps) {
                 type="button"
                 aria-label="Dismiss notification"
                 onClick={onDismiss}
-                className="inline-flex min-h-[36px] min-w-[36px] cursor-pointer items-center justify-center rounded opacity-75 hover:opacity-100"
+                className="inline-flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center rounded opacity-75 hover:opacity-100"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

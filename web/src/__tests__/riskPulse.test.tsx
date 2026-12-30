@@ -1,15 +1,20 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
+import { BiPressureView } from '../components/BiPressureView';
 import { HeroFanChart } from '../components/HeroFanChart';
+import { MacroVitalsBand } from '../components/MacroVitalsBand';
+import { TrackRecordView } from '../components/TrackRecordView';
 import bundledSnapshotRaw from '../data/bundled_snapshot.json';
 import {
   buildSegmentedPath,
   calculateFxImpact,
   calculateIhsgImpact,
+  MAX_IHSG_PORTFOLIO_RP,
+  MAX_USD_INVOICE,
   PREFS_STORAGE_KEY,
 } from '../lib/exposure';
-import { formatLevel, pctFromSpot } from '../lib/format';
+import { formatLevel, formatSignedNumber, formatSignedPp, pctFromSpot } from '../lib/format';
 import {
   extractReplayPoints,
   extractSeriesPoints,
@@ -201,12 +206,37 @@ describe('Rupiah & IHSG Risk Pulse v2 - Schema, Fan, Replay, Analogs, Zero-Jargo
     expect(screen.getAllByText(/4,575\.8/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/4,411\.6/).length).toBeGreaterThanOrEqual(1);
 
-    const checkNoJargon = () => {
-      const bodyText = document.body.textContent ?? '';
-      for (const pattern of FORBIDDEN_MAIN_VIEW_PATTERNS) {
-        expect(bodyText).not.toMatch(pattern);
-      }
+    const getVisibleTextWithoutClosedDetails = () => {
+      const clone = document.body.cloneNode(true) as HTMLElement;
+      clone.querySelectorAll('details:not([open])').forEach((el) => el.remove());
+      return clone.textContent ?? '';
     };
+
+    const checkNoJargon = () => {
+      const visibleText = getVisibleTextWithoutClosedDetails();
+      for (const pattern of FORBIDDEN_MAIN_VIEW_PATTERNS) {
+        expect(visibleText).not.toMatch(pattern);
+      }
+      expect(visibleText).not.toMatch(/id_cpi_m/i);
+    };
+
+    // All 4 inline open-canvas bands render simultaneously (no LOWER_TABS)
+    expect(
+      screen.queryByRole('navigation', { name: /Detailed risk sections/i }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /What global and local forces sit behind today's risk band/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /What does a rough patch cost your cash flow or portfolio/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Has Bank Indonesia faced unusual currency defense pressure lately/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Why should I trust these risk bands - and what failed/i }),
+    ).toBeInTheDocument();
+
     checkNoJargon();
 
     // Toggle dark -> light and verify localStorage persistence
@@ -242,23 +272,22 @@ describe('Rupiah & IHSG Risk Pulse v2 - Schema, Fan, Replay, Analogs, Zero-Jargo
       screen.getByRole('button', { name: /Crisis Analog Replay/i }),
     );
     expect(screen.getByText(/Hindsight anchor note:/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /2008 GFC/i }));
+    fireEvent.click(screen.getByRole('button', { name: /2008 GFC \+/i }));
     checkNoJargon();
 
-    // Check lower views keep zero-jargon law
-    fireEvent.click(screen.getByRole('button', { name: /BI Currency Pressure/i }));
-    checkNoJargon();
-    fireEvent.click(screen.getByRole('button', { name: /20-Year Track Record/i }));
-    checkNoJargon();
-
-    // Accordion opens technical details on demand
-    const accordionBtn = screen.getByRole('button', {
-      name: /Methodology & Audit Details/i,
-    });
-    expect(accordionBtn).toHaveAttribute('aria-expanded', 'false');
-    fireEvent.click(accordionBtn);
-    expect(accordionBtn).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByText(/Pinball Loss/i)).toBeInTheDocument();
+    // Native <details> Methodology & Audit Details accordion is CLOSED by default
+    const summaryEl = screen.getByText(/Methodology & Audit Details/i);
+    const detailsEl = summaryEl.closest('details');
+    if (!detailsEl) throw new Error('Expected <details> wrapper on Methodology & Audit Details');
+    expect(detailsEl).not.toHaveAttribute('open');
+    fireEvent.click(summaryEl);
+    expect(detailsEl).toHaveAttribute('open');
+    expect(detailsEl.textContent).toMatch(/FHS-EWMA/);
+    expect(detailsEl.textContent).toMatch(/HAR-RV/);
+    expect(detailsEl.textContent).toMatch(/Pinball Loss/);
+    expect(detailsEl.textContent).toMatch(/Newey-West/);
+    expect(detailsEl.textContent).toMatch(/AUROC/);
+    expect(detailsEl.textContent).toMatch(/fx_q90_60d/);
   });
 
   it('persists exposure edits to localStorage and restores state via Undo', async () => {
@@ -385,5 +414,131 @@ describe('Rupiah & IHSG Risk Pulse v2 - Schema, Fan, Replay, Analogs, Zero-Jargo
     expect(
       screen.getByText(`${expectedHighLabel} (open tail)`),
     ).toBeInTheDocument();
+  });
+
+  it('renders MacroVitalsBand disclosures, interpretations, cross-market caveat, and zero id_cpi_m', () => {
+    const parsed = parseRiskSnapshot(bundledSnapshotRaw);
+    const { container } = render(
+      <MacroVitalsBand
+        vitals={parsed.macro_vitals}
+        crossMarket={parsed.cross_market}
+      />,
+    );
+    const text = container.textContent ?? '';
+    expect(text).toContain('America/New_York');
+    expect(text).toContain('Asia/Jakarta');
+    expect(text).toContain('29 Dec 2026');
+    expect(text).toContain('1 Nov 2026');
+    expect(text).toContain('28 Dec 2026');
+    expect(text).toContain('month-end US 10Y');
+    expect(text).toMatch(/Ex-gold reserves/i);
+    expect(text).toContain('ECB fixing ~19:15-20:15 WIB vs IDX 16:00 WIB close');
+    expect(text).toContain(parsed.macro_vitals.eido_vs_ihsg.interpretation);
+    expect(text).toContain(parsed.macro_vitals.vix.interpretation);
+    expect(text).toContain(parsed.macro_vitals.id_us_spread_10y.interpretation);
+    expect(text).toContain(parsed.macro_vitals.bi_reserves.interpretation);
+    expect(text).toContain(parsed.cross_market.interpretation);
+    expect(text).not.toMatch(/id_cpi_m/i);
+  });
+
+  it('supports BiPressureView keyboard ArrowLeft/ArrowRight inspection and historical-only disclosure', () => {
+    const parsed = parseRiskSnapshot(bundledSnapshotRaw);
+    const empKilled = parsed.killed_claims.find(
+      (c) => c.task_key === 'emp_prob_next_gt_q85',
+    );
+    render(<BiPressureView emp={parsed.emp_context} empKilled={empKilled} />);
+
+    expect(screen.getByText(/Historical Context Only/i)).toBeInTheDocument();
+    expect(screen.getByText(/0\.458 ranking accuracy/i)).toBeInTheDocument();
+    expect(screen.getByText('+1.0 defense line')).toBeInTheDocument();
+
+    const region = screen.getByRole('region', {
+      name: /Bank Indonesia monthly currency defense pressure history/i,
+    });
+    expect(screen.getAllByText('Oct 2026').length).toBeGreaterThanOrEqual(2);
+    fireEvent.keyDown(region, { key: 'ArrowLeft' });
+    expect(screen.getByText('Sep 2026')).toBeInTheDocument();
+    fireEvent.keyDown(region, { key: 'ArrowRight' });
+    expect(screen.getAllByText('Oct 2026').length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('renders TrackRecordView calibration dot plot, 5 killed claims, collapsed jargon details, and safe negative signs', () => {
+    const parsed = parseRiskSnapshot(bundledSnapshotRaw);
+    const negProof = structuredClone(parsed.proof_ledger);
+    const firstModel = negProof.models[0];
+    if (!firstModel) throw new Error('Expected proof model');
+    firstModel.dm_nw_t = -1.42;
+    const negOverlay = {
+      ...parsed.experimental_overlays.fx_20d_extreme_macro,
+      diff_vs_baseline_pp: -0.75,
+    };
+
+    expect(formatSignedNumber(-1.42, 2)).toBe('-1.42');
+    expect(formatSignedPp(-0.75, 2)).toBe('-0.75 pp');
+
+    const { container } = render(
+      <TrackRecordView
+        proof={negProof}
+        killedClaims={parsed.killed_claims}
+        freshness={parsed.data_freshness}
+        replay={parsed.live_2026_replay}
+        fxOverlay={negOverlay}
+      />,
+    );
+
+    expect(
+      screen.getByRole('img', { name: /Calibration dot plot/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/5% target \(1-in-20\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/10% target \(1-in-10\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/worst intra-20-day drawdown floor/i)).toBeInTheDocument();
+    expect(screen.getByText(/5 Permanently Killed/i)).toBeInTheDocument();
+    expect(screen.getByText('-4.03%')).toBeInTheDocument();
+    expect(screen.getByText('-7.85%')).toBeInTheDocument();
+    expect(screen.getByText('-9.37%')).toBeInTheDocument();
+    expect(screen.getByText('-8.84%')).toBeInTheDocument();
+    expect(screen.getByText('-3.95%')).toBeInTheDocument();
+
+    const details = container.querySelector('details');
+    if (!details) throw new Error('Expected <details> accordion');
+    expect(details).not.toHaveAttribute('open');
+    expect(details.textContent).toContain('-1.42');
+    expect(details.textContent).toContain('-0.75 pp');
+    expect(details.textContent).not.toContain('+-');
+    expect(details.textContent).toContain('fx_q90_60d');
+    expect(details.textContent).toContain('FHS-EWMA');
+    expect(details.textContent).toContain('HAR-RV');
+    expect(details.textContent).toContain('Pinball Loss');
+    expect(details.textContent).toContain('Newey-West');
+    expect(details.textContent).toContain('AUROC');
+  });
+
+  it('clamps live ExposureStressCheck inputs to loadPreferences upper caps and switches scenarios', async () => {
+    mockLiveFetchSuccess();
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByLabelText(/USD invoice or foreign payable/i)).toBeInTheDocument();
+    });
+
+    const usdInput = screen.getByLabelText(
+      /USD invoice or foreign payable/i,
+    ) as HTMLInputElement;
+    const ihsgInput = screen.getByLabelText(
+      /IHSG equity portfolio value/i,
+    ) as HTMLInputElement;
+
+    fireEvent.change(usdInput, { target: { value: String(MAX_USD_INVOICE * 5) } });
+    expect(Number(usdInput.value)).toBe(MAX_USD_INVOICE);
+
+    fireEvent.change(ihsgInput, {
+      target: { value: String(MAX_IHSG_PORTFOLIO_RP * 3) },
+    });
+    expect(Number(ihsgInput.value)).toBe(MAX_IHSG_PORTFOLIO_RP);
+
+    fireEvent.click(screen.getByRole('button', { name: '2008 GFC' }));
+    expect(screen.getAllByText(/2008 GFC shock replay/i).length).toBeGreaterThanOrEqual(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Median' }));
+    expect(screen.getAllByText(/20-day median close/i).length).toBeGreaterThanOrEqual(2);
   });
 });

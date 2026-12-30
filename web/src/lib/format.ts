@@ -138,6 +138,20 @@ export function formatSignedPct(value: number, decimals = 1): string {
   return `${value > 0 ? '+' : '-'}${Math.abs(value).toFixed(decimals)}%`;
 }
 
+export function formatSignedNumber(value: number, decimals = 2): string {
+  if (!Number.isFinite(value)) return '-';
+  const halfStep = Math.pow(10, -decimals) / 2;
+  if (Math.abs(value) < halfStep) {
+    return (0).toFixed(decimals);
+  }
+  return `${value > 0 ? '+' : '-'}${Math.abs(value).toFixed(decimals)}`;
+}
+
+export function formatSignedPp(value: number, decimals = 2): string {
+  if (!Number.isFinite(value)) return '-';
+  return `${formatSignedNumber(value, decimals)} pp`;
+}
+
 export function formatPct(value: number, decimals = 1): string {
   return `${value.toFixed(decimals)}%`;
 }
