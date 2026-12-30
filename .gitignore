@@ -1,0 +1,19 @@
+# Python & Data Science
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Frontend (Phase 2)
+node_modules/
+dist/
+.vercel/
+
+# Secrets & OS
+.env
+.env.*
+.DS_Store
+*.log

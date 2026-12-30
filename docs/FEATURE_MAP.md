@@ -1,0 +1,20 @@
+# Feature Map (`docs/FEATURE_MAP.md`)
+
+Materialized technical memory for `id-macro-risk-forecast` (Phase 1: Strictly Causal Walk-Forward Proof `<= 2025-12-31`).
+Strategic brief lives in `handoff/BRIEF.md`; slice queue lives in `docs/ROADMAP.md`; pre-registration lives in `research/pre_reg_s11_s12_forecast.md`.
+
+## 1. DX Foundations & Colab Proof Gate
+
+- **Colab CPU runner:** `bash scripts/run_on_colab.sh <script.py> [args...]` (default CPU runtime, circuit breaker on HTTP 503 / `outcome: 5`, verifies `Active assignments: 0`, writes SHA-256 receipt to `data/colab_runs/`, redacts `--payload-hex`).
+- **Colab proof validator:** `scripts/verify_colab_proof.py` + `tests/test_colab_proof.py` (fails closed if any `scripts/*.py` file lacks a passing current-SHA Colab receipt). Do NOT create `scripts/__init__.py`.
+- **Static & hygiene gates:** `pytest`, `ruff check scripts/ tests/`, `mypy --strict scripts/ tests/`, `python3 scripts/verify_colab_proof.py`, and `verify-hygiene.sh`.
+
+## 2. Surface Topology
+
+| Surface / Artifact | Location | Status | Purpose |
+|---|---|---|---|
+| Pre-Registration Contract | `research/pre_reg_s11_s12_forecast.md` | `LOCKED` | Endpoints, targets, publication lags, embargo walk-forward rules, baselines, and kill criteria |
+| Colab Runner & Proof Gate | `scripts/run_on_colab.sh`, `scripts/verify_colab_proof.py`, `tests/test_colab_proof.py` | `ACTIVE` | Enforces zero local heavy compute and verified Colab CPU SHA-256 receipts |
+| S1.1 Data & Causal Features | `scripts/fetch_market_macro.py`, `scripts/build_causal_features.py`, `data/MANIFEST.json` | `QUEUED (@ds)` | Fetches `<= 2025-12-31` Yahoo + FRED feeds and builds strictly causal daily/monthly feature tables |
+| S1.2 Walk-Forward Evaluator | `scripts/run_walkforward_eval.py`, `data/processed/walkforward_summary.json` | `QUEUED (@ds)` | Expanding embargoed walk-forward evaluation vs. baselines (`PASS` / `DEMOTE_TO_MONITOR` / `KILL`) |
+| Phase 2 Plain-English Web App | `web/` (deferred) | `DEFERRED` | Unlocked ONLY after `S1.3` Target Lock verifies passing out-of-sample targets |
