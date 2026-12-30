@@ -3,6 +3,7 @@
   "files": {
     "data/raw/eido_d.csv": {
       "bytes": 90585,
+      "exchange_timezone": "America/New_York",
       "key": "eido_d",
       "max_date": "2025-12-31",
       "max_date_le_2025": true,
@@ -51,6 +52,7 @@
     },
     "data/raw/ihsg_d.csv": {
       "bytes": 214001,
+      "exchange_timezone": "Asia/Jakarta",
       "key": "ihsg_d",
       "max_date": "2025-12-30",
       "max_date_le_2025": true,
@@ -62,10 +64,10 @@
       "ticker": "^JKSE"
     },
     "data/raw/s11_fetch_meta.json": {
-      "bytes": 5015,
+      "bytes": 5173,
       "key": "s11_fetch_meta",
       "max_date_le_2025": true,
-      "sha256": "549eab197bf17303bac788c65fa1021e9cbaa9f1ac90ba90aa9b87a87e7a9399",
+      "sha256": "b42a7ba267fa61d811f7da0fe21bb448f49ba13374aad18c679fb012e8a7f78a",
       "source": "metadata"
     },
     "data/raw/us10y_d.csv": {
@@ -81,16 +83,17 @@
       "source": "fred"
     },
     "data/raw/usdidr_d.csv": {
-      "bytes": 158231,
+      "bytes": 176498,
+      "formula": "(EUR/IDR) / (EUR/USD)",
       "key": "usdidr_d",
       "max_date": "2025-12-31",
       "max_date_le_2025": true,
-      "min_date": "2001-06-27",
-      "rows": 6184,
-      "rows_dropped_post_2025": 1,
-      "sha256": "f14176ea78f5e188c4a93f1f9a0cf8230acceb3c8b8a7b05ca4a8ef50da77413",
-      "source": "yahoo",
-      "ticker": "IDR=X"
+      "min_date": "1999-01-04",
+      "rows": 6913,
+      "rows_dropped_post_2025": 0,
+      "series_id": "EXR/D.IDR+USD.EUR.SP00.A",
+      "sha256": "52ad812731758cc84201f198ae5c03f7a9eae5d19aedc74047b41775f39952f8",
+      "source": "ecb"
     },
     "data/raw/vix_d.csv": {
       "bytes": 209059,

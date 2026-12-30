@@ -84,3 +84,24 @@ All forward returns and drawdowns at date `t` use strictly future prices `(t, t+
 
 - Both `scripts/fetch_market_macro.py` and `scripts/build_causal_features.py` (`S1.1`) and `scripts/run_walkforward_eval.py` (`S1.2`) MUST execute on **Google Colab CPU** via `bash scripts/run_on_colab.sh`.
 - Compute scripts (`build_causal_features.py`, `run_walkforward_eval.py`) MUST run **twice independently** (`sleep 2` between runs) and emit bit-identical `OUT_SHA256_*` and `OUT_SHA256_BUNDLE` digests with `active_assignments_after: 0`.
+
+---
+
+## 6. Pre-Registration Amendments
+
+### Amendment A1 (`2026-12-30` - Post-`S1.1` Round 1 Data Integrity & Cross-Timezone Causality Audit)
+
+Triggered before any `S1.2` modeling or backtest execution by `@orchestrator` Round 1 audit findings on `feat/s11-causal-data-features` (`c562659`):
+
+1. **Primary Daily `USD/IDR` Source Upgraded from Yahoo `IDR=X` to Official ECB Daily Reference Cross-Rate (`EXR/D.IDR+USD.EUR.SP00.A`):**
+   - **Empirical Trigger:** Yahoo `IDR=X` exhibited severe unrecoverable data-feed corruption: (a) two 10x decimal-shift prints (`2010-11-01 = 888.11`, `2012-02-07 = 892.00` injecting `+/-230%` fake returns and exploding realized volatility), (b) nine Oct-Dec 2013 stale `9612.45` prints during `11,025-11,972` spot trading (`+/-21%` fake crashes), (c) a 7-month missing hole (`2003-05` to `2003-11`), and (d) `716` Sunday dates caused by `Europe/London` BST midnight timestamps parsed as UTC.
+   - **Replacement Rule:** Fetch official European Central Bank daily reference rates (`EXR.D.IDR.EUR.SP00.A` and `EXR.D.USD.EUR.SP00.A`, free HTTP 200 CSV starting `1999-01-04`) via `https://data-api.ecb.europa.eu/service/data/EXR/D.IDR+USD.EUR.SP00.A?format=csvdata&startPeriod=1999-01-04&endPeriod=2025-12-31`, compute exact daily `USD/IDR(d) = (EUR/IDR)(d) / (EUR/USD)(d)` on matched trading dates strictly `<= 2025-12-31`, and write canonical `data/raw/usdidr_d.csv`.
+   - **Yahoo Timezone Rule:** Remaining Yahoo equity feeds (`^JKSE`, `EIDO`) MUST convert bar timestamps using `ZoneInfo(meta["exchangeTimezoneName"])` (`Asia/Jakarta`, `America/New_York`) rather than `UTC`, with zero weekend (`Sat`/`Sun`) dates permitted.
+2. **Strict Cross-Timezone Causality Clock (Zero Overnight US-to-Asia Lookahead):**
+   - On calendar date `d`: US markets (`vix_d`, `us10y_d`, `eido_d`) close at `16:00 America/New_York` (`~03:00-04:00 WIB` on `d+1`), which is `11-12` hours AFTER `IHSG` closes (`16:00 WIB` on `d`) and `7-8` hours AFTER the ECB FX fix (`14:15 CET` = `19:15-20:15 WIB` on `d`).
+   - **Rule (`daily_causal_features_2000_2025.csv`):** All US-close series (`vix_d`, `us10y_d`, `eido_d`) MUST join onto daily row `d` using **strict `< d`** (`bisect_left(dates, d) - 1`, latest US close strictly prior to calendar date `d`), enforced by a counterfactual test mutating `d >= t0` on US-close inputs.
+   - **Rule (`S1.2` Cross-Asset `IHSG` Models):** Because ECB `usdidr_d` fixes `3-4` hours after `IHSG` closes (`19:15-20:15 WIB` vs `16:00 WIB`), `fx_*` features joined `<= d` are causal for `FX` targets (`y_fx_*`), whereas any `S1.2` model predicting `IHSG` targets (`y_ihsg_dd_*`) MUST lag all `fx_*` cross-asset features by `1` row (`<= prev_date < d`).
+3. **Monthly `EMP` Predictor Publication-Lag Guard (`S1.2`):**
+   - Because Bank Indonesia FX reserves (`id_reserves_m`) and BPS CPI (`id_cpi_yoy_m`) for month `m` are published in early month `m+1`, `S1.2` models predicting `y_emp_next_gt_q85` at month-end `m` MUST restrict reserve/CPI/EMP predictors strictly to `*_lag1` / `*_lag2` (`d_reserves_lag1`, `emp_lag1`, `emp_lag2`, `id_cpi_yoy_lag1`) alongside month-end market features (`d_usdidr_m`, `d_usdidr_lag1`, `vix_m_avg`, `us10y_m_end`, `id_us_spread_m_end`).
+4. **Colab Receipt Digest Auditability:**
+   - Compute scripts (`build_causal_features.py`, `run_walkforward_eval.py`) MUST print all `OUT_SHA256_*` summary lines together at the very end of stdout so every file digest and `OUT_SHA256_BUNDLE` appear inside `run_on_colab.sh`'s `20`-line `log_tail`.

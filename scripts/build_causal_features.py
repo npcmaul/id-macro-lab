@@ -122,9 +122,18 @@ def _load_series_csv(path: Path) -> Series:
 
 
 def _asof_lookup(
-    dates: list[str], rows: list[dict[str, float | None]], target_d: str, max_lag_days: int | None
+    dates: list[str],
+    rows: list[dict[str, float | None]],
+    target_d: str,
+    max_lag_days: int | None,
+    strict_before: bool = False,
 ) -> dict[str, float | None]:
-    idx = bisect.bisect_right(dates, target_d) - 1
+    pos = (
+        bisect.bisect_left(dates, target_d)
+        if strict_before
+        else bisect.bisect_right(dates, target_d)
+    )
+    idx = pos - 1
     if idx < 0:
         return {}
     if max_lag_days is not None and _days_between(dates[idx], target_d) > max_lag_days:
@@ -259,10 +268,15 @@ def build_daily_features(series_map: dict[str, Series]) -> list[dict[str, Any]]:
     for d in cal:
         rec: dict[str, Any] = {c: None for c in DAILY_COLS}
         rec["date"] = d
-        for d_arr, r_arr in (
-            (fx_d, fx_r), (ih_d, ih_r), (ei_d, ei_r), (vix_d, vix_r), (us_d, us_r)
+        # Local/ECB series join <= d; US-close series join strictly < d (Amendment A1)
+        for d_arr, r_arr, is_strict in (
+            (fx_d, fx_r, False),
+            (ih_d, ih_r, False),
+            (ei_d, ei_r, True),
+            (vix_d, vix_r, True),
+            (us_d, us_r, True),
         ):
-            rec.update(_asof_lookup(d_arr, r_arr, d, None))
+            rec.update(_asof_lookup(d_arr, r_arr, d, None, strict_before=is_strict))
         rec["usdidr_close"] = rec.pop("fx_close", None)
         for d_arr, r_arr, tol in m_lags:
             rec.update(_asof_lookup(d_arr, r_arr, d, tol))
@@ -448,14 +462,13 @@ def pack_payload_hex(root: Path) -> str:
     return zlib.compress(json.dumps(bundle, sort_keys=True).encode("ascii"), level=9).hex()
 
 
-def _emit_b64(rel: str, key: str, data: bytes) -> str:
+def _emit_b64(rel: str, data: bytes) -> str:
     digest = _sha256(data)
     b64 = base64.b64encode(data).decode("ascii")
     print(f"===BEGIN_FILE:{rel}===", flush=True)
     for pos in range(0, len(b64), 100):
         print(b64[pos : pos + 100], flush=((pos // 100) + 1) % 140 == 0)
     print(f"===END_FILE:{rel}===", flush=True)
-    print(f"OUT_SHA256_{key}={digest}", flush=True)
     return digest
 
 
@@ -485,7 +498,9 @@ def _run_from_payload(payload_hex: str) -> int:
     out_hashes[OUT_SUMMARY] = _sha256(summary_b)
     bundle_sha = _sha256(json.dumps(out_hashes, sort_keys=True).encode("utf-8"))
     for rel, data in ((OUT_DAILY, daily_b), (OUT_MONTHLY, monthly_b), (OUT_SUMMARY, summary_b)):
-        _emit_b64(rel, OUT_KEY_MAP[rel], data)
+        _emit_b64(rel, data)
+    for rel in (OUT_DAILY, OUT_MONTHLY, OUT_SUMMARY):
+        print(f"OUT_SHA256_{OUT_KEY_MAP[rel]}={out_hashes[rel]}", flush=True)
     print(f"OUT_SHA256_BUNDLE={bundle_sha}", flush=True)
     return 0
 

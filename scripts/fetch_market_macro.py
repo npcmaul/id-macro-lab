@@ -21,9 +21,10 @@ import sys
 import urllib.error
 import urllib.request
 from collections.abc import Sequence
-from datetime import UTC, datetime
+from datetime import datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 USER_AGENT = "macro-data-fetch/1.0"
 CUTOFF_DATE = "2025-12-31"
@@ -33,8 +34,15 @@ META_REL = "data/raw/s11_fetch_meta.json"
 SHA256_RE = re.compile(r"OUT_SHA256_([A-Z0-9_]+)=([0-9a-f]{64})")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
+ECB_USDIDR_SERIES = "EXR/D.IDR+USD.EUR.SP00.A"
+ECB_USDIDR_URL = (
+    f"https://data-api.ecb.europa.eu/service/data/{ECB_USDIDR_SERIES}"
+    "?format=csvdata&startPeriod=1999-01-04&endPeriod=2025-12-31"
+)
+ECB_SOURCES: tuple[tuple[str, str, str], ...] = (
+    ("usdidr_d", ECB_USDIDR_URL, "data/raw/usdidr_d.csv"),
+)
 YAHOO_SOURCES: tuple[tuple[str, str, str], ...] = (
-    ("usdidr_d", "IDR=X", "data/raw/usdidr_d.csv"),
     ("ihsg_d", "^JKSE", "data/raw/ihsg_d.csv"),
     ("eido_d", "EIDO", "data/raw/eido_d.csv"),
 )
@@ -46,8 +54,13 @@ FRED_SOURCES: tuple[tuple[str, str, str], ...] = (
     ("id_cpi_m", "IDNCPIALLMINMEI", "data/raw/id_cpi_m.csv"),
 )
 ALLOWED_RAW_RELS = frozenset(
-    {MANIFEST_REL, META_REL, *(rel for _, _, rel in YAHOO_SOURCES),
-     *(rel for _, _, rel in FRED_SOURCES)}
+    {
+        MANIFEST_REL,
+        META_REL,
+        *(rel for _, _, rel in ECB_SOURCES),
+        *(rel for _, _, rel in YAHOO_SOURCES),
+        *(rel for _, _, rel in FRED_SOURCES),
+    }
 )
 
 
@@ -78,12 +91,52 @@ def _fred_url(series_id: str) -> str:
     return f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
 
 
+def parse_ecb_usdidr_csv(
+    raw_csv: bytes, cutoff: str = CUTOFF_DATE
+) -> tuple[list[tuple[str, float]], int]:
+    """Parse ECB EXR daily CSV and compute USD/IDR = (EUR/IDR) / (EUR/USD)."""
+    text = raw_csv.decode("utf-8-sig")
+    reader = csv.DictReader(io.StringIO(text))
+    eur_idr: dict[str, float] = {}
+    eur_usd: dict[str, float] = {}
+    dropped_dates: set[str] = set()
+    for row in reader:
+        dstr = (row.get("TIME_PERIOD") or "").strip()
+        ccy = (row.get("CURRENCY") or "").strip()
+        vstr = (row.get("OBS_VALUE") or "").strip()
+        if ccy not in ("IDR", "USD") or not ISO_DATE_RE.match(dstr) or not vstr:
+            continue
+        if dstr > cutoff:
+            dropped_dates.add(dstr)
+            continue
+        try:
+            fval = float(vstr)
+        except ValueError:
+            continue
+        if not math.isfinite(fval) or fval <= 0.0:
+            continue
+        if ccy == "IDR":
+            eur_idr[dstr] = fval
+        else:
+            eur_usd[dstr] = fval
+    rows: list[tuple[str, float]] = []
+    for dstr in sorted(eur_idr.keys() & eur_usd.keys()):
+        cross = eur_idr[dstr] / eur_usd[dstr]
+        if math.isfinite(cross) and cross > 0.0:
+            rows.append((dstr, cross))
+    return rows, len(dropped_dates)
+
+
 def parse_yahoo_chart(
     raw_json: bytes, cutoff: str = CUTOFF_DATE
-) -> tuple[list[tuple[str, float]], int]:
-    """Parse Yahoo daily chart JSON and truncate strictly to date <= cutoff."""
+) -> tuple[list[tuple[str, float]], int, str]:
+    """Parse Yahoo daily chart JSON in exchangeTimezoneName and truncate <= cutoff."""
     doc: Any = json.loads(raw_json.decode("utf-8"))
     result = doc["chart"]["result"][0]
+    tz_name = str(result["meta"]["exchangeTimezoneName"]).strip()
+    if not tz_name:
+        raise ValueError("Missing exchangeTimezoneName in Yahoo chart meta")
+    tz = ZoneInfo(tz_name)
     timestamps: list[Any] = result["timestamp"]
     closes: list[Any] = result["indicators"]["quote"][0]["close"]
     by_date: dict[str, float] = {}
@@ -94,13 +147,13 @@ def parse_yahoo_chart(
         fval = float(close_val)
         if not math.isfinite(fval) or fval <= 0.0:
             continue
-        dstr = datetime.fromtimestamp(int(ts), tz=UTC).strftime("%Y-%m-%d")
+        dstr = datetime.fromtimestamp(int(ts), tz=tz).strftime("%Y-%m-%d")
         if dstr > cutoff:
             dropped += 1
             continue
         by_date[dstr] = fval
     rows = sorted(by_date.items())
-    return rows, dropped
+    return rows, dropped, tz_name
 
 
 def parse_fred_csv(
@@ -153,6 +206,35 @@ def _fetch_all_quarantine() -> int:
     manifest_entries: dict[str, dict[str, Any]] = {}
     meta_sources: dict[str, dict[str, Any]] = {}
 
+    for key, url, rel in ECB_SOURCES:
+        status, body = _http_get_bytes(url)
+        if status == 503:
+            return 2
+        if status != 200 or not body:
+            meta_sources[key] = {"source": "ecb", "series_id": ECB_USDIDR_SERIES,
+                                 "status": "BLOCKED", "http_status": status, "url": url}
+            print(f"FETCH {key}: BLOCKED HTTP {status}", flush=True)
+            continue
+        rows, dropped = parse_ecb_usdidr_csv(body, CUTOFF_DATE)
+        csv_bytes = _rows_to_csv(rows, "close")
+        digest = _sha256(csv_bytes)
+        min_d, max_d = rows[0][0], rows[-1][0]
+        assert max_d <= CUTOFF_DATE
+        files_out[rel] = (key, csv_bytes)
+        manifest_entries[rel] = {
+            "key": key, "source": "ecb", "series_id": ECB_USDIDR_SERIES,
+            "formula": "(EUR/IDR) / (EUR/USD)", "sha256": digest,
+            "bytes": len(csv_bytes), "rows": len(rows), "min_date": min_d,
+            "max_date": max_d, "rows_dropped_post_2025": dropped,
+            "max_date_le_2025": max_d <= CUTOFF_DATE,
+        }
+        meta_sources[key] = {**manifest_entries[rel], "status": "OK", "http_status": status,
+                             "url": url, "raw_payload_sha256": _sha256(body)}
+        print(
+            f"FETCH {key}: OK rows={len(rows)} span={min_d}..{max_d} dropped={dropped}",
+            flush=True,
+        )
+
     for key, ticker, rel in YAHOO_SOURCES:
         url = _yahoo_url(ticker)
         status, body = _http_get_bytes(url)
@@ -163,14 +245,15 @@ def _fetch_all_quarantine() -> int:
                                  "http_status": status, "url": url}
             print(f"FETCH {key}: BLOCKED HTTP {status}", flush=True)
             continue
-        rows, dropped = parse_yahoo_chart(body, CUTOFF_DATE)
+        rows, dropped, tz_name = parse_yahoo_chart(body, CUTOFF_DATE)
         csv_bytes = _rows_to_csv(rows, "close")
         digest = _sha256(csv_bytes)
         min_d, max_d = rows[0][0], rows[-1][0]
         assert max_d <= CUTOFF_DATE
         files_out[rel] = (key, csv_bytes)
         manifest_entries[rel] = {
-            "key": key, "source": "yahoo", "ticker": ticker, "sha256": digest,
+            "key": key, "source": "yahoo", "ticker": ticker,
+            "exchange_timezone": tz_name, "sha256": digest,
             "bytes": len(csv_bytes), "rows": len(rows), "min_date": min_d,
             "max_date": max_d, "rows_dropped_post_2025": dropped,
             "max_date_le_2025": max_d <= CUTOFF_DATE,
@@ -178,7 +261,8 @@ def _fetch_all_quarantine() -> int:
         meta_sources[key] = {**manifest_entries[rel], "status": "OK", "http_status": status,
                              "url": url, "raw_payload_sha256": _sha256(body)}
         print(
-            f"FETCH {key}: OK rows={len(rows)} span={min_d}..{max_d} dropped={dropped}",
+            f"FETCH {key}: OK tz={tz_name} rows={len(rows)} "
+            f"span={min_d}..{max_d} dropped={dropped}",
             flush=True,
         )
 
@@ -253,7 +337,9 @@ def unpack_log(log_path: Path, root: Path) -> dict[str, str]:
     if not pairs:
         raise ValueError("No BEGIN_FILE blocks found in log")
     expected_shas: dict[str, str] = {k: v for k, v in SHA256_RE.findall(text)}
-    rel_to_key = {rel: key.upper() for key, _, rel in (*YAHOO_SOURCES, *FRED_SOURCES)}
+    rel_to_key = {
+        rel: key.upper() for key, _, rel in (*ECB_SOURCES, *YAHOO_SOURCES, *FRED_SOURCES)
+    }
     rel_to_key[META_REL] = "S11_FETCH_META"
     rel_to_key[MANIFEST_REL] = "MANIFEST"
 
