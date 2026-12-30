@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "runner": "colab-cli",
+  "command": "colab run scripts/build_causal_features.py --payload-hex <redacted-hex:80000-chars> --payload-hex <redacted-hex:80000-chars> --payload-hex <redacted-hex:80000-chars> --payload-hex <redacted-hex:80000-chars> --payload-hex <redacted-hex:80000-chars> --payload-hex <redacted-hex:80000-chars> --payload-hex <redacted-hex:80000-chars> --payload-hex <redacted-hex:58622-chars>",
+  "runtime": "colab-cpu",
+  "script_path": "scripts/build_causal_features.py",
+  "script_sha256": "781fe507a921f2cf7ebad39abf9c9c0f16713b2d6b0961913a8292dc63d652f1",
+  "timestamp_utc": "20261230T073527Z",
+  "exit_code": 0,
+  "active_assignments_after": 0,
+  "log_tail": "ICAgICAgIm1heF9kYXRlIjogIjIwMjUtMTItMDEiLAogICAgICAibWluX2RhdGUiOiAiMTk1MC0xMi0wMSIsCiAgICAgICJyb3dz\nIjogNjkzCiAgICB9LAogICAgImloc2dfZCI6IHsKICAgICAgIm1heF9kYXRlIjogIjIwMjUtMTItMzAiLAogICAgICAibWluX2Rh\ndGUiOiAiMTk5MC0wNC0wNiIsCiAgICAgICJyb3dzIjogODcwNAogICAgfSwKICAgICJ1czEweV9kIjogewogICAgICAibWF4X2Rh\ndGUiOiAiMjAyNS0xMi0zMSIsCiAgICAgICJtaW5fZGF0ZSI6ICIxOTYyLTAxLTAyIiwKICAgICAgInJvd3MiOiAxNTk4NAogICAg\nfSwKICAgICJ1c2RpZHJfZCI6IHsKICAgICAgIm1heF9kYXRlIjogIjIwMjUtMTItMzEiLAogICAgICAibWluX2RhdGUiOiAiMjAw\nMS0wNi0yNyIsCiAgICAgICJyb3dzIjogNjE4NAogICAgfSwKICAgICJ2aXhfZCI6IHsKICAgICAgIm1heF9kYXRlIjogIjIwMjUt\nMTItMzEiLAogICAgICAibWluX2RhdGUiOiAiMTk5MC0wMS0wMiIsCiAgICAgICJyb3dzIjogOTA5MgogICAgfQogIH0sCiAgInNj\naGVtYV92ZXJzaW9uIjogMSwKICAidGFyZ2V0cyI6IHsKICAgICJ5X2VtcF9uZXh0X2d0X3E4NSI6IHsKICAgICAgImJhc2VfcmF0\nZSI6IDAuMTUyLAogICAgICAiZXZlbnRzIjogMzgsCiAgICAgICJuX3ZhbGlkIjogMjUwCiAgICB9LAogICAgInlfZnhfMjBkX2d0\nMyI6IHsKICAgICAgImJhc2VfcmF0ZSI6IDAuMDg3NDQzLAogICAgICAiZXZlbnRzIjogNTM5LAogICAgICAibl92YWxpZCI6IDYx\nNjQKICAgIH0sCiAgICAieV9meF82MGRfZ3Q1IjogewogICAgICAiYmFzZV9yYXRlIjogMC4wOTE2MDcsCiAgICAgICJldmVudHMi\nOiA1NjEsCiAgICAgICJuX3ZhbGlkIjogNjEyNAogICAgfSwKICAgICJ5X2loc2dfZGRfMjBkX2x0X201IjogewogICAgICAiYmFz\nZV9yYXRlIjogMC4yMjI3MzQsCiAgICAgICJldmVudHMiOiAxNDAxLAogICAgICAibl92YWxpZCI6IDYyOTAKICAgIH0sCiAgICAi\neV9paHNnX2RkXzYwZF9sdF9tMTAiOiB7CiAgICAgICJiYXNlX3JhdGUiOiAwLjIxMTA0LAogICAgICAiZXZlbnRzIjogMTMxOSwK\nICAgICAgIm5fdmFsaWQiOiA2MjUwCiAgICB9CiAgfSwKICAiemVyb18yMDI2X3Jvd3MiOiB0cnVlCn0K\n===END_FILE:data/processed/s11_data_summary.json===\nOUT_SHA256_SUMMARY=f866d6c9e14a8a4937b3a7b5dd393eeb7552442c7fe7ffb073b13f4bac101272\nOUT_SHA256_BUNDLE=766beb0c34f3b3adb0e03bde04b11c9a0869b1c5037bd3c20d26394b29ddd841\n[colab] Stopping session 'run-908517'...\n[colab] Session terminated."
+}

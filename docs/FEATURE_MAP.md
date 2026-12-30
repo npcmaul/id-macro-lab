@@ -15,6 +15,6 @@ Strategic brief lives in `handoff/BRIEF.md`; slice queue lives in `docs/ROADMAP.
 |---|---|---|---|
 | Pre-Registration Contract | `research/pre_reg_s11_s12_forecast.md` | `LOCKED` | Endpoints, targets, publication lags, embargo walk-forward rules, baselines, and kill criteria |
 | Colab Runner & Proof Gate | `scripts/run_on_colab.sh`, `scripts/verify_colab_proof.py`, `tests/test_colab_proof.py` | `ACTIVE` | Enforces zero local heavy compute and verified Colab CPU SHA-256 receipts |
-| S1.1 Data & Causal Features | `scripts/fetch_market_macro.py`, `scripts/build_causal_features.py`, `data/MANIFEST.json` | `QUEUED (@ds)` | Fetches `<= 2025-12-31` Yahoo + FRED feeds and builds strictly causal daily/monthly feature tables |
+| S1.1 Data & Causal Features | `scripts/fetch_market_macro.py`, `scripts/build_causal_features.py`, `data/MANIFEST.json`, `data/processed/*`, `tests/test_s11_causal_features.py` | `DONE (feat/s11-causal-data-features)` | Fetches `8/8` `<= 2025-12-31` Yahoo + FRED feeds (`id_cpi_m` ends `2025-04-01`, unfabricated); builds bit-identical causal daily/monthly features & `s11_data_summary.json` (zero `2026` rows, `m+1`/`m+2` lag guard, twin Colab CPU receipts) |
 | S1.2 Walk-Forward Evaluator | `scripts/run_walkforward_eval.py`, `data/processed/walkforward_summary.json` | `QUEUED (@ds)` | Expanding embargoed walk-forward evaluation vs. baselines (`PASS` / `DEMOTE_TO_MONITOR` / `KILL`) |
 | Phase 2 Plain-English Web App | `web/` (deferred) | `DEFERRED` | Unlocked ONLY after `S1.3` Target Lock verifies passing out-of-sample targets |
