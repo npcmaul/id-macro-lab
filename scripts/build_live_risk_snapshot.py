@@ -28,7 +28,7 @@ import tempfile
 import urllib.error
 import urllib.request
 from collections.abc import Sequence
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -40,6 +40,17 @@ SEED = 42
 EWMA_LAMBDA = 0.94
 MIN_OBS_DAILY = 504
 ALPHA_MULTS = (0.005, 0.02, 0.06, 0.15)
+FAN_HORIZON = 20
+FAN_QUANTILES = (0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95)
+FAN_LEVEL_KEYS = ("p05", "p10", "p25", "p50", "p75", "p90", "p95")
+FAN_PCT_KEYS = (
+    ("p05_pct", 0.05),
+    ("p10_pct", 0.10),
+    ("p50_pct", 0.50),
+    ("p90_pct", 0.90),
+    ("p95_pct", 0.95),
+)
+DIST_BINS = 16
 
 OUT_SNAPSHOT = "data/live/risk_snapshot.json"
 OUT_KEY_MAP = {OUT_SNAPSHOT: "SNAPSHOT"}
@@ -423,6 +434,96 @@ def _ewma_daily_vol(closes: list[float]) -> list[float]:
     return out
 
 
+def _next_weekdays(start_iso: str, n: int) -> list[str]:
+    out: list[str] = []
+    cur = date.fromisoformat(start_iso)
+    while len(out) < n:
+        cur += timedelta(days=1)
+        if cur.weekday() < 5:
+            out.append(cur.isoformat())
+    return out
+
+
+def _build_forward_fan_and_dist(
+    closes: list[float],
+    ewma_v: list[float],
+    last_d: str,
+    last_t0: int,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    cur_px = closes[-1]
+    cur_vol = ewma_v[-1]
+    spot_r = round(cur_px, 1)
+    step0: dict[str, Any] = {"step": 0, "date": last_d}
+    for k in FAN_LEVEL_KEYS:
+        step0[k] = spot_r
+    for pk, _ in FAN_PCT_KEYS:
+        step0[pk] = 0.0
+    fan: list[dict[str, Any]] = [step0]
+    future_dates = _next_weekdays(last_d, FAN_HORIZON)
+    z20: list[float] = []
+    for h in range(1, FAN_HORIZON + 1):
+        sqrt_h = math.sqrt(float(h))
+        end_i = last_t0 - (h - 1)
+        z_h: list[float] = []
+        raw_h: list[float] = []
+        for i in range(max(0, end_i)):
+            if ewma_v[i] > 1e-12:
+                lr_h = math.log(closes[i + h] / closes[i]) * 100.0
+                z_h.append(lr_h / (ewma_v[i] * sqrt_h))
+                raw_h.append(lr_h)
+        if not z_h:
+            raise RuntimeError(f"Empty causal training pool for forward fan h={h}")
+        cur_scale = cur_vol * sqrt_h
+        use_scaled = cur_vol > 1e-12
+        q_pct: dict[float, float] = {
+            q: (_quantile(z_h, q) * cur_scale if use_scaled else _quantile(raw_h, q))
+            for q in FAN_QUANTILES
+        }
+        levels = [round(cur_px * math.exp(q_pct[q] / 100.0), 1) for q in FAN_QUANTILES]
+        for idx in range(1, len(levels)):
+            if levels[idx] < levels[idx - 1]:
+                levels[idx] = levels[idx - 1]
+        entry: dict[str, Any] = {"step": h, "date": future_dates[h - 1]}
+        for k, lv in zip(FAN_LEVEL_KEYS, levels, strict=True):
+            entry[k] = lv
+        for pk, q in FAN_PCT_KEYS:
+            entry[pk] = round(q_pct[q], 2)
+        fan.append(entry)
+        if h == FAN_HORIZON:
+            z20 = z_h
+
+    cur_scale20 = cur_vol * math.sqrt(float(FAN_HORIZON))
+    term_prices = [cur_px * math.exp((z * cur_scale20) / 100.0) for z in z20]
+    n_paths = len(term_prices)
+    lo_edge = _quantile(term_prices, 0.01)
+    hi_edge = _quantile(term_prices, 0.99)
+    width = hi_edge - lo_edge
+    edges = [lo_edge + width * k / float(DIST_BINS) for k in range(DIST_BINS + 1)]
+    counts = [0] * DIST_BINS
+    for tp in term_prices:
+        if width <= 1e-12:
+            b_idx = 0
+        else:
+            clamped = min(max(tp, lo_edge), hi_edge)
+            b_idx = min(DIST_BINS - 1, int((clamped - lo_edge) / width * float(DIST_BINS)))
+        counts[b_idx] += 1
+    bins = [
+        {
+            "low": round(edges[k], 1),
+            "high": round(edges[k + 1], 1),
+            "mid": round(0.5 * (edges[k] + edges[k + 1]), 1),
+            "prob_pct": round(100.0 * counts[k] / float(n_paths), 2),
+        }
+        for k in range(DIST_BINS)
+    ]
+    term_dist: dict[str, Any] = {
+        "horizon_days": FAN_HORIZON,
+        "n_historical_paths": n_paths,
+        "bins": bins,
+    }
+    return fan, term_dist
+
+
 def _expanding_z_prev(vals: list[float | None], min_p: int = 12) -> list[float | None]:
     out: list[float | None] = []
     hist: list[float] = []
@@ -652,9 +753,11 @@ def _score_asset_live(
 
     # Causally score every post-OOS date in 63-day refit blocks
     post_preds: dict[int, dict[str, float]] = {}
+    last_t0 = post_idx[0]
     for start_pos in range(0, len(post_idx), 63):
         blk = post_idx[start_pos : start_pos + 63]
         t0 = blk[0]
+        last_t0 = t0
         tr20 = [i for i in range(t0 - 19) if y20_all[i] is not None]
         tre = [i for i in range(t0 - 19) if ye_all[i] is not None]
         tr_exp = [i for i in range(t0 - (h_exp - 1)) if yexp_all[i] is not None]
@@ -782,6 +885,7 @@ def _score_asset_live(
         lambda pct: cur_px * (1.0 + pct / 100.0)
     )
     tier = _risk_tier(cur_p["prob_e"], cur_p["base_rate"])
+    forward_fan, terminal_dist = _build_forward_fan_and_dist(closes, ewma_v, last_d, last_t0)
     return {
         "as_of_date": last_d,
         "spot": _r(cur_px, 2),
@@ -804,6 +908,9 @@ def _score_asset_live(
         "risk_tier": tier,
         "exp_macro_pct": _r(cur_p["exp_pct"], 2),
         "exp_macro_level": _r(lvl_fn(cur_p["exp_pct"]), 1),
+        "fan_basis": "close_to_close_fhs_ewma",
+        "forward_fan": forward_fan,
+        "terminal_distribution": terminal_dist,
         "series": chart,
         "n_post_oos_days": len(post_idx),
     }

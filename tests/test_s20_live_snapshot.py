@@ -9,6 +9,7 @@ import json
 import math
 import re
 import sys
+from datetime import date
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -196,3 +197,59 @@ def test_twin_colab_receipts_snapshot_sha_parity() -> None:
         json.dumps({LIVE_MOD.OUT_SNAPSHOT: disk_sha}, sort_keys=True).encode("utf-8")
     ).hexdigest()
     assert next(iter(digests["BUNDLE"])) == exp_bundle
+
+
+def test_forward_fan_and_terminal_distribution() -> None:
+    """Both assets must carry causal 21-step forward_fan and 16-bin terminal_distribution."""
+    raw = SNAP_PATH.read_bytes()
+    assert len(raw) < 400_000, f"Snapshot exceeds 400 KB target: {len(raw)} bytes"
+    snap: dict[str, Any] = json.loads(raw.decode("utf-8"))
+    lvl_keys = ("p05", "p10", "p25", "p50", "p75", "p90", "p95")
+    pct_keys = ("p05_pct", "p10_pct", "p50_pct", "p90_pct", "p95_pct")
+
+    for asset in ("usd_idr", "ihsg"):
+        block = snap[asset]
+        assert block["fan_basis"] == "close_to_close_fhs_ewma"
+        fan = block["forward_fan"]
+        assert len(fan) == 21
+        prev_d = ""
+        for idx, pt in enumerate(fan):
+            assert pt["step"] == idx
+            d_str = str(pt["date"])
+            assert ISO_DATE_RE.match(d_str)
+            assert date.fromisoformat(d_str).weekday() < 5
+            if idx == 0:
+                assert d_str == block["as_of_date"]
+                for k in lvl_keys:
+                    assert abs(pt[k] - round(block["spot"], 1)) <= 0.1
+                for pk in pct_keys:
+                    assert pt[pk] == 0.0
+            else:
+                assert d_str > prev_d
+            prev_d = d_str
+            vals = [float(pt[k]) for k in lvl_keys]
+            assert all(math.isfinite(v) and v > 0.0 for v in vals)
+            assert all(vals[j] <= vals[j + 1] for j in range(len(vals) - 1))
+            for pk in pct_keys:
+                assert math.isfinite(float(pt[pk]))
+
+        dist = block["terminal_distribution"]
+        assert dist["horizon_days"] == 20
+        assert isinstance(dist["n_historical_paths"], int) and dist["n_historical_paths"] > 1000
+        bins = dist["bins"]
+        assert len(bins) == 16
+        prob_sum = 0.0
+        for b in bins:
+            low, high, mid, prob = (
+                float(b["low"]), float(b["high"]), float(b["mid"]), float(b["prob_pct"])
+            )
+            assert all(math.isfinite(x) for x in (low, high, mid, prob))
+            assert low <= mid <= high
+            assert prob >= 0.0
+            prob_sum += prob
+        assert 99.5 <= prob_sum <= 100.5, f"{asset} bin probabilities sum to {prob_sum}"
+
+    # Verify exact mathematical parity on USD/IDR (close-to-close)
+    fx = snap["usd_idr"]
+    assert abs(fx["forward_fan"][20]["p90"] - fx["band_1in10_20d_level"]) <= 0.2
+    assert abs(fx["forward_fan"][20]["p95"] - fx["band_1in20_20d_level"]) <= 0.2
