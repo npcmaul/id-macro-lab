@@ -253,3 +253,102 @@ def test_forward_fan_and_terminal_distribution() -> None:
     fx = snap["usd_idr"]
     assert abs(fx["forward_fan"][20]["p90"] - fx["band_1in10_20d_level"]) <= 0.2
     assert abs(fx["forward_fan"][20]["p95"] - fx["band_1in20_20d_level"]) <= 0.2
+
+
+def test_macro_vitals_cross_market_analogs_and_replay() -> None:
+    """Verify S2.0c additive blocks: bounds, units, covid_2020 anchor, and breach causality."""
+    raw = SNAP_PATH.read_bytes()
+    assert len(raw) < 400_000, f"Snapshot exceeds 400 KB cap: {len(raw)} bytes"
+    snap: dict[str, Any] = json.loads(raw.decode("utf-8"))
+
+    # A. macro_vitals (discontinued id_cpi_m excluded)
+    mv = snap["macro_vitals"]
+    assert set(mv.keys()) == {"eido_vs_ihsg", "vix", "id_us_spread_10y", "bi_reserves"}
+    assert "id_cpi_m" not in json.dumps(mv).lower()
+    for sec in mv.values():
+        interp = str(sec["interpretation"])
+        assert 4 <= len(interp.split()) <= 14
+        assert "\u2014" not in interp and "\u2013" not in interp
+
+    ei = mv["eido_vs_ihsg"]
+    assert ISO_DATE_RE.match(ei["latest_date"]) and ei["eido_close"] > 0.0
+    assert ei["signal"] in ("Global selling", "Global bounce", "Aligned")
+    assert abs(ei["lead_diff_pp"] - round(ei["eido_ret_5d_pct"] - ei["ihsg_ret_5d_pct"], 2)) <= 0.01
+
+    vx = mv["vix"]
+    assert ISO_DATE_RE.match(vx["latest_date"]) and 5.0 <= vx["level"] <= 100.0
+    assert 0.0 <= vx["pct_252d"] <= 100.0
+    assert vx["regime"] in ("Calm", "Elevated", "Stress")
+
+    sp = mv["id_us_spread_10y"]
+    assert ISO_DATE_RE.match(sp["id10y_date"]) and ISO_DATE_RE.match(sp["us10y_date"])
+    assert 0.0 <= sp["spread_pct_60m"] <= 100.0
+    assert abs(sp["spread_pp"] - round(sp["id10y_pct"] - sp["us10y_pct"], 2)) <= 0.01
+    assert math.isfinite(sp["us10y_chg_20d_bps"])
+
+    res = mv["bi_reserves"]
+    assert re.match(r"^\d{4}-\d{2}$", res["latest_month"])
+    # TRESEGIDM052N is in USD millions; dividing by 1000 yields ~140-160 USD bn
+    assert 100.0 <= res["usd_bn"] <= 250.0, f"BI reserves unit sanity failed: {res['usd_bn']}"
+    assert -25.0 <= res["mom_pct"] <= 25.0
+    assert res["yoy_pct"] is None or math.isfinite(res["yoy_pct"])
+
+    # B. cross_market
+    cm = snap["cross_market"]
+    assert cm["basis"] == "daily_simple_returns_overlapping_dates"
+    assert cm["n_overlap_days"] >= 4000
+    for k in ("corr_ihsg_fx_60d", "corr_ihsg_fx_252d", "corr_ihsg_fx_all"):
+        assert -1.0 <= cm[k] <= 1.0
+    assert isinstance(cm["interpretation"], str) and len(cm["interpretation"].split()) >= 5
+
+    # C. crisis_analogs
+    ca = snap["crisis_analogs"]
+    assert set(ca.keys()) == {"ihsg", "usd_idr"}
+    ep_keys = {"gfc_2008", "taper_2013", "covid_2020", "curr_2026"}
+    for asset in ("ihsg", "usd_idr"):
+        assert set(ca[asset].keys()) == ep_keys
+        for ep in ca[asset].values():
+            pts = ep["points"]
+            assert 1 <= len(pts) <= 65
+            assert pts[0] == [0, 100.0]
+            offs = [p[0] for p in pts]
+            assert all(offs[i] < offs[i + 1] for i in range(len(offs) - 1))
+            assert all(math.isfinite(p[1]) and p[1] > 0.0 for p in pts)
+            assert math.isfinite(ep["pct_move"])
+    ih_cov = ca["ihsg"]["covid_2020"]
+    assert "2020-01-01" <= ih_cov["anchor_date"] <= "2020-02-29"
+    assert "2020-03-01" <= ih_cov["extreme_date"] <= "2020-12-31"
+    assert -45.0 <= ih_cov["pct_move"] <= -25.0, f"Unexpected IHSG COVID move: {ih_cov['pct_move']}"
+    fx_cov = ca["usd_idr"]["covid_2020"]
+    assert "2020-01-01" <= fx_cov["anchor_date"] <= "2020-02-29"
+    assert fx_cov["pct_move"] >= 10.0
+
+    # D. live_2026_replay (strict breach causality)
+    rep = snap["live_2026_replay"]
+    assert set(rep.keys()) == {"ihsg", "usd_idr"}
+    for asset in ("ihsg", "usd_idr"):
+        block = rep[asset]
+        rows = block["rows"]
+        assert len(rows) > 100
+        assert block["start_date"] == rows[0][0] >= "2026-01-01"
+        assert math.isfinite(block["ytd_pct"])
+        prev_d = ""
+        ev_cnt = 0
+        h10 = 0
+        h20 = 0
+        for i, r in enumerate(rows):
+            assert len(r) == 7
+            d_str, px, b10, b20, _exp, f20, f10 = r
+            assert d_str > prev_d
+            prev_d = d_str
+            assert all(math.isfinite(v) and v > 0.0 for v in (px, b10, b20))
+            if i + 20 < len(rows):
+                assert f20 in (0, 1) and f10 in (0, 1)
+                ev_cnt += 1
+                h20 += f20
+                h10 += f10
+            else:
+                assert f20 is None and f10 is None
+        assert block["n_eval"] == ev_cnt and ev_cnt > 0
+        assert abs(block["hit_1in10_pct"] - round(100.0 * h10 / ev_cnt, 1)) <= 0.1
+        assert abs(block["hit_1in20_pct"] - round(100.0 * h20 / ev_cnt, 1)) <= 0.1

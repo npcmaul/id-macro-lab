@@ -51,6 +51,13 @@ FAN_PCT_KEYS = (
     ("p95_pct", 0.95),
 )
 DIST_BINS = 16
+ANALOG_MAX_PTS = 65
+ANALOG_SPECS: tuple[tuple[str, str, str, str, str | None], ...] = (
+    ("gfc_2008", "2008 GFC", "2008-01-01", "2008-06-30", "2009-09-30"),
+    ("taper_2013", "2013 Taper", "2013-04-01", "2013-07-01", "2014-06-30"),
+    ("covid_2020", "2020 COVID", "2020-01-01", "2020-02-29", "2020-12-31"),
+    ("curr_2026", "2026 Current", "2026-01-01", "2026-03-31", None),
+)
 
 OUT_SNAPSHOT = "data/live/risk_snapshot.json"
 OUT_KEY_MAP = {OUT_SNAPSHOT: "SNAPSHOT"}
@@ -703,6 +710,180 @@ def _downsample_chart(rows: list[dict[str, Any]], daily_cutoff: str) -> list[dic
     return [weekly[k] for k in sorted(weekly)] + recent
 
 
+def _pearson(xs: list[float], ys: list[float]) -> float | None:
+    n = len(xs)
+    if n < 2 or n != len(ys):
+        return None
+    mx, my = sum(xs) / n, sum(ys) / n
+    dx = [x - mx for x in xs]
+    dy = [y - my for y in ys]
+    den = math.sqrt(sum(a * a for a in dx) * sum(b * b for b in dy))
+    return sum(a * b for a, b in zip(dx, dy, strict=True)) / den if den > 1e-12 else None
+
+
+def _build_macro_vitals(smap: dict[str, Series]) -> dict[str, Any]:
+    ei_s, ih_s = sorted(smap["eido_d"]), sorted(smap["ihsg_d"])
+    vx_s, us_s = sorted(smap["vix_d"]), sorted(smap["us10y_d"])
+    id10_s, res_s = sorted(smap["id10y_m"]), sorted(smap["id_reserves_m"])
+
+    ei_5 = round((ei_s[-1][1] / ei_s[-6][1] - 1.0) * 100.0, 2)
+    ei_20 = round((ei_s[-1][1] / ei_s[-21][1] - 1.0) * 100.0, 2)
+    ih_5 = round((ih_s[-1][1] / ih_s[-6][1] - 1.0) * 100.0, 2)
+    lead_diff = round(ei_5 - ih_5, 2)
+    if lead_diff <= -1.0:
+        ei_sig = "Global selling"
+        ei_int = "US-listed Indonesia shares lag Jakarta; watch for foreign selling pressure."
+    elif lead_diff >= 1.0:
+        ei_sig = "Global bounce"
+        ei_int = "US-listed Indonesia shares lead Jakarta higher on firmer offshore appetite."
+    else:
+        ei_sig = "Aligned"
+        ei_int = "Offshore and Jakarta equity pricing moved closely together over five days."
+
+    vx_lvl = round(vx_s[-1][1], 2)
+    vx_chg20 = round(vx_s[-1][1] - vx_s[-21][1], 2)
+    vx_pct = round(_pct_rank_last([v for _, v in vx_s[-252:]]), 1)
+    if vx_lvl >= 25.0 or vx_pct >= 85.0:
+        vx_reg = "Stress"
+        vx_int = "Global equity fear is stretched; foreign flows often turn defensive."
+    elif vx_lvl >= 18.0 or vx_pct >= 65.0:
+        vx_reg = "Elevated"
+        vx_int = "Global option hedging picked up; expect wider daily market swings."
+    else:
+        vx_reg = "Calm"
+        vx_int = "Global fear sits below stress levels; external shock risk is contained."
+
+    us_dates = [d for d, _ in us_s]
+    spreads: list[float] = []
+    for d_id, id_val in id10_s:
+        m_end = (date.fromisoformat(_add_months(d_id[:7], 1)) - timedelta(days=1)).isoformat()
+        idx = bisect.bisect_right(us_dates, m_end) - 1
+        if idx >= 0:
+            spreads.append(id_val - us_s[idx][1])
+    sp_pct = round(_pct_rank_last(spreads[-60:]), 1)
+    id10_pct, us10_pct = round(id10_s[-1][1], 2), round(us_s[-1][1], 2)
+    spread_pp = round(id10_pct - us10_pct, 2)
+    us_bps20 = round((us_s[-1][1] - us_s[-21][1]) * 100.0, 1)
+    if sp_pct < 30.0:
+        sp_int = "Yield cushion over US Treasuries is thin, limiting support for Rupiah."
+    elif sp_pct >= 70.0:
+        sp_int = "Yield cushion over US Treasuries is wide relative to five years."
+    else:
+        sp_int = "Yield cushion sits mid-range; US rate swings remain a key driver."
+
+    res_by_m = {d[:7]: v for d, v in res_s}
+    cur_res_d, cur_res_v = res_s[-1]
+    res_bn = round(cur_res_v / 1000.0, 2)
+    res_mom = round((cur_res_v / res_s[-2][1] - 1.0) * 100.0, 2)
+    prev_y_m = _add_months(cur_res_d[:7], -12)[:7]
+    prev_y_v = res_by_m.get(prev_y_m)
+    res_yoy = None if prev_y_v is None else round((cur_res_v / prev_y_v - 1.0) * 100.0, 2)
+    if res_mom <= -1.5:
+        res_int = "Reserve buffer dipped last month, consistent with active currency smoothing."
+    elif res_yoy is not None and res_yoy >= 0.0:
+        res_int = "Reserve buffer grew year over year, providing steady defense capacity."
+    else:
+        res_int = "Reserve buffer edged lower over twelve months; monitor monthly pace."
+
+    return {
+        "eido_vs_ihsg": {
+            "latest_date": ei_s[-1][0],
+            "eido_close": round(ei_s[-1][1], 2),
+            "eido_ret_5d_pct": ei_5,
+            "eido_ret_20d_pct": ei_20,
+            "ihsg_ret_5d_pct": ih_5,
+            "lead_diff_pp": lead_diff,
+            "signal": ei_sig,
+            "interpretation": ei_int,
+        },
+        "vix": {
+            "latest_date": vx_s[-1][0],
+            "level": vx_lvl,
+            "chg_20d": vx_chg20,
+            "pct_252d": vx_pct,
+            "regime": vx_reg,
+            "interpretation": vx_int,
+        },
+        "id_us_spread_10y": {
+            "id10y_date": id10_s[-1][0],
+            "us10y_date": us_s[-1][0],
+            "id10y_pct": id10_pct,
+            "us10y_pct": us10_pct,
+            "spread_pp": spread_pp,
+            "us10y_chg_20d_bps": us_bps20,
+            "spread_pct_60m": sp_pct,
+            "interpretation": sp_int,
+        },
+        "bi_reserves": {
+            "latest_month": cur_res_d[:7],
+            "usd_bn": res_bn,
+            "mom_pct": res_mom,
+            "yoy_pct": res_yoy,
+            "interpretation": res_int,
+        },
+    }
+
+
+def _build_cross_market(smap: dict[str, Series]) -> dict[str, Any]:
+    fx_m = {d: v for d, v in smap["usdidr_d"] if d >= "2005-01-01"}
+    ih_m = {d: v for d, v in smap["ihsg_d"] if d >= "2005-01-01"}
+    ov = sorted(fx_m.keys() & ih_m.keys())
+    r_fx = [fx_m[ov[i]] / fx_m[ov[i - 1]] - 1.0 for i in range(1, len(ov))]
+    r_ih = [ih_m[ov[i]] / ih_m[ov[i - 1]] - 1.0 for i in range(1, len(ov))]
+    c60 = _r(_pearson(r_fx[-60:], r_ih[-60:]), 2)
+    if c60 is not None and c60 <= -0.25:
+        interp = "Negative link persists: Rupiah weakness and equity drops often strike together."
+    elif c60 is not None and c60 >= 0.25:
+        interp = "Stocks and USD/IDR recently moved together instead of offsetting each other."
+    else:
+        interp = "Recent stock and currency moves show a weak day-to-day link."
+    return {
+        "basis": "daily_simple_returns_overlapping_dates",
+        "corr_ihsg_fx_60d": c60,
+        "corr_ihsg_fx_252d": _r(_pearson(r_fx[-252:], r_ih[-252:]), 2),
+        "corr_ihsg_fx_all": _r(_pearson(r_fx, r_ih), 2),
+        "n_overlap_days": len(r_fx),
+        "interpretation": interp,
+    }
+
+
+def _build_crisis_analogs(smap: dict[str, Series]) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
+    for key, src_key, is_fx in (("ihsg", "ihsg_d", False), ("usd_idr", "usdidr_d", True)):
+        ser = sorted(smap[src_key])
+        eps: dict[str, Any] = {}
+        for slug, label, a_start, a_end, t_end in ANALOG_SPECS:
+            win = [(d, v) for d, v in ser if a_start <= d <= a_end]
+            anc_d, anc_v = min(win, key=lambda x: x[1]) if is_fx else max(win, key=lambda x: x[1])
+            track = [(d, v) for d, v in ser if d >= anc_d and (t_end is None or d <= t_end)]
+            ext_i = (
+                max(range(len(track)), key=lambda i: track[i][1]) if is_fx
+                else min(range(len(track)), key=lambda i: track[i][1])
+            )
+            ext_d, ext_v = track[ext_i]
+            n_t = len(track)
+            if n_t <= ANALOG_MAX_PTS:
+                keep = list(range(n_t))
+            else:
+                step = (n_t - 1) / float(ANALOG_MAX_PTS - 4)
+                kset = {0, ext_i, n_t - 1}
+                for k in range(ANALOG_MAX_PTS - 3):
+                    kset.add(min(n_t - 1, round(k * step)))
+                keep = sorted(kset)
+            pts = [[i, round(track[i][1] / anc_v * 100.0, 2)] for i in keep]
+            eps[slug] = {
+                "label": label,
+                "anchor_date": anc_d,
+                "anchor_level": round(anc_v, 1),
+                "extreme_date": ext_d,
+                "extreme_level": round(ext_v, 1),
+                "pct_move": round((ext_v / anc_v - 1.0) * 100.0, 2),
+                "points": pts,
+            }
+        out[key] = eps
+    return out
+
+
 def _score_asset_live(
     asset: str,
     rows: list[dict[str, Any]],
@@ -712,7 +893,7 @@ def _score_asset_live(
     linprog_fn: Any,
     lr_cls: Any,
     hgb_r_cls: Any,
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], dict[str, Any]]:
     is_fx = asset == "fx"
     px_col = "usdidr_close" if is_fx else "ihsg_close"
     y20_col = "y_fx_20d" if is_fx else "y_ihsg_dd_20d"
@@ -825,6 +1006,13 @@ def _score_asset_live(
 
     # Assemble chart points splicing Phase 1 OOS (<= last_oos) + live post-OOS
     raw_series: list[dict[str, Any]] = []
+    replay_rows: list[list[Any]] = []
+    rep_start_px: float | None = None
+    rep_last_px: float | None = None
+    rep_start_d: str | None = None
+    n_eval = 0
+    hits_10 = 0
+    hits_20 = 0
     for i, d in enumerate(dates):
         if d < "2005-01-01":
             continue
@@ -866,6 +1054,27 @@ def _score_asset_live(
             "prob_tail_pct": _r(pp, 1),
             "exp_macro_band": _r(exp_lvl, 1),
         })
+        if d >= "2026-01-01":
+            if rep_start_d is None:
+                rep_start_d = d
+                rep_start_px = px
+            rep_last_px = px
+            b20_f: int | None = None
+            b10_f: int | None = None
+            if i + 20 < len(dates):
+                if is_fx:
+                    b20_f = 1 if closes[i + 20] > b20_lvl else 0
+                    b10_f = 1 if closes[i + 20] > b10_lvl else 0
+                else:
+                    min_20 = min(closes[i + 1 : i + 21])
+                    b20_f = 1 if min_20 < b20_lvl else 0
+                    b10_f = 1 if min_20 < b10_lvl else 0
+                n_eval += 1
+                hits_20 += b20_f
+                hits_10 += b10_f
+            replay_rows.append([
+                d, _r(px, 1), _r(b10_lvl, 1), _r(b20_lvl, 1), _r(exp_lvl, 1), b20_f, b10_f,
+            ])
 
     last_d = dates[-1]
     cut_y = int(last_d[:4]) - 5
@@ -886,7 +1095,7 @@ def _score_asset_live(
     )
     tier = _risk_tier(cur_p["prob_e"], cur_p["base_rate"])
     forward_fan, terminal_dist = _build_forward_fan_and_dist(closes, ewma_v, last_d, last_t0)
-    return {
+    asset_out: dict[str, Any] = {
         "as_of_date": last_d,
         "spot": _r(cur_px, 2),
         "ret_5d_pct": _r(cur_rec.get("fx_ret_5d" if is_fx else "ihsg_ret_5d"), 2),
@@ -914,6 +1123,20 @@ def _score_asset_live(
         "series": chart,
         "n_post_oos_days": len(post_idx),
     }
+    ytd_pct = (
+        None if rep_start_px is None or rep_last_px is None
+        else _r((rep_last_px / rep_start_px - 1.0) * 100.0, 2)
+    )
+    replay_out: dict[str, Any] = {
+        "start_date": rep_start_d,
+        "start_level": _r(rep_start_px, 1),
+        "ytd_pct": ytd_pct,
+        "n_eval": n_eval,
+        "hit_1in10_pct": None if n_eval == 0 else _r(100.0 * hits_10 / float(n_eval), 1),
+        "hit_1in20_pct": None if n_eval == 0 else _r(100.0 * hits_20 / float(n_eval), 1),
+        "rows": replay_rows,
+    }
+    return asset_out, replay_out
 
 
 def _build_proof_and_killed(
@@ -1072,10 +1295,13 @@ def _run_from_payload(payload: str) -> int:
 
     fx_dates = {d for d, _ in smap["usdidr_d"]}
     ih_dates = {d for d, _ in smap["ihsg_d"]}
-    fx_out = _score_asset_live("fx", daily_rows, fx_dates, oos_map, np, sp_opt.linprog,
-                               lm.LogisticRegression, ens.HistGradientBoostingRegressor)
-    ih_out = _score_asset_live("ihsg", ihsg_rows, ih_dates, oos_map, np, sp_opt.linprog,
-                               lm.LogisticRegression, ens.HistGradientBoostingRegressor)
+    fx_out, fx_rep = _score_asset_live("fx", daily_rows, fx_dates, oos_map, np, sp_opt.linprog,
+                                       lm.LogisticRegression, ens.HistGradientBoostingRegressor)
+    ih_out, ih_rep = _score_asset_live("ihsg", ihsg_rows, ih_dates, oos_map, np, sp_opt.linprog,
+                                       lm.LogisticRegression, ens.HistGradientBoostingRegressor)
+    macro_vitals = _build_macro_vitals(smap)
+    cross_market = _build_cross_market(smap)
+    crisis_analogs = _build_crisis_analogs(smap)
     as_of = max(str(fx_out["as_of_date"]), str(ih_out["as_of_date"]))
     proof, killed = _build_proof_and_killed(summary_doc)
     fx_q95_t = summary_doc["tasks"]["fx_q95_20d"]
@@ -1131,6 +1357,13 @@ def _run_from_payload(payload: str) -> int:
             },
         },
         "emp_context": emp_ctx,
+        "macro_vitals": macro_vitals,
+        "cross_market": cross_market,
+        "crisis_analogs": crisis_analogs,
+        "live_2026_replay": {
+            "ihsg": ih_rep,
+            "usd_idr": fx_rep,
+        },
         "proof_ledger": proof,
         "killed_claims": killed,
     }
