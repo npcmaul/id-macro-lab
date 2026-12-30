@@ -217,3 +217,27 @@
   2. Mobile tap targets in `TopBar.tsx` (theme toggles, Retry) and `HeroStage.tsx` (`1M/3M/6M/1Y`) bumped to `min-h-[40px]`.
 - **Remaining Work Routed to `@swe` (`S2.3b`):**
   - Replace temporary lower tabbed bridge in `App.tsx` with the 4 inline card-free open-canvas bands (`Macro Vitals`, `Stress Simulator`, `BI Currency Pressure`, `Accountability & BS-Detector`), delete 3 zero-importer legacy components (`HeaderNav.tsx`, `HeroRiskCards.tsx`, `DownsideBandChart.tsx`), update `vercel.json` to `cd web && npm ci`, and run full desktop/mobile dark+light Playwright visual break-testing.
+
+---
+
+## Slice `S2.3b` - Inline Open-Canvas v2 Lower Bands, Cleanup & Visual Verification (`main` @ `5dc4393`)
+
+- **Reviewers:** `@orchestrator` (Layer 1 + visual inspection of 3 full-page screenshots) + Isolated Tier 2 `research` Subagent (`6e54ab51-7b2d-4bed-b8c3-03c9a0bc17b9`, fresh read-only context)
+- **Date:** `2026-12-30`
+- **Verdict:** **`PASS` (Zero Blocking Defects; Merged to Local `main` @ `5dc4393`; Ready for Final `intent-grill` Before Push/Deploy)**
+- **Independent Gate Verification (`5bd6598`):**
+  - `python3 scripts/verify_colab_proof.py`: `PASS`
+  - `cd web && npm run typecheck`: `PASS` (`0` errors, synced `sha256=67a28be4f5e8`)
+  - `cd web && npm run lint`: `PASS` (`0` errors, `0` warnings)
+  - `cd web && npm test`: `PASS` (`13/13` Vitest tests)
+  - `cd web && npm run build`: `PASS` (`1.80s`, lazy `snapshot-*.js` chunk `99.85 kB` gzip kept out of initial bundle)
+  - `verify-hygiene.sh --base main --json .`: `PASS` (`6/6`, `net_logic_loc=4509`, `risk_paths=[]`)
+  - Playwright headless dark/light/mobile checks (`0` console errors/warnings, `0` horizontal overflow, `0` SVG `NaN` paths, `0` clickable divs, Undo & theme persistence & offline fallback verified).
+- **Non-Blocking Polish Notes Surfaced for Final `intent-grill`:**
+  1. Mobile `375px` `TrackRecordView` tables horizontally scroll inside `overflow-x-auto`, hiding `OBSERVED VS TARGET` and `WHY IT FAILED` until swiped.
+  2. FX invoice cost delta `+Rp 33,080,000` pairs red (`--down`, adverse cost) with `+` right below green `+1.8%` USD/IDR rate move.
+  3. `formatRp` negative-zero / `+Rp 0` edge case (`format.ts:69-77`).
+  4. `MacroVitalsBand` `eido_vs_ihsg` footnote omits explicit IHSG close date (`30 Dec 2026`).
+  5. `TrackRecordView` KPI tile wording (`6` monitors vs `4` plotted 20d bands), hardcoded `"five"` / `(+1.96%)` / `maxCalX` only checking `replay.ihsg`.
+  6. `BiPressureView` `onPointerLeave` should guard `pointerType === 'mouse'` for touch stickiness.
+  7. Light-mode `--up` (`#008a3e` on `#ffffff`) is `4.46:1` (0.04 below AA `4.5:1`); stale `OKLCH` reference in `docs/FEATURE_MAP.md:21`.
