@@ -2,25 +2,27 @@
 
 Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after user confirmation (`Q1: A` Rupiah & IHSG Tail-Risk + BI `EMP`, `Q2: A` sibling repo with `Q2B-first` `<= 2025-12-31` walk-forward proof, `Q3: A` beat-baseline kill gate before UI).
 
-## Active Milestone: `Phase 2 - Live 2026+ Snapshot & Honest Plain-English Risk Monitor (Vercel Hobby $0)`
+## Active Milestone: `Phase 2 - Card-Free Open-Canvas Risk Dashboard & Live Macro Vitals (Vercel Hobby $0)`
 
-- **Real-World Reference:** Dark-first financial risk terminal (TradingView readability + Dark/Light switch) grounded in causal `FHS-EWMA` `t+1..t+20` forward probability fans + `DESIGN.md`
-- **Walking Skeleton Status:** `S2.0b Forward Fan Data PASS & merged to local main (ee12a5d); S2.2 Dark-First Financial Terminal Redesign BUILDING (@swe per DESIGN.md)`
+- **Approved Visual Reference:** Card-free high-contrast `#050507` / `#ffffff` open canvas (`DESIGN.md` v2) with strict green/red trends, blue gradient accents only, 3 interactive chart modes, interpreted Macro Vitals, and zero noise.
+- **Walking Skeleton Status:** `S2.0b PASS (main @ a1d55c8); S2.2 rejected & superseded (kept unmerged on feat/s22-dark-terminal-fan); S2.0c BUILDING (@ds)`
 - **Slice Cap & Concurrency:** `<= 400` net logic LoC per slice; sequential `1` L2 bot per turn; all compute on Google Colab CPU (`active_assignments_after: 0`); Phase 1 `<= 2025-12-31` files remain 100% sealed.
 
 | ID | Phase | Branch | Slice | Depends On | Est. Scope | Status |
 |---|---|---|---|---|---|---|
-| `S1.1` | `P1` | `@ds` | Pre-registered `<= 2025-12-31` data fetcher (`scripts/fetch_market_macro.py`) + causal daily/monthly feature matrix (`scripts/build_causal_features.py`) + twin Colab CPU proofs | `-` | `<= 380` LoC | `PASS` |
+| `S1.1` | `P1` | `@ds` | Pre-registered `<= 2025-12-31` data fetcher (`scripts/fetch_market_macro.py`) + causal daily/monthly features (`scripts/build_causal_features.py`) + twin Colab CPU proofs | `-` | `<= 380` LoC | `PASS` |
 | `S1.2` | `P1` | `@ds` | Strictly expanding embargoed walk-forward backtest (`scripts/run_walkforward_eval.py`) under Amendments A1-A2 + twin Colab CPU proofs | `S1.1` | `<= 380` LoC | `PASS` |
 | `S1.3` | `P1` | `@orchestrator` | Isolated Tier 2 re-audit + Target Survival Lock (`research/forecast_verdict_lock.md`) + Phase 1 merge to local `main` (`59aec01`) | `S1.2` | Audit | `PASS` |
-| `S2.0` | `P2` | `@ds` | Isolated live `2026+` snapshot builder (`scripts/build_live_risk_snapshot.py` on Colab CPU -> `data/live/risk_snapshot.json`) with own-calendar `FHS-EWMA` bands, `2` experimental overlays, lagged BI `EMP`, and `2005-2025` proof ledger | `S1.3` | `<= 380` LoC | `PASS` |
-| `S2.1` | `P2` | `@swe` | Initial v1 plain-English web app (`web/`) verifying schema sync, zero-jargon law, calculator + Undo, offline fallback (`PASS`, superseded by user terminal redesign) | `S2.0` | `<= 380` LoC | `PASS` |
-| `S2.0b` | `P2` | `@ds` | Extend `scripts/build_live_risk_snapshot.py` on Colab CPU (twin bit-identical runs) with real causal `FHS-EWMA` `h=0..20` `forward_fan` quantiles (`p05,p10,p25,p50,p75,p90,p95`) and `terminal_distribution` density bins for `USD/IDR` & `IHSG` | `S2.0` | `<= 250` LoC | `PASS` |
-| `S2.2` | `P2` | `@swe` | Full Dark-First Financial Terminal redesign (TradingView-grade readability, Dark/Light switch, split chart-first workspace, translucent `t+1..t+20` forward fan + right-edge density profile + right price axis callouts, all `S2.1` Tier 2 polish items, `playwright-cli` dark+light verification) | `S2.0b` | `<= 400` LoC | `BUILDING` |
+| `S2.0` | `P2` | `@ds` | Isolated live `2026+` snapshot builder (`scripts/build_live_risk_snapshot.py` on Colab CPU -> `data/live/risk_snapshot.json`) | `S1.3` | `<= 380` LoC | `PASS` |
+| `S2.1` | `P2` | `@swe` | Initial v1 plain-English web app (`web/`) verifying schema sync, zero-jargon law, Undo, offline fallback (superseded) | `S2.0` | `<= 380` LoC | `PASS` |
+| `S2.0b` | `P2` | `@ds` | Extend `scripts/build_live_risk_snapshot.py` on Colab CPU with causal `21`-step `forward_fan` and `16`-bin `terminal_distribution` | `S2.0` | `<= 250` LoC | `PASS` |
+| `S2.2` | `P2` | `@swe` | Terminal split-pane redesign (`feat/s22-dark-terminal-fan`, `ede73f5`) - rejected by user as boxed terminal layout | `S2.0b` | `<= 400` LoC | `SUPERSEDED` |
+| `S2.0c` | `P2` | `@ds` | Additive `risk_snapshot.json` enrichment on Colab CPU (twin bit-identical runs): `macro_vitals` (`EIDO`, `VIX`, `US 10Y`, `ID 10Y` carry spread, `BI Reserves`), `cross_market` correlations, `crisis_analogs` (`2008/2013/2020/2026`), and `live_2026_replay` breach flags | `S2.0b` | `<= 250` LoC | `BUILDING` |
+| `S2.3` | `P2` | `@swe` | Full v2 card-free high-contrast open-canvas `web/` rebuild matching `DESIGN.md` (3 chart modes, interpreted Macro Vitals, Stress Simulator + Undo, BI Pressure, Accountability dot plot + BS-Detector, zero noise, Dark/Light + mobile verification) | `S2.0c` | `<= 400` LoC | `TODO` |
 
 ## Operator Decisions & Guardrails
 
-- **Q1-Q3 + Option 1 Approved (`2026-12-30`):** Phase 1 merged to local `main` (`59aec01`); live `2026+` feeds unlocked strictly under `data/live/` (Phase 1 `<= 2025-12-31` zone sealed); UI serves proven 20-day `EWMA`/`HAR-RV` risk bands + optional experimental overlays (`fx_q95_20d`, `ihsg_q10_60d`) + lagged historical BI `EMP` context, permanently excluding all `5` killed targets.
+- **Q1-Q3 + Option 1 + v2 Open Canvas Approved (`2026-12-30`):** Phase 1 `<= 2025-12-31` zone sealed; zero paid APIs; zero noise without interpretation; final `intent-grill` + GitHub/Vercel Hobby (`$0`) push queued strictly after `S2.3` passes audit.
 
 ## Status Legend
 
@@ -28,4 +30,4 @@ Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after user 
 - `BUILDING` - Assigned Layer 2 branch executing
 - `AUDITING` - `@orchestrator` isolated verification
 - `PASS` - Verified and merged
-- `DEFERRED` - Parked until `S1.3` verdict lock
+- `SUPERSEDED` - Rejected/replaced, kept unmerged for reference
