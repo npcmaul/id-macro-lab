@@ -5,7 +5,7 @@ Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after user 
 ## Active Milestone: `Phase 2 - Live 2026+ Snapshot & Honest Plain-English Risk Monitor (Vercel Hobby $0)`
 
 - **Real-World Reference:** Editorial financial risk monitor grounded in Phase 1 verified `FHS-EWMA` / `HAR-RV` 20-day tail bands + `DESIGN.md`
-- **Walking Skeleton Status:** `Phase 1 MERGED to main (59aec01); DESIGN.md locked; S2.0 Live Snapshot BUILDING (@ds on Colab CPU)`
+- **Walking Skeleton Status:** `S2.0 PASS & merged to local main (fae7f70); S2.1 Plain-English Web App BUILDING (@swe per DESIGN.md)`
 - **Slice Cap & Concurrency:** `<= 400` net logic LoC per slice; sequential `1` L2 bot per turn; all compute on Google Colab CPU (`active_assignments_after: 0`); Phase 1 `<= 2025-12-31` files remain 100% sealed.
 
 | ID | Phase | Branch | Slice | Depends On | Est. Scope | Status |
@@ -13,8 +13,8 @@ Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after user 
 | `S1.1` | `P1` | `@ds` | Pre-registered `<= 2025-12-31` data fetcher (`scripts/fetch_market_macro.py`) + causal daily/monthly feature matrix (`scripts/build_causal_features.py`) + twin Colab CPU proofs | `-` | `<= 380` LoC | `PASS` |
 | `S1.2` | `P1` | `@ds` | Strictly expanding embargoed walk-forward backtest (`scripts/run_walkforward_eval.py`) under Amendments A1-A2 + twin Colab CPU proofs | `S1.1` | `<= 380` LoC | `PASS` |
 | `S1.3` | `P1` | `@orchestrator` | Isolated Tier 2 re-audit + Target Survival Lock (`research/forecast_verdict_lock.md`) + Phase 1 merge to local `main` (`59aec01`) | `S1.2` | Audit | `PASS` |
-| `S2.0` | `P2` | `@ds` | Isolated live `2026+` snapshot builder (`scripts/build_live_risk_snapshot.py` on Colab CPU -> `data/live/risk_snapshot.json`) computing current 20-day `EWMA`/`HAR-RV` bands, 20d event gauges, `2` optional experimental overlays, lagged BI `EMP` context, and verified `2005-2025` proof ledger (zero edits to Phase 1 `<= 2025` files) | `S1.3` | `<= 380` LoC | `BUILDING` |
-| `S2.1` | `P2` | `@swe` | Zero-jargon plain-English **Rupiah & IHSG Risk Pulse** web app in `web/` (Vite + React + TS + Tailwind per `DESIGN.md`, consuming `data/live/risk_snapshot.json`) with `impeccable-product` -> `motion-craft` -> `browser-verify-cli` break-tests (`375px`/`1440px`, offline/error/Undo) | `S2.0` | `<= 380` LoC | `TODO` |
+| `S2.0` | `P2` | `@ds` | Isolated live `2026+` snapshot builder (`scripts/build_live_risk_snapshot.py` on Colab CPU -> `data/live/risk_snapshot.json`) computing current 20-day `EWMA`/`HAR-RV` bands, 20d event gauges, `2` optional experimental overlays, lagged BI `EMP` context, and verified `2005-2025` proof ledger (zero edits to Phase 1 `<= 2025` files) | `S1.3` | `<= 380` LoC | `PASS` |
+| `S2.1` | `P2` | `@swe` | Zero-jargon plain-English **Rupiah & IHSG Risk Pulse** web app in `web/` (Vite + React + TS + Tailwind per `DESIGN.md`, consuming `data/live/risk_snapshot.json`) with `impeccable-product` -> `motion-craft` -> `browser-verify-cli` break-tests (`375px`/`1440px`, offline/error/Undo) | `S2.0` | `<= 380` LoC | `BUILDING` |
 | `S2.2` | `P2` | `@swe` | Final UI polish, automated snapshot sync check, and Vercel Hobby (`$0`) deployment + live smoke verification | `S2.1` | `<= 300` LoC | `DEFERRED` |
 
 ## Operator Decisions & Guardrails

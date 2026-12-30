@@ -114,3 +114,24 @@
   - Mechanical pre-reg scoreboard: **`3 PASS` | `5 DEMOTE_TO_MONITOR` | `5 KILL`** (+ `emp_prob_common1999_sensitivity: KILL`).
   - Reality-Translator adjudication: `0/3` mechanical passes reach `p < 0.05` Newey-West DM significance (`t = +1.18`, `+0.77`, `+0.42`). Locked `2 PROVISIONAL_PASS` (`ihsg_q10_60d` `M1`, `fx_q95_20d` `M2`, experimental overlays alongside EWMA/HAR-RV), downgraded fragile `fx_q90_60d` (`-7.20%` in `P3`, `-2.49%` in `2016-2025`) to `DEMOTE_TO_MONITOR`, locked `5` (`6` total) 20d volatility monitors (`B2` EWMA / `B3` HAR-RV beat `B1` by `+7.3%` to `+12.2%` across `3/3` sub-periods), and permanently killed `5` primary + `1` sensitivity targets (including BI `EMP` forecasting).
 - **Non-Blocking Nits Noted:** (1) Local unit tests use lightweight shims while real `numpy`/`scipy`/`sklearn` self-checks run on Colab CPU (`4/4` `self_checks=true` in `walkforward_summary.json`); (2) commit `2c46f42` omitted leading emoji.
+
+---
+
+## Slice `S2.0` - Live `2026+` Risk Snapshot Review & Isolated Tier 2 Audit (`feat/s20-live-risk-snapshot` @ `fae7f70`)
+
+- **Reviewers:** `@orchestrator` (Layer 1) + Isolated Tier 2 `research` Subagent (`a40c1d41-6e7c-4df9-b840-35c94a0d69bd`, fresh read-only context)
+- **Date:** `2026-12-30`
+- **Verdict:** **`PASS` (Zero Blocking Defects; Merged to Local `main`; `S2.1` Unlocked for `@swe`)**
+- **Independent Gate Verification:**
+  - `python3 scripts/verify_colab_proof.py`: `PASS` (`7` passing receipts; twin `run-a9ea6c` & `run-21cc08` bit-identical across `OUT_SHA256_SNAPSHOT` & `OUT_SHA256_BUNDLE`, `38s` each, `active_assignments_after: 0`)
+  - `pytest -q --tb=short`: `PASS` (`26/26`: `21` untouched Phase 1 tests + `5` new `S2.0` tests)
+  - `ruff check scripts/ tests/` & `mypy --strict scripts/ tests/`: `PASS` (`10` files)
+  - `verify-hygiene.sh --base main --json .`: `PASS` (`6/6`), `audit_tier = TIER_2_REQUIRED` (`net_logic_loc=1317`)
+  - `colab usage`: `Active assignments: 0`, `199.91 CU` remaining (`0.00 CU` net delta)
+  - Isolation verified: only `6` files touched (`0` edits to Phase 1 sealed files or `id-macrofinancial-regimes`).
+- **Live Data & Contract Checks:**
+  - `data/live/risk_snapshot.json` (`266 KB`, `as_of_date: 2026-12-30`): verified live ECB `USD/IDR` (`Rp 18,471.60` on `2026-12-29`) and IDX `IHSG` (`5,151.49` on `2026-12-30`), strict Amendment A1/A2 causal refits, monotonic `1-in-20 >= 1-in-10` bands across all `2,167` FX / `2,063` IHSG rows, `emp_context.is_forecast == false`, both experimental overlays flagged `dm_p_lt_005 == false`, and `0` killed targets outside `killed_claims`.
+- **Non-Blocking UX Caveats Routed to `@swe` (`S2.1`):**
+  1. Label `risk_tier` as "20-day pullback risk vs history" beside the `-14.36%` IHSG band so `"Calm"` is not misread at IHSG `5,151.5`.
+  2. Handle `null` values in early `ihsg.series` `exp_macro_band` rows (`2005-04..2005-05`) and label it explicitly as "Experimental 60-day macro floor (1-in-10)".
+  3. Type `ihsg.spot` vs `ihsg.series` `"close"` and `worst_case_level_rp` vs `worst_case_level_pts` cleanly; lead Proof tab with `S1.3` adjudication (`0` at `p < 0.05`); do not alert on discontinued `id_cpi_m` (`2025-04-01`); label base-rate windows explicitly (`2000-2026` live vs `2005-2025` OOS).
