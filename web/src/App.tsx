@@ -4,6 +4,7 @@ import { BiPressureView } from './components/BiPressureView';
 import { ExposureStressCheck } from './components/ExposureStressCheck';
 import { HeroStage, type ChartMode } from './components/HeroStage';
 import { LoadingSkeleton } from './components/LoadingSkeleton';
+import { MacroVitalsBand } from './components/MacroVitalsBand';
 import { MarketSwitcher } from './components/MarketSwitcher';
 import { TopBar, type ThemeMode } from './components/TopBar';
 import { TrackRecordView } from './components/TrackRecordView';
@@ -17,8 +18,6 @@ import {
   type AssetKey,
   type UserPreferences,
 } from './lib/exposure';
-
-type LowerSection = 'stress' | 'bi-pressure' | 'track-record';
 
 const THEME_STORAGE_KEY = 'rp2-theme';
 
@@ -43,12 +42,6 @@ interface PrefsWithUndo {
   nextUndoId: number;
 }
 
-const LOWER_TABS: Array<{ id: LowerSection; label: string }> = [
-  { id: 'stress', label: 'Stress Simulator' },
-  { id: 'bi-pressure', label: 'BI Currency Pressure' },
-  { id: 'track-record', label: '20-Year Track Record' },
-];
-
 export function App() {
   const {
     snapshot,
@@ -63,7 +56,6 @@ export function App() {
   const [chartMode, setChartMode] = useState<ChartMode>('fan');
   const [fanRange, setFanRange] = useState<FanRange>('6M');
   const [showStructural, setShowStructural] = useState<boolean>(true);
-  const [lowerSection, setLowerSection] = useState<LowerSection>('stress');
   const [state, setState] = useState<PrefsWithUndo>(() => {
     const loaded = loadPreferences();
     return {
@@ -201,69 +193,61 @@ export function App() {
                   onToggleMacro={handleToggleExperimental}
                 />
 
-                {/* Temporary hairline navigation for lower bands until S2.3b renders all 4 bands inline */}
-                <section className="pt-6">
-                  <nav
-                    aria-label="Detailed risk sections"
-                    className="mb-5 flex flex-wrap gap-x-6 gap-y-1 border-b"
-                    style={{ borderColor: 'var(--line)' }}
-                  >
-                    {LOWER_TABS.map((tab) => (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        className="rp-mode-btn"
-                        aria-pressed={lowerSection === tab.id}
-                        onClick={() => setLowerSection(tab.id)}
-                      >
-                        {tab.label}
-                      </button>
-                    ))}
-                  </nav>
+                <MacroVitalsBand
+                  vitals={snapshot.macro_vitals}
+                  crossMarket={snapshot.cross_market}
+                />
 
-                  {lowerSection === 'stress' ? (
-                    <ExposureStressCheck
-                      usdInvoiceAmount={prefs.usdInvoiceAmount}
-                      ihsgPortfolioRp={prefs.ihsgPortfolioRp}
-                      showExperimental={prefs.showExperimentalOverlay}
-                      fx={snapshot.usd_idr}
-                      ihsg={snapshot.ihsg}
-                      onChangeUsdInvoice={(next, label) =>
-                        commitPrefsChange(
-                          (prev) => ({ ...prev, usdInvoiceAmount: next }),
-                          () => label,
-                        )
-                      }
-                      onChangeIhsgPortfolio={(next, label) =>
-                        commitPrefsChange(
-                          (prev) => ({ ...prev, ihsgPortfolioRp: next }),
-                          () => label,
-                        )
-                      }
-                      onResetDefaults={() =>
-                        commitPrefsChange(
-                          (prev) => ({
-                            ...prev,
-                            usdInvoiceAmount:
-                              DEFAULT_PREFERENCES.usdInvoiceAmount,
-                            ihsgPortfolioRp:
-                              DEFAULT_PREFERENCES.ihsgPortfolioRp,
-                          }),
-                          () =>
-                            'Reset exposure amounts to defaults ($100,000 / Rp 500M)',
-                        )
-                      }
-                    />
-                  ) : lowerSection === 'bi-pressure' ? (
-                    <BiPressureView emp={snapshot.emp_context} />
-                  ) : (
-                    <TrackRecordView
-                      proof={snapshot.proof_ledger}
-                      killedClaims={snapshot.killed_claims}
-                      freshness={snapshot.data_freshness}
-                    />
+                <ExposureStressCheck
+                  usdInvoiceAmount={prefs.usdInvoiceAmount}
+                  ihsgPortfolioRp={prefs.ihsgPortfolioRp}
+                  showExperimental={prefs.showExperimentalOverlay}
+                  fx={snapshot.usd_idr}
+                  ihsg={snapshot.ihsg}
+                  analogs={snapshot.crisis_analogs}
+                  fxOverlay={snapshot.experimental_overlays.fx_20d_extreme_macro}
+                  ihsgOverlay={snapshot.experimental_overlays.ihsg_60d_drawdown_macro}
+                  onChangeUsdInvoice={(next, label) =>
+                    commitPrefsChange(
+                      (prev) => ({ ...prev, usdInvoiceAmount: next }),
+                      () => label,
+                    )
+                  }
+                  onChangeIhsgPortfolio={(next, label) =>
+                    commitPrefsChange(
+                      (prev) => ({ ...prev, ihsgPortfolioRp: next }),
+                      () => label,
+                    )
+                  }
+                  onResetDefaults={() =>
+                    commitPrefsChange(
+                      (prev) => ({
+                        ...prev,
+                        usdInvoiceAmount:
+                          DEFAULT_PREFERENCES.usdInvoiceAmount,
+                        ihsgPortfolioRp:
+                          DEFAULT_PREFERENCES.ihsgPortfolioRp,
+                      }),
+                      () =>
+                        'Reset exposure amounts to defaults ($100,000 / Rp 500M)',
+                    )
+                  }
+                />
+
+                <BiPressureView
+                  emp={snapshot.emp_context}
+                  empKilled={snapshot.killed_claims.find(
+                    (c) => c.task_key === 'emp_prob_next_gt_q85',
                   )}
-                </section>
+                />
+
+                <TrackRecordView
+                  proof={snapshot.proof_ledger}
+                  killedClaims={snapshot.killed_claims}
+                  freshness={snapshot.data_freshness}
+                  replay={snapshot.live_2026_replay}
+                  fxOverlay={snapshot.experimental_overlays.fx_20d_extreme_macro}
+                />
               </m.div>
             )}
           </main>

@@ -16,6 +16,9 @@ export interface UserPreferences {
   showExperimentalOverlay: boolean;
 }
 
+export const MAX_USD_INVOICE = 1_000_000_000;
+export const MAX_IHSG_PORTFOLIO_RP = 100_000_000_000_000;
+
 export const DEFAULT_PREFERENCES: UserPreferences = {
   usdInvoiceAmount: 100_000,
   ihsgPortfolioRp: 500_000_000,
@@ -41,13 +44,13 @@ export function loadPreferences(): UserPreferences {
       typeof rec.usdInvoiceAmount === 'number' &&
       Number.isFinite(rec.usdInvoiceAmount) &&
       rec.usdInvoiceAmount >= 0
-        ? Math.min(rec.usdInvoiceAmount, 1_000_000_000)
+        ? Math.min(rec.usdInvoiceAmount, MAX_USD_INVOICE)
         : DEFAULT_PREFERENCES.usdInvoiceAmount;
     const ihsg =
       typeof rec.ihsgPortfolioRp === 'number' &&
       Number.isFinite(rec.ihsgPortfolioRp) &&
       rec.ihsgPortfolioRp >= 0
-        ? Math.min(rec.ihsgPortfolioRp, 100_000_000_000_000)
+        ? Math.min(rec.ihsgPortfolioRp, MAX_IHSG_PORTFOLIO_RP)
         : DEFAULT_PREFERENCES.ihsgPortfolioRp;
     const selectedAsset: AssetKey =
       rec.selectedAsset === 'ihsg' ? 'ihsg' : 'usd_idr';

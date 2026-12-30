@@ -36,20 +36,6 @@
   --toast-bg: #f5f6f8;
   --toast-ink: #050507;
   color-scheme: dark;
-
-  /* Compatibility aliases for legacy lower sections until S2.3b rebuilds them */
-  --surface: var(--bg);
-  --surface-muted: var(--bg-subtle);
-  --ink-muted: var(--muted);
-  --border: var(--line);
-  --accent: var(--ink);
-  --accent-soft: var(--bg-subtle);
-  --ok: var(--up);
-  --ok-soft: var(--up-bg);
-  --warn-ink: var(--warn);
-  --warn-soft: var(--warn-bg);
-  --danger: var(--down);
-  --danger-soft: var(--down-bg);
 }
 
 [data-theme='light'] {
@@ -131,19 +117,245 @@
   color: var(--down);
 }
 
-/* Open-canvas compatibility helpers for lower sections until S2.3b */
-.paper-sheet {
-  background-color: var(--bg);
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
+/* Open-canvas v2 inline bands */
+.rp-band {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.paper-inset {
-  background-color: var(--bg-subtle);
+.rp-band-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.rp-band-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.rp-band-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Band A: Macro vitals flat hairline grid */
+.rp-vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line-soft);
+}
+
+.rp-vital-cell {
+  padding: 18px 20px 6px 20px;
+  min-width: 0;
+  border-left: 1px solid var(--line-soft);
+}
+
+.rp-vital-cell:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.rp-vital-cell:last-child {
+  padding-right: 0;
+}
+
+.rp-zero-track {
+  position: relative;
+  height: 6px;
+  background: var(--line-soft);
+  border-radius: 3px;
+}
+
+.rp-zero-mid {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 1px;
+  height: 10px;
+  background: var(--muted);
+  opacity: 0.7;
+}
+
+.rp-zero-fill {
+  position: absolute;
+  top: 0;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.rp-pct-track {
+  position: relative;
+  height: 6px;
+  background: var(--line-soft);
+  border-radius: 3px;
+}
+
+.rp-pct-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 6px;
+  border-radius: 3px;
+  opacity: 0.8;
+}
+
+.rp-pct-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 12px;
+  background: var(--ink);
+  transform: translateX(-1px);
+}
+
+.rp-corr-track {
+  height: 8px;
+}
+
+.rp-corr-dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid var(--bg);
+}
+
+/* Band B: Scenario stress simulator */
+.rp-sim-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  align-items: start;
+}
+
+.rp-underline-input {
+  flex: 1 1 180px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 4px;
+  background: transparent;
   border: 0;
-  border-left: 2px solid var(--line);
-  border-radius: 0;
+  border-bottom: 2px solid var(--line);
+  font-size: 20px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.rp-underline-input:focus {
+  outline: none;
+  border-bottom-color: var(--ink);
+}
+
+.rp-scen-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  min-height: 40px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 140ms ease-out,
+    border-color 140ms ease-out,
+    background-color 140ms ease-out;
+}
+
+.rp-scen-btn:hover {
+  color: var(--ink);
+}
+
+.rp-scen-btn[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+.rp-preset-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 12px;
+  min-height: 40px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    color 140ms ease-out,
+    border-color 140ms ease-out;
+}
+
+.rp-preset-btn:hover {
+  color: var(--ink);
+}
+
+.rp-preset-btn[aria-pressed='true'] {
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--bg-subtle);
+}
+
+/* Band D: Flat hairline ledger tables & native details chevron */
+.rp-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.rp-ledger th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.rp-ledger td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+
+.rp-ledger tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.rp-ledger th.rp-num,
+.rp-ledger td.rp-num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rp-methodology summary::-webkit-details-marker {
+  display: none;
+}
+
+.rp-methodology[open] .rp-details-chevron {
+  transform: rotate(180deg);
 }
 
 /* Open-canvas v2 layout */
@@ -393,6 +605,26 @@
     border-top: 1px solid var(--line);
     padding-left: 0;
   }
+  .rp-vitals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rp-vital-cell {
+    padding: 16px 16px 12px 0;
+    border-left: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .rp-vital-cell:nth-child(-n + 2) {
+    border-top: 0;
+  }
+  .rp-vital-cell:nth-child(even) {
+    padding-left: 20px;
+    padding-right: 0;
+    border-left: 1px solid var(--line-soft);
+  }
+  .rp-sim-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
 }
 
 @media (max-width: 720px) {
@@ -403,6 +635,19 @@
   }
   .rp-canvas {
     padding: 0 16px 32px;
+  }
+  .rp-vitals-grid {
+    grid-template-columns: 1fr;
+  }
+  .rp-vital-cell,
+  .rp-vital-cell:nth-child(even),
+  .rp-vital-cell:nth-child(-n + 2) {
+    padding: 16px 0;
+    border-left: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .rp-vital-cell:first-child {
+    border-top: 0;
   }
   .rp-market-strip {
     grid-template-columns: 1fr;
