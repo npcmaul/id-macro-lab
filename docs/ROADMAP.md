@@ -5,7 +5,7 @@ Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after user 
 ## Active Milestone: `Phase 2 - Card-Free Open-Canvas Risk Dashboard & Live Macro Vitals (Vercel Hobby $0)`
 
 - **Approved Visual Reference:** Card-free high-contrast `#050507` / `#ffffff` open canvas (`DESIGN.md` v2) with strict green/red trends, blue gradient accents only, 3 interactive chart modes, interpreted Macro Vitals, and zero noise.
-- **Walking Skeleton Status:** `S2.0b PASS (main @ a1d55c8); S2.2 rejected & superseded (kept unmerged on feat/s22-dark-terminal-fan); S2.0c BUILDING (@ds)`
+- **Walking Skeleton Status:** `S2.0c PASS (main @ 8f45b16); S2.2 rejected & superseded (unmerged on feat/s22-dark-terminal-fan); S2.3a BUILDING (@swe)`
 - **Slice Cap & Concurrency:** `<= 400` net logic LoC per slice; sequential `1` L2 bot per turn; all compute on Google Colab CPU (`active_assignments_after: 0`); Phase 1 `<= 2025-12-31` files remain 100% sealed.
 
 | ID | Phase | Branch | Slice | Depends On | Est. Scope | Status |
@@ -17,12 +17,13 @@ Keep this roadmap compact (`<= 60` lines). Locked by `@orchestrator` after user 
 | `S2.1` | `P2` | `@swe` | Initial v1 plain-English web app (`web/`) verifying schema sync, zero-jargon law, Undo, offline fallback (superseded) | `S2.0` | `<= 380` LoC | `PASS` |
 | `S2.0b` | `P2` | `@ds` | Extend `scripts/build_live_risk_snapshot.py` on Colab CPU with causal `21`-step `forward_fan` and `16`-bin `terminal_distribution` | `S2.0` | `<= 250` LoC | `PASS` |
 | `S2.2` | `P2` | `@swe` | Terminal split-pane redesign (`feat/s22-dark-terminal-fan`, `ede73f5`) - rejected by user as boxed terminal layout | `S2.0b` | `<= 400` LoC | `SUPERSEDED` |
-| `S2.0c` | `P2` | `@ds` | Additive `risk_snapshot.json` enrichment on Colab CPU (twin bit-identical runs): `macro_vitals` (`EIDO`, `VIX`, `US 10Y`, `ID 10Y` carry spread, `BI Reserves`), `cross_market` correlations, `crisis_analogs` (`2008/2013/2020/2026`), and `live_2026_replay` breach flags | `S2.0b` | `<= 250` LoC | `BUILDING` |
-| `S2.3` | `P2` | `@swe` | Full v2 card-free high-contrast open-canvas `web/` rebuild matching `DESIGN.md` (3 chart modes, interpreted Macro Vitals, Stress Simulator + Undo, BI Pressure, Accountability dot plot + BS-Detector, zero noise, Dark/Light + mobile verification) | `S2.0c` | `<= 400` LoC | `TODO` |
+| `S2.0c` | `P2` | `@ds` | Additive `risk_snapshot.json` enrichment on Colab CPU (twin bit-identical runs): `macro_vitals` (`EIDO`, `VIX`, `US 10Y`, `ID 10Y` carry spread, `BI Reserves`), `cross_market` correlations, `crisis_analogs` (`2008/2013/2020/2026`), and `live_2026_replay` breach flags | `S2.0b` | `<= 400` LoC | `PASS` |
+| `S2.3a` | `P2` | `@swe` | Open-canvas v2 shell (`#050507`/`#ffffff`, zero cards, Dark/Light), typed `S2.0b/S2.0c` schema + lazy fallback, 2 hairline market tabs (`6px` blue-gradient range bar), 3-mode Hero Chart (`20d Fan` + `16`-bin histogram, `2026 Live Breach Replay`, `Crisis Analog Replay`), Right Hairline Rail | `S2.0c` | `<= 400` LoC | `BUILDING` |
+| `S2.3b` | `P2` | `@swe` | Zero-noise Macro Vitals (`EIDO`, `VIX`, `ID-US 10Y`, `BI Reserves` + correlation), Stress Simulator + Undo, BI Pressure (historical-only), Accountability Dot Plot + BS-Detector + collapsed Methodology, `vercel.json` `npm ci`, Vitest & desktop/mobile browser verification | `S2.3a` | `<= 400` LoC | `TODO` |
 
 ## Operator Decisions & Guardrails
 
-- **Q1-Q3 + Option 1 + v2 Open Canvas Approved (`2026-12-30`):** Phase 1 `<= 2025-12-31` zone sealed; zero paid APIs; zero noise without interpretation; final `intent-grill` + GitHub/Vercel Hobby (`$0`) push queued strictly after `S2.3` passes audit.
+- **Q1-Q3 + Option 1 + v2 Open Canvas Approved (`2026-12-30`):** Phase 1 `<= 2025-12-31` zone sealed; zero paid APIs; zero noise without interpretation; final `intent-grill` + GitHub/Vercel Hobby (`$0`) push queued strictly after `S2.3b` passes audit.
 
 ## Status Legend
 

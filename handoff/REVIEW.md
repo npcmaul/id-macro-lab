@@ -176,3 +176,24 @@
   1. Compute user-facing `%` change fan tooltips from simple `(level / spot - 1) * 100` (not raw log-return `p*_pct`) so IHSG percentages match exact arithmetic against `spot`.
   2. Style/label outer bins (`0` and `15`) of `terminal_distribution` as open-ended tails (`<= low` / `>= high`) since `1%` extreme tails fold into the edge bins.
   3. Label IHSG's `forward_fan` explicitly as **20-Day Terminal Close Fan (`p05` `4,575.8`)** vs horizontal **Worst Intra-20d Drawdown Floor (`1-in-20` `4,411.6`)**, and format forward x-axis steps cleanly as **`+5d`, `+10d`, `+15d`, `+20d` trading days** (weekday stepping does not skip local market holidays).
+
+---
+
+## Slice `S2.0c` - Macro Vitals, Cross-Market Links, Crisis Analogs & 2026 Breach Replay (`main` @ `8f45b16`)
+
+- **Reviewers:** `@orchestrator` (Layer 1) + Isolated Tier 2 `research` Subagent (`79eb74f4-aa60-41e8-abe2-2005b32cb54e`, fresh read-only context)
+- **Date:** `2026-12-30`
+- **Verdict:** **`PASS` (Zero Blocking Defects; Merged to Local `main` @ `8f45b16`; `S2.3a` Open-Canvas Rebuild Unlocked for `@swe`)**
+- **Independent Gate Verification:**
+  - `python3 scripts/verify_colab_proof.py`: `PASS` (`7` receipts; twin `20261230T121413Z` & `20261230T121455Z` bit-identical across `OUT_SHA256_SNAPSHOT=67a28be4f5e8...` and `OUT_SHA256_BUNDLE=bd34c1c6fc81...`, `script_sha256=a2bfe72be643...`, `active_assignments_after: 0`)
+  - `pytest -q --tb=short`: `PASS` (`28/28`), `ruff check scripts/ tests/`: `PASS`, `mypy --strict scripts/ tests/`: `PASS` (`10` files), `verify-hygiene.sh --base main --json .`: `PASS` (`6/6`, `net_logic_loc=394`, `risk_paths=[]`)
+  - `data/live/risk_snapshot.json`: `316,392` bytes (`< 400,000`), `schema_version: 1`, all `10` prior top-level keys identical to `main` (`2fbbff2`), `4` additive blocks (`macro_vitals`, `cross_market`, `crisis_analogs`, `live_2026_replay`), `id_cpi_m` excluded from `macro_vitals`.
+  - Phase 1 sealed files (`data/raw/*`, `data/processed/*`) and sibling `id-macrofinancial-regimes` untouched.
+- **Verified Key Outputs & Non-Blocking UX Caveats Routed to `@swe` (`S2.3a`/`S2.3b`):**
+  1. `live_2026_replay[asset].rows` column order is `[date, px, band_1in10, band_1in20, exp_macro_band, breach_1in20, breach_1in10]` - indices `2,3` are `(1-in-10, 1-in-20)` while indices `5,6` are `(1-in-20, 1-in-10)`. Map explicitly so UI never swaps breach flags.
+  2. `id_us_spread_10y` pairs monthly average ID 10Y (`2026-11-01`, `7.28%`) with daily US 10Y (`2026-12-28`, `5.04%`), while `spread_pct_60m` (`18.3%`) uses month-end US 10Y. Surface both dates clearly.
+  3. `eido_vs_ihsg` compares EIDO US close (`2026-12-29`, `America/New_York`) with IHSG IDX close (`2026-12-30`, `Asia/Jakarta`). Show date context subtly.
+  4. `bi_reserves` (`TRESEGIDM052N`, `$135.66 bn`, `2026-10`) excludes gold and uses simple MoM (`+0.8%`). Label accurately as ex-gold reserves.
+  5. `live_2026_replay` evaluates IHSG intra-20d drawdown floor (`hit_1in10: 35.2%`, `hit_1in20: 23.3%` during `-41.11%` YTD selloff) vs USD/IDR close-to-close (`12.8%` / `4.3%`). Contrast explicitly against `ihsg.forward_fan` (`close_to_close_fhs_ewma`).
+  6. `cross_market` (`-0.34 / -0.37 / -0.38`, `n=5,296`) compares ECB fixing (~`19:15-20:15 WIB`) vs IDX `16:00 WIB` close - label as descriptive same-date link, not predictive lead.
+  7. `crisis_analogs` X-axis is asset-own trading days from episode peak/trough (`gfc_2008`, `taper_2013`, `covid_2020`, `curr_2026`); note `curr_2026` anchor is hindsight Q1 extreme.
