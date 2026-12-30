@@ -19,17 +19,17 @@
 ## 3. Branch Allocation & Execution Mode
 
 - **Active Layer 2 Branches:** `[x] @ds (Phase 1: S1.1 Data & Causal Features -> S1.2 Walk-Forward Backtest)` | `[ ] @swe (Phase 2: DEFERRED until S1.3 PASS)` | `[ ] @harness (none)`
-- **Current Stage:** `Phase 1 / S1.1 - Pre-Registered Ingestion & Strictly Causal Feature Matrix (<= 2025-12-31)`
+- **Current Stage:** `Phase 1 / S1.2 - Strictly Expanding Embargoed Walk-Forward Backtest & Anti-Delusion Kill Gate (<= 2025-12-31)`
 
 ## 4. Health Scorecard
 
 - **Gate A (Scope/Demand):** `GREEN` (`Q1: A` FX/IHSG Tail-Risk + BI `EMP`, `Q2: A` clean sibling repo + `Q2B-first` `<= 2025` proof, `Q3: A` beat-baseline kill gate locked)
-- **Gate B (Data/Governance):** `YELLOW` (pending `S1.1` Colab CPU ingestion, `MANIFEST.json`, and `<= 2025-12-31` quarantine test)
-- **Gate C (QA/Evals):** `YELLOW` (Colab proof gate installed; pending `S1.1` & `S1.2` execution and Tier 2 audit)
+- **Gate B (Data/Governance):** `GREEN` (`S1.1` Round 2 + Tier 2 audit `PASS` on `feat/s11-causal-data-features` @ `7c1e7c8`; ECB `USD/IDR` + strict `< d` US-close causality + `0` post-2025 rows + twin Colab CPU receipts)
+- **Gate C (QA/Evals):** `YELLOW` (`S1.1` `13/13` pytest + Tier 2 `PASS`; `S1.2` walk-forward backtest dispatched to `@ds`)
 
 ## 5. Acceptance Checklist (Phase 1)
 
 - [x] Validate-first critique, live endpoint probe (`HTTP 200` on FRED + Yahoo), and user approval (`Q1: A, Q2: A + Q2B-first, Q3: A`)
-- [ ] `S1.1`: Deterministic `<= 2025-12-31` market + macro ingestion and causal feature matrix (`2x` bit-identical Colab CPU receipts, no-lookahead guard)
+- [x] `S1.1`: Deterministic `<= 2025-12-31` market + macro ingestion and causal feature matrix (`2x` bit-identical Colab CPU receipts, no-lookahead guard, Tier 2 `PASS`)
 - [ ] `S1.2`: Strictly expanding walk-forward backtest (`Pinball Loss`, `Brier Score`, calibration vs. baselines) with honest `PASS / DEMOTE / KILL` verdicts
 - [ ] `S1.3`: Isolated Tier 2 audit + Target Lock before any Phase 2 `@swe` UI or live `2026+` feed unlock

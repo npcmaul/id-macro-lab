@@ -33,3 +33,28 @@
 - Print all `OUT_SHA256_*` lines (`DAILY`, `MONTHLY`, `SUMMARY`, `BUNDLE`) together at the end of `scripts/build_causal_features.py` so every digest is directly visible in `run_on_colab.sh`'s 20-line `log_tail` and verified in `tests/test_s11_causal_features.py`.
 - Add raw FX data-hygiene tests (zero weekend rows, `6000 <= usdidr <= 20000` on `2000-2025`, zero single-day `|log return| > 15%`, zero missing months in `usdidr_m` across `2000-01..2025-12`).
 - Remove stale Round 1 receipts from `data/colab_runs/` before committing fresh passing Round 2 receipts (`1` fetch + `2` bit-identical build runs, all `active_assignments_after: 0`).
+
+---
+
+## Slice `S1.1` - Round 2 Review & Isolated Tier 2 Audit (`feat/s11-causal-data-features` @ `7c1e7c8`)
+
+- **Reviewers:** `@orchestrator` (Layer 1) + Isolated Tier 2 `research` Subagent (`3cd77b45-ad14-4a62-a2a9-3ded182a59b9`, fresh read-only context)
+- **Date:** `2026-12-30`
+- **Verdict:** **`PASS`** (zero blocking defects; `S1.2` unlocked)
+- **Independent Gate Verification:**
+  - `python3 scripts/verify_colab_proof.py`: `PASS` (3 fresh Round 2 receipts, 0 stale Round 1 receipts)
+  - `pytest -q --tb=short`: `PASS` (`13/13`)
+  - `ruff check scripts/ tests/`: `PASS`
+  - `mypy --strict scripts/ tests/`: `PASS` (`6` files)
+  - `verify-hygiene.sh --base main --json .`: `PASS` (`6/6`)
+  - `colab usage`: `Active assignments: 0`, `200.00 CU` remaining
+  - `id-macrofinancial-regimes`: untouched (`main...origin/main` clean)
+- **Blocking Fix Verification:**
+  - `BLOCKING-1` FIXED: ECB `EXR/D.IDR+USD.EUR.SP00.A` (`6,913` rows `1999-01-04..2025-12-31`, 2000-2025 min `7050.13`, max `16958.25`, max daily `|logret| = 8.81%`, `312/312` monthly coverage, zero corrupt ticks).
+  - `BLOCKING-2` FIXED: Yahoo `^JKSE` (`Asia/Jakarta`) and `EIDO` (`America/New_York`) parsed via `ZoneInfo(meta["exchangeTimezoneName"])`; zero weekend rows across all daily CSVs.
+  - `BLOCKING-3` FIXED: US-close feeds (`vix_d`, `us10y_d`, `eido_d`) joined strictly `< d` (`strict_before=True`); `2020-03-16` carries `2020-03-13` `VIX=57.83` (not `82.69`); counterfactual `d >= t0` guard passes.
+  - All 4 digests (`OUT_SHA256_DAILY`, `OUT_SHA256_MONTHLY`, `OUT_SHA256_SUMMARY`, `OUT_SHA256_BUNDLE`) appear in `log_tail`, are bit-identical across twin Colab CPU runs (`run-d42d97`, `run-aafbf2`, `16s` apart), and match disk.
+- **Non-Blocking Tier 2 Watch-Items Routed to `S1.2`:**
+  1. `EMP` pre-float reserve vol (`1971-1987`) deflates `std(z_d_reserves_m) = 0.291` vs `std(z_d_usdidr_m) = 0.618` across `2000-2025`; `S1.2` will evaluate primary locked `y_emp_next_gt_q85` PLUS a causal common-start (`1999-01`) `EMP` sensitivity side-by-side.
+  2. Enforce Amendment A1 `S1.2` rules: lag `fx_*` by `1` row (`< d`) for `IHSG` targets, restrict monthly `EMP` reserve/CPI/EMP predictors to `*_lag1`/`*_lag2`, and impute missing `eido_*`/`id_us_spread_10y`/late-2025 `id_cpi_yoy_lag2` causally inside training folds without dropping OOS rows.
+  3. Clean up two minor `tests/test_s11_causal_features.py` nits in `S1.2`: double-negative `v - mag` on line 104, and 3-block path-traversal fixture for `FEAT_MOD`.

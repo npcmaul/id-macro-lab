@@ -102,7 +102,7 @@ def test_daily_and_monthly_counterfactual_no_lookahead() -> None:
         # Keep prices positive for log checks on -9e6 mutation
         if sign == "neg":
             mut = {
-                k: [(d, (v * 0.01 if k.endswith("_d") else v - mag) if d > t0 else v) for d, v in s]
+                k: [(d, v * 0.01 if d > t0 else v) for d, v in s]
                 for k, s in base_map.items()
             }
         mut_daily = FEAT_MOD.build_daily_features(mut)
@@ -199,16 +199,23 @@ def test_synthetic_targets_and_emp_math() -> None:
 def test_unpack_rejects_path_traversal(tmp_path: Path) -> None:
     """Both unpack_log helpers must refuse path traversal and unexpected paths."""
     b64 = base64.b64encode(b"x").decode("ascii")
-    bad_log = tmp_path / "bad.log"
-    bad_log.write_text(
+    bad_log_1 = tmp_path / "bad1.log"
+    bad_log_1.write_text(
         f"===BEGIN_FILE:../evil.csv===\n{b64}\n===END_FILE:../evil.csv===\n",
         encoding="utf-8",
     )
-    for mod in (FETCH_MOD, FEAT_MOD):
+    bad_log_3 = tmp_path / "bad3.log"
+    bad_log_3.write_text(
+        f"===BEGIN_FILE:../evil.csv===\n{b64}\n===END_FILE:../evil.csv===\n"
+        f"===BEGIN_FILE:{FEAT_MOD.OUT_MONTHLY}===\n{b64}\n===END_FILE:{FEAT_MOD.OUT_MONTHLY}===\n"
+        f"===BEGIN_FILE:{FEAT_MOD.OUT_SUMMARY}===\n{b64}\n===END_FILE:{FEAT_MOD.OUT_SUMMARY}===\n",
+        encoding="utf-8",
+    )
+    for mod, log_p in ((FETCH_MOD, bad_log_1), (FEAT_MOD, bad_log_3)):
         try:
-            mod.unpack_log(bad_log, tmp_path / "out")
+            mod.unpack_log(log_p, tmp_path / "out")
         except ValueError as exc:
-            assert "unsafe" in str(exc).lower() or "expected" in str(exc).lower()
+            assert "unsafe" in str(exc).lower()
         else:
             raise AssertionError(f"Expected {mod.__name__}.unpack_log to reject path traversal")
 
