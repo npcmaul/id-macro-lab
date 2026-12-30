@@ -303,7 +303,11 @@ export function BiPressureView({ emp, empKilled }: BiPressureViewProps) {
           role="region"
           aria-label="Bank Indonesia monthly currency defense pressure history. Use left and right arrow keys to inspect each month."
           onKeyDown={handleKeyDown}
-          onPointerLeave={() => setActiveIdx(null)}
+          onPointerLeave={(e) => {
+            if (e.pointerType === 'mouse') {
+              setActiveIdx(null);
+            }
+          }}
           onPointerDown={(e) =>
             handlePointerAt(e.clientX, e.currentTarget.getBoundingClientRect())
           }

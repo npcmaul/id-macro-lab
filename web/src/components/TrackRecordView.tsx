@@ -54,18 +54,36 @@ export function TrackRecordView({
   const experimentalCount = proof.models.filter(
     (m) => m.s13_status === 'PROVISIONAL_PASS',
   ).length;
-  const monitorCount = proof.models.filter(
+  const monitorModels = proof.models.filter(
     (m) => m.s13_status === 'DEMOTE_TO_MONITOR',
+  );
+  const monitorCount = monitorModels.length;
+  const monitor20dCount = monitorModels.filter((m) =>
+    m.task_key.endsWith('_20d') || m.task_key.includes('_20d_'),
+  ).length;
+  const monitor60dCount = monitorModels.filter((m) =>
+    m.task_key.endsWith('_60d') || m.task_key.includes('_60d_'),
   ).length;
   const significantCount = proof.models.filter((m) => m.dm_p_lt_005).length;
 
   const fxQ95 = proof.models.find((m) => m.task_key === 'fx_q95_20d');
   const fxQ90 = proof.models.find((m) => m.task_key === 'fx_q90_20d');
+  const fxQ9060d = proof.models.find((m) => m.task_key === 'fx_q90_60d');
   const ihsgQ05 = proof.models.find((m) => m.task_key === 'ihsg_q05_20d');
   const ihsgQ10 = proof.models.find((m) => m.task_key === 'ihsg_q10_20d');
   const empKilled = killedClaims.find(
     (c) => c.task_key === 'emp_prob_next_gt_q85',
   );
+
+  const plotted20dSkills = [fxQ90, fxQ95, ihsgQ05, ihsgQ10]
+    .map((m) => m?.bl_skill_vs_b1_pct)
+    .filter((v): v is number => v !== undefined && Number.isFinite(v));
+  const minPlottedSkill = plotted20dSkills.length > 0 ? Math.min(...plotted20dSkills) : 7.3;
+  const maxPlottedSkill = plotted20dSkills.length > 0 ? Math.max(...plotted20dSkills) : 12.2;
+  const fxQ9060dSkillText =
+    fxQ9060d !== undefined
+      ? formatSignedPct(fxQ9060d.bl_skill_vs_b1_pct, 2)
+      : 'n/a';
 
   const calRows = [
     {
@@ -162,10 +180,11 @@ export function TrackRecordView({
     },
   ];
 
-  const maxCalX = Math.max(
-    40,
-    Math.ceil(Math.max(replay.ihsg.hit_1in10_pct, replay.ihsg.hit_1in20_pct) / 5) * 5,
+  const allPlottedValues = calRows.flatMap((row) =>
+    row.points.map((pt) => pt.value),
   );
+  const maxDotVal = allPlottedValues.length > 0 ? Math.max(...allPlottedValues) : 40;
+  const maxCalX = Math.max(40, Math.ceil(maxDotVal / 5) * 5);
   const plotW = DOT_W - DOT_PAD.left - DOT_PAD.right;
   const xFor = (pct: number) =>
     DOT_PAD.left + (Math.max(0, Math.min(maxCalX, pct)) / maxCalX) * plotW;
@@ -237,7 +256,9 @@ export function TrackRecordView({
             Proven volatility monitors
           </p>
           <p className="mt-0.5 text-[11.5px]" style={{ color: 'var(--muted)' }}>
-            20d bands beat flat avg by +7.3% to +12.2%.
+            {monitor20dCount} 20d monitors + {monitor60dCount} 60d reference; 4
+            plotted bands {formatSignedPct(minPlottedSkill, 1)} to{' '}
+            {formatSignedPct(maxPlottedSkill, 1)}.
           </p>
         </div>
 
@@ -434,7 +455,78 @@ export function TrackRecordView({
         <h3 className="mb-2 text-[14px] font-bold" style={{ color: 'var(--ink)' }}>
           2005-2025 Surviving Risk Monitors &amp; Overlays
         </h3>
-        <div className="overflow-x-auto">
+        {/* Mobile (< md) stacked hairline rows for immediate readability without swiping */}
+        <div
+          className="divide-y md:hidden"
+          style={{ borderColor: 'var(--line-soft)' }}
+        >
+          {proof.models.map((model) => {
+            const isExp = model.s13_status === 'PROVISIONAL_PASS';
+            const calibrationText =
+              model.nominal_tail_rate_pct !== undefined &&
+              model.bl_observed_tail_pct !== undefined
+                ? `${formatPct(model.bl_observed_tail_pct, 1)} vs ${formatPct(model.nominal_tail_rate_pct, 1)}`
+                : model.base_rate_pct !== undefined
+                  ? `${formatPct(model.base_rate_pct, 1)} event rate`
+                  : '-';
+            const decisionNote = isExp
+              ? `Not p < 0.05 (${formatSignedPct(model.cand_skill_vs_bl_pct, 2)} vs vol)`
+              : model.task_key === 'fx_q90_60d'
+                ? '60d reference only (not plotted on 20d fan)'
+                : `${plainBaselineName(model.best_baseline)} preferred`;
+
+            return (
+              <article
+                key={model.task_key}
+                className="space-y-1.5 py-3"
+                style={{ borderColor: 'var(--line-soft)' }}
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <p className="text-[13px] font-semibold" style={{ color: 'var(--ink)' }}>
+                    {model.plain_name}
+                  </p>
+                  <span
+                    className="inline-block rounded-full px-2 py-0.5 text-[10.5px] font-semibold whitespace-nowrap"
+                    style={{
+                      backgroundColor: isExp ? 'var(--warn-bg)' : 'var(--up-bg)',
+                      color: isExp ? 'var(--warn)' : 'var(--up)',
+                    }}
+                  >
+                    {plainModelStatusLabel(model)}
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
+                  <span>
+                    <span style={{ color: 'var(--muted)' }}>Edge: </span>
+                    <span
+                      className={`font-mono-num font-semibold ${signClass(model.bl_skill_vs_b1_pct)}`}
+                    >
+                      {formatSignedPct(model.bl_skill_vs_b1_pct, 2)}
+                    </span>
+                  </span>
+                  <span>
+                    <span style={{ color: 'var(--muted)' }}>Observed: </span>
+                    <span className="font-mono-num" style={{ color: 'var(--ink)' }}>
+                      {calibrationText}
+                    </span>
+                  </span>
+                  <span>
+                    <span style={{ color: 'var(--muted)' }}>Samples: </span>
+                    <span className="font-mono-num" style={{ color: 'var(--ink-2)' }}>
+                      {model.n_oos.toLocaleString('en-US')}
+                    </span>
+                  </span>
+                </div>
+                <p className="text-[11.5px]" style={{ color: 'var(--muted)' }}>
+                  {decisionNote}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Desktop (>= md) multi-column hairline table */}
+        <div className="hidden overflow-x-auto md:block">
           <table className="rp-ledger min-w-[660px]">
             <thead>
               <tr>
@@ -495,7 +587,7 @@ export function TrackRecordView({
         </div>
       </div>
 
-      {/* What Failed Our Backtest (5 Killed Claims) */}
+      {/* What Failed Our Backtest (Killed Claims) */}
       <div className="mb-6">
         <h3
           className="mb-1 text-[13px] font-bold tracking-[0.04em] uppercase"
@@ -504,11 +596,56 @@ export function TrackRecordView({
           What Failed Our Backtest ({killedClaims.length} Permanently Killed)
         </h3>
         <p className="mb-3 text-[12px]" style={{ color: 'var(--muted)' }}>
-          These five forecast targets failed out-of-sample checks and are
-          permanently excluded from all forecast views.
+          These {killedClaims.length} forecast targets failed out-of-sample
+          checks and are permanently excluded from all forecast views.
         </p>
 
-        <div className="overflow-x-auto">
+        {/* Mobile (< md) stacked hairline rows */}
+        <div
+          className="divide-y md:hidden"
+          style={{ borderColor: 'var(--line-soft)' }}
+        >
+          {killedClaims.map((claim) => {
+            const skill = killedSkillDisplay(claim);
+            return (
+              <article
+                key={claim.task_key}
+                className="space-y-1 py-3"
+                style={{ borderColor: 'var(--line-soft)' }}
+              >
+                <p className="text-[13px] font-semibold" style={{ color: 'var(--ink)' }}>
+                  {claim.plain_name}
+                </p>
+                <div className="flex flex-wrap gap-x-4 gap-y-0.5 text-[12px]">
+                  <span>
+                    <span style={{ color: 'var(--muted)' }}>OOS skill: </span>
+                    <span
+                      className={`font-mono-num font-semibold ${
+                        skill.value !== null ? signClass(skill.value) : ''
+                      }`}
+                    >
+                      {skill.value !== null
+                        ? `${formatSignedPct(skill.value, 2)} ${skill.suffix}`
+                        : '-'}
+                    </span>
+                  </span>
+                  <span>
+                    <span style={{ color: 'var(--muted)' }}>Samples: </span>
+                    <span className="font-mono-num" style={{ color: 'var(--ink-2)' }}>
+                      {claim.n_oos.toLocaleString('en-US')}
+                    </span>
+                  </span>
+                </div>
+                <p className="text-[12px] leading-snug" style={{ color: 'var(--muted)' }}>
+                  {plainKilledReason(claim)}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Desktop (>= md) multi-column hairline table */}
+        <div className="hidden overflow-x-auto md:block">
           <table className="rp-ledger min-w-[600px]">
             <thead>
               <tr>
@@ -607,14 +744,17 @@ export function TrackRecordView({
 
           <p>
             <strong>Plotted 20-day bands vs downgraded 60-day monitor:</strong>{' '}
-            The +7.3% to +12.2% volatility edge refers strictly to the 4 plotted
-            20-day tail bands (<span className="font-mono-num">fx_q90_20d</span>,{' '}
+            The {formatSignedPct(minPlottedSkill, 1)} to{' '}
+            {formatSignedPct(maxPlottedSkill, 1)} volatility edge refers strictly
+            to the 4 plotted 20-day tail bands (
+            <span className="font-mono-num">fx_q90_20d</span>,{' '}
             <span className="font-mono-num">fx_q95_20d</span>,{' '}
             <span className="font-mono-num">ihsg_q05_20d</span>,{' '}
             <span className="font-mono-num">ihsg_q10_20d</span> driven by
             FHS-EWMA and HAR-RV baselines). The fragile 60-day monitor{' '}
-            <span className="font-mono-num">fx_q90_60d</span> (+1.96% baseline
-            skill, not plotted) is tracked separately in the ledger above.
+            <span className="font-mono-num">fx_q90_60d</span> (
+            {fxQ9060dSkillText} baseline skill, not plotted) is tracked
+            separately in the ledger above.
             Bank Indonesia EMP historical context enforces{' '}
             <span className="font-mono-num">is_forecast === false</span> (next-month
             crisis alert scored AUROC{' '}

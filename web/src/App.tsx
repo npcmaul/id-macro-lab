@@ -196,6 +196,10 @@ export function App() {
                 <MacroVitalsBand
                   vitals={snapshot.macro_vitals}
                   crossMarket={snapshot.cross_market}
+                  ihsgDate={
+                    snapshot.data_freshness.sources.ihsg_d?.latest_date ??
+                    snapshot.as_of_date
+                  }
                 />
 
                 <ExposureStressCheck

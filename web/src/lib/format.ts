@@ -66,15 +66,37 @@ export function signClass(value: number): 'delta-up' | 'delta-down' | '' {
   return '';
 }
 
-export function formatRp(value: number, decimals: 0 | 1 | 2 = 0): string {
-  const abs = Math.abs(value);
+export interface FormatRpOptions {
+  decimals?: 0 | 1 | 2;
+  signed?: boolean;
+}
+
+export function formatRp(
+  value: number,
+  decimalsOrOptions: 0 | 1 | 2 | FormatRpOptions = 0,
+): string {
+  const decimals: 0 | 1 | 2 =
+    typeof decimalsOrOptions === 'number'
+      ? decimalsOrOptions
+      : (decimalsOrOptions.decimals ?? 0);
+  const signed =
+    typeof decimalsOrOptions === 'object' && decimalsOrOptions.signed === true;
+
+  if (!Number.isFinite(value)) return 'Rp 0';
+  const scale = Math.pow(10, decimals);
+  const roundedScaled = Math.round(Math.abs(value) * scale);
+  if (roundedScaled === 0) {
+    return decimals === 2 ? 'Rp 0.00' : decimals === 1 ? 'Rp 0.0' : 'Rp 0';
+  }
+  const roundedAbs = roundedScaled / scale;
   const formatted =
     decimals === 2
-      ? idrTwoDecFmt.format(abs)
+      ? idrTwoDecFmt.format(roundedAbs)
       : decimals === 1
-        ? idrOneDecFmt.format(abs)
-        : idrIntegerFmt.format(Math.round(abs));
-  return `${value < 0 ? '-' : ''}Rp ${formatted}`;
+        ? idrOneDecFmt.format(roundedAbs)
+        : idrIntegerFmt.format(roundedAbs);
+  const prefix = value < 0 ? '-' : signed ? '+' : '';
+  return `${prefix}Rp ${formatted}`;
 }
 
 export function formatRpCompact(value: number): string {

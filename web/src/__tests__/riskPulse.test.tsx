@@ -14,7 +14,7 @@ import {
   MAX_USD_INVOICE,
   PREFS_STORAGE_KEY,
 } from '../lib/exposure';
-import { formatLevel, formatSignedNumber, formatSignedPp, pctFromSpot } from '../lib/format';
+import { formatLevel, formatRp, formatSignedNumber, formatSignedPp, pctFromSpot } from '../lib/format';
 import {
   extractReplayPoints,
   extractSeriesPoints,
@@ -422,12 +422,14 @@ describe('Rupiah & IHSG Risk Pulse v2 - Schema, Fan, Replay, Analogs, Zero-Jargo
       <MacroVitalsBand
         vitals={parsed.macro_vitals}
         crossMarket={parsed.cross_market}
+        ihsgDate="2026-12-30"
       />,
     );
     const text = container.textContent ?? '';
     expect(text).toContain('America/New_York');
     expect(text).toContain('Asia/Jakarta');
     expect(text).toContain('29 Dec 2026');
+    expect(text).toContain('IHSG 30 Dec 2026 (Asia/Jakarta)');
     expect(text).toContain('1 Nov 2026');
     expect(text).toContain('28 Dec 2026');
     expect(text).toContain('month-end US 10Y');
@@ -493,11 +495,16 @@ describe('Rupiah & IHSG Risk Pulse v2 - Schema, Fan, Replay, Analogs, Zero-Jargo
     expect(screen.getByText(/10% target \(1-in-10\)/i)).toBeInTheDocument();
     expect(screen.getByText(/worst intra-20-day drawdown floor/i)).toBeInTheDocument();
     expect(screen.getByText(/5 Permanently Killed/i)).toBeInTheDocument();
-    expect(screen.getByText('-4.03%')).toBeInTheDocument();
-    expect(screen.getByText('-7.85%')).toBeInTheDocument();
-    expect(screen.getByText('-9.37%')).toBeInTheDocument();
-    expect(screen.getByText('-8.84%')).toBeInTheDocument();
-    expect(screen.getByText('-3.95%')).toBeInTheDocument();
+    expect(screen.getByText(/5 20d monitors \+ 1 60d reference; 4 plotted bands \+7\.3% to \+12\.2%/i)).toBeInTheDocument();
+    expect(screen.getByText(/These 5 forecast targets failed/i)).toBeInTheDocument();
+    expect(screen.getAllByText('-4.03%').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('-7.85%').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('-9.37%').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('-8.84%').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('-3.95%').length).toBeGreaterThanOrEqual(1);
+    expect(
+      container.querySelectorAll('div.md\\:hidden article').length,
+    ).toBe(parsed.proof_ledger.models.length + parsed.killed_claims.length);
 
     const details = container.querySelector('details');
     if (!details) throw new Error('Expected <details> accordion');
@@ -540,5 +547,17 @@ describe('Rupiah & IHSG Risk Pulse v2 - Schema, Fan, Replay, Analogs, Zero-Jargo
     expect(screen.getAllByText(/2008 GFC shock replay/i).length).toBeGreaterThanOrEqual(2);
     fireEvent.click(screen.getByRole('button', { name: 'Median' }));
     expect(screen.getAllByText(/20-day median close/i).length).toBeGreaterThanOrEqual(2);
+    fireEvent.click(screen.getByRole('button', { name: /Reset defaults/i }));
+    fireEvent.click(screen.getByRole('button', { name: '1-in-20' }));
+    expect(screen.getByText('Rp 33,080,000 higher bill')).toBeInTheDocument();
+    expect(screen.queryByText('+Rp 33,080,000')).not.toBeInTheDocument();
+  });
+
+  it('guards formatRp against negative/positive zero after rounding', () => {
+    expect(formatRp(-0.2)).toBe('Rp 0');
+    expect(formatRp(0, { signed: true })).toBe('Rp 0');
+    expect(formatRp(-0.2, { signed: true })).toBe('Rp 0');
+    expect(formatRp(1250, { signed: true })).toBe('+Rp 1,250');
+    expect(formatRp(-1250, { signed: true })).toBe('-Rp 1,250');
   });
 });
