@@ -90,3 +90,27 @@
 
 - Add unit tests in `tests/test_s12_walkforward_eval.py` covering: (1) `_fit_transform_causal` dropping sparse columns `< 504`/`< 24` and computing observed-only `mu`/`sd` without `1/sqrt(f)` explosion, (2) end-to-end counterfactual future-mutation invariance through `_fit_transform_causal` and `_fit_predict_*_fold`, and (3) non-degenerate (`std > 1e-4`) `M1` predictions under the `sqrt(q*(1-q))` grid at `q=0.05`/`0.95`.
 - Remove stale Round 1 `run_walkforward_eval` Colab receipts (`20261230T084820Z`, `20261230T090328Z`) once fresh bit-identical Round 2 twin Colab CPU receipts pass.
+
+---
+
+## Slice `S1.2` Round 2 Re-Audit & Slice `S1.3` Target Lock (`feat/s12-walkforward-eval` @ `2c46f42`)
+
+- **Reviewers:** `@orchestrator` (Layer 1) + Isolated Tier 2 `research` Subagent (`42506d1d-8396-43c4-8aef-cccfa972d5e9`, fresh read-only context)
+- **Date:** `2026-12-30`
+- **Verdict:** **`PASS` (Zero Blocking Defects; Phase 1 `S1.1`-`S1.3` Complete; `S1.3` Target Survival Lock Written)**
+- **Independent Gate Verification:**
+  - `python3 scripts/verify_colab_proof.py`: `PASS` (`5` fresh passing receipts; Round 1 stale receipts deleted)
+  - `pytest -q --tb=short`: `PASS` (`21/21`)
+  - `ruff check scripts/ tests/` & `mypy --strict scripts/ tests/`: `PASS` (`8` files)
+  - `verify-hygiene.sh --base main --json .`: `PASS` (`6/6`), `audit_tier = TIER_2_REQUIRED`
+  - `colab usage`: `Active assignments: 0`, `199.91 CU` remaining
+  - Twin Colab CPU receipts (`20261230T093114Z` / `run-f4d01d`, `20261230T094626Z` / `run-d20355`): bit-identical across `OUT_SHA256_PREDICTIONS`, `OUT_SHA256_SUMMARY`, `OUT_SHA256_BUNDLE`, matching disk and `script_sha256`.
+  - Independent CSV recomputation across `62,168` rows (`14` tasks): `0` real mismatches, `0` NaN/inf, `0` post-2025 dates (`max_oos_date = 2025-12-01`), sibling `id-macrofinancial-regimes` untouched.
+- **Amendment A2 Fix Verification:**
+  - `BLOCKING-1` FIXED: `_eligible_col_mask` (`min_obs=504` daily / `24` monthly on `x_tr[:in_end]`, reused identically in full fold) + observed-only `nanmean`/`nanstd` before zero-imputation eliminated all `-36` to `-61` sigma z-score blowups.
+  - `BLOCKING-2` FIXED: quantile-scaled `ALPHA_MULTS = (0.005, 0.02, 0.06, 0.15)` * `sqrt(q*(1-q))` cut constant `M1` folds from `25.6%-71.3%` to `7/656` (`1.07%`; `0` on `7/8` quantile tasks).
+  - `BLOCKING-3` FIXED: Amendment A2.3 discrimination & calibration kill gate verified verbatim across all `14` tasks (`emp_prob_next_gt_q85` and `fx_prob_60d_gt5` now `KILL`).
+- **`S1.3` Target Survival Lock (`research/forecast_verdict_lock.md`):**
+  - Mechanical pre-reg scoreboard: **`3 PASS` | `5 DEMOTE_TO_MONITOR` | `5 KILL`** (+ `emp_prob_common1999_sensitivity: KILL`).
+  - Reality-Translator adjudication: `0/3` mechanical passes reach `p < 0.05` Newey-West DM significance (`t = +1.18`, `+0.77`, `+0.42`). Locked `2 PROVISIONAL_PASS` (`ihsg_q10_60d` `M1`, `fx_q95_20d` `M2`, experimental overlays alongside EWMA/HAR-RV), downgraded fragile `fx_q90_60d` (`-7.20%` in `P3`, `-2.49%` in `2016-2025`) to `DEMOTE_TO_MONITOR`, locked `5` (`6` total) 20d volatility monitors (`B2` EWMA / `B3` HAR-RV beat `B1` by `+7.3%` to `+12.2%` across `3/3` sub-periods), and permanently killed `5` primary + `1` sensitivity targets (including BI `EMP` forecasting).
+- **Non-Blocking Nits Noted:** (1) Local unit tests use lightweight shims while real `numpy`/`scipy`/`sklearn` self-checks run on Colab CPU (`4/4` `self_checks=true` in `walkforward_summary.json`); (2) commit `2c46f42` omitted leading emoji.

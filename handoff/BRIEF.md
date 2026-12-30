@@ -19,17 +19,17 @@
 ## 3. Branch Allocation & Execution Mode
 
 - **Active Layer 2 Branches:** `[x] @ds (Phase 1: S1.1 Data & Causal Features -> S1.2 Walk-Forward Backtest)` | `[ ] @swe (Phase 2: DEFERRED until S1.3 PASS)` | `[ ] @harness (none)`
-- **Current Stage:** `Phase 1 / S1.2 Round 2 Remediation - Amendment A2 Fixes (Observed-Only Standardization, Quantile-Scaled L1 Grid, Strict Kill Gate)`
+- **Current Stage:** `Phase 1 COMPLETE (S1.1-S1.3 PASS) - Awaiting User Go/No-Go Decision for Phase 2 Honest 20-Day Risk Monitor Wedge`
 
 ## 4. Health Scorecard
 
 - **Gate A (Scope/Demand):** `GREEN` (`Q1: A` FX/IHSG Tail-Risk + BI `EMP`, `Q2: A` clean sibling repo + `Q2B-first` `<= 2025` proof, `Q3: A` beat-baseline kill gate locked)
-- **Gate B (Data/Governance):** `GREEN` (`S1.1` Round 2 + Tier 2 audit `PASS` @ `7c1e7c8`; `S1.2` Round 1 verified `0` lookahead leakage, `0` post-2025 rows, bit-identical Colab CPU runs)
-- **Gate C (QA/Evals):** `YELLOW` (`S1.2` Round 1 Tier 2 audit `FAIL` on 3 `M1`/verdict defects -> Round 2 Remediation dispatched to `@ds` under Amendment A2)
+- **Gate B (Data/Governance):** `GREEN` (`S1.1` & `S1.2` Round 2 `PASS` @ `2c46f42`; `0` lookahead leakage, `0` post-2025 rows, bit-identical Colab CPU receipts, `id-macrofinancial-regimes` untouched)
+- **Gate C (QA/Evals):** `GREEN` (`21/21` pytest, `ruff`, `mypy --strict`, hygiene `6/6`, isolated Tier 2 `PASS`; `S1.3` locked: `2 PROVISIONAL_PASS`, `6 DEMOTE_TO_MONITOR`, `5+1 KILL`; `0` DM `p<0.05` macro beats)
 
 ## 5. Acceptance Checklist (Phase 1)
 
 - [x] Validate-first critique, live endpoint probe (`HTTP 200` on FRED + Yahoo), and user approval (`Q1: A, Q2: A + Q2B-first, Q3: A`)
 - [x] `S1.1`: Deterministic `<= 2025-12-31` market + macro ingestion and causal feature matrix (`2x` bit-identical Colab CPU receipts, no-lookahead guard, Tier 2 `PASS`)
-- [ ] `S1.2`: Strictly expanding walk-forward backtest (`Pinball Loss`, `Brier Score`, calibration vs. baselines) with honest `PASS / DEMOTE / KILL` verdicts
-- [ ] `S1.3`: Isolated Tier 2 audit + Target Lock before any Phase 2 `@swe` UI or live `2026+` feed unlock
+- [x] `S1.2`: Strictly expanding walk-forward backtest (`Pinball Loss`, `Brier Score`, calibration vs. baselines) under Amendments A1-A2 (`2x` bit-identical Colab CPU receipts, Tier 2 `PASS`)
+- [x] `S1.3`: Isolated Tier 2 audit + Target Survival Lock (`research/forecast_verdict_lock.md`) completed; Phase 2 `@swe` & live `2026+` feed remain gated on user Go/No-Go
