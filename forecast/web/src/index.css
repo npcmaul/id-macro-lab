@@ -384,14 +384,6 @@
   gap: 16px;
 }
 
-.rp-brand-mark {
-  width: 20px;
-  height: 20px;
-  border-radius: 5px;
-  background: var(--accent-grad-diag);
-  flex-shrink: 0;
-}
-
 /* Market switcher strip: flat hairline tabs, zero boxed cards */
 .rp-market-strip {
   display: grid;
