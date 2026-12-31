@@ -2,6 +2,7 @@ import { Moon, RefreshCw, Sun, WifiOff } from 'lucide-react';
 import type { SnapshotSource } from '../hooks/useRiskSnapshot';
 import { formatDayMonth } from '../lib/format';
 import type { DataFreshness } from '../types/snapshot';
+import { BrandMark } from './BrandMark';
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -34,7 +35,7 @@ export function TopBar({
     <header className="rp-topbar">
       <div className="rp-topbar-inner">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="rp-brand-mark" aria-hidden="true" />
+          <BrandMark />
           <span
             className="text-[15px] font-bold tracking-[-0.02em] whitespace-nowrap"
             style={{ color: 'var(--ink)' }}

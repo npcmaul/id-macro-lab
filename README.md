@@ -1,3 +1,11 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/logo-light.svg" />
+    <img src="docs/assets/logo-dark.svg" alt="id-macro-lab logo" width="56" height="56" />
+  </picture>
+</p>
+
 # id-macro-lab
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/npcmaul/id-macro-lab/blob/main/notebooks/id_macrofinancial_regimes.ipynb)

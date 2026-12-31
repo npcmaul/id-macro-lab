@@ -1,3 +1,11 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../docs/assets/logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="../docs/assets/logo-light.svg" />
+    <img src="../docs/assets/logo-dark.svg" alt="id-macro-lab logo" width="40" height="40" />
+  </picture>
+</p>
+
 # Indonesia Macrofinancial Risk Forecast (`id-macro-risk-forecast`)
 
 Sibling forecasting project built directly on the empirical lessons of `id-macrofinancial-regimes` (keeping that repository's `1991-2025` thesis archive and sealed `2026` holdout untouched).
