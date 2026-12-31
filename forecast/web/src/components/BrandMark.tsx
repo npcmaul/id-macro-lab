@@ -23,22 +23,6 @@ export function BrandMark({ className = '' }: BrandMarkProps) {
           <stop offset="100%" style={{ stopColor: 'var(--fan-end)' }} />
         </linearGradient>
       </defs>
-      <line
-        x1="414"
-        y1="340"
-        x2="414"
-        y2="470"
-        style={{ stroke: 'var(--ink-2)' }}
-        strokeWidth="16"
-      />
-      <line
-        x1="610"
-        y1="554"
-        x2="610"
-        y2="684"
-        style={{ stroke: 'var(--muted)' }}
-        strokeWidth="16"
-      />
       <rect x="188" y="256" width="256" height="84" rx="42" fill={`url(#${gradId})`} />
       <rect x="384" y="470" width="256" height="84" rx="42" style={{ fill: 'var(--ink)' }} />
       <rect x="580" y="684" width="256" height="84" rx="42" style={{ fill: 'var(--muted)' }} />
